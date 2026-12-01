@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iACT/MAA — Commercial Drone Registered Apprenticeship Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<meta name="description" content="Florida's only DOL-registered Commercial Drone Pilot Apprenticeship. RAPIDS 0167, Program 2027-FL-151893. iACT is Sponsor of Record. Employer partner brief.">
+<link rel="canonical" href="https://missionaviationacademy.org/apprenticeship">
+<script src="/maa-nav.js" defer></script>
+<style>
+nav.maa-site-nav,.maa-site-nav{display:none!important;}
+
+  :root{--navy:#0A2240;--yellow:#FFD100;--red:#8B0000;--white:#FFFFFF;--light:#F4F6F9;--mid:#D0D7E2;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Barlow',sans-serif;background:#ccc;display:flex;justify-content:center;padding:16px;}
+  .page{width:8.5in;height:11in;background:var(--white);display:flex;flex-direction:column;box-shadow:0 4px 32px rgba(0,0,0,.3);overflow:hidden;}
+  .header{background:var(--navy);display:flex;align-items:stretch;flex-shrink:0;}
+  .ay{width:9px;background:var(--yellow);flex-shrink:0;}
+  .ar{width:5px;background:var(--red);flex-shrink:0;}
+  .hc{flex:1;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;}
+  .ob .dba{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;color:var(--yellow);letter-spacing:1.5px;text-transform:uppercase;}
+  .ob h2{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--white);text-transform:uppercase;line-height:1;margin-top:1px;}
+  .ob .sub{font-size:9px;color:var(--mid);margin-top:3px;}
+  .dt{text-align:right;}
+  .dt .dtype{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;color:var(--yellow);letter-spacing:2px;text-transform:uppercase;}
+  .dt .dtitle{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--white);text-transform:uppercase;line-height:1.2;margin-top:2px;}
+  .cs{background:var(--red);padding:5px 22px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+  .cs .nm{font-family:'Barlow Condensed',sans-serif;font-size:10.5px;font-weight:700;color:var(--white);text-transform:uppercase;}
+  .cs .cr{font-size:9.5px;color:rgba(255,255,255,.75);}
+  /* INTRO STRIP */
+  .intro{background:var(--navy);border-bottom:2px solid var(--yellow);padding:8px 20px;flex-shrink:0;}
+  .intro p{font-size:10.5px;color:rgba(255,255,255,.92);line-height:1.5;}
+  .intro p strong{color:var(--yellow);}
+  /* BODY */
+  .body{flex:1;padding:10px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0;overflow:hidden;}
+  /* TYPOGRAPHY */
+  .sl{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;color:var(--red);letter-spacing:2.5px;text-transform:uppercase;border-bottom:2px solid var(--yellow);padding-bottom:2px;margin-bottom:7px;}
+  .bt{font-size:10px;color:#2a2a2a;line-height:1.6;}
+  /* STEP LIST */
+  .slist{list-style:none;display:flex;flex-direction:column;gap:5px;}
+  .slist li{display:flex;gap:8px;align-items:flex-start;font-size:9.5px;color:#2a2a2a;line-height:1.5;padding-bottom:5px;border-bottom:1px solid var(--mid);}
+  .slist li:last-child{border-bottom:none;}
+  .snum{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--navy);line-height:1;flex-shrink:0;min-width:20px;}
+  .scontent strong{display:block;color:var(--navy);font-size:10px;margin-bottom:1px;}
+  /* RESP LIST */
+  .rlist{list-style:none;}
+  .rlist li{font-size:9.5px;color:#2a2a2a;padding:3px 0 3px 13px;position:relative;border-bottom:1px solid var(--light);line-height:1.4;}
+  .rlist li::before{content:'◆';color:var(--navy);font-size:6px;position:absolute;left:0;top:5px;}
+  /* TABLES */
+  .ftable{width:100%;border-collapse:collapse;font-size:9.5px;}
+  .ftable th{background:var(--navy);color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 6px;text-align:left;}
+  .ftable td{padding:4px 6px;color:#2a2a2a;border-bottom:1px solid var(--mid);vertical-align:top;line-height:1.35;}
+  .ftable tr:nth-child(even) td{background:var(--light);}
+  .ftable .bold{font-weight:600;color:var(--navy);font-size:9px;}
+  /* TIMELINE */
+  .tl{display:flex;gap:0;align-items:flex-start;margin-top:2px;}
+  .tli{flex:1;text-align:center;position:relative;}
+  .tli::after{content:'';position:absolute;top:12px;right:0;width:50%;height:2px;background:var(--mid);z-index:0;}
+  .tli::before{content:'';position:absolute;top:12px;left:0;width:50%;height:2px;background:var(--mid);z-index:0;}
+  .tli:first-child::before,.tli:last-child::after{display:none;}
+  .tldot{width:24px;height:24px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;position:relative;z-index:1;}
+  .tldot span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;color:var(--yellow);}
+  .tllabel{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;color:var(--navy);text-transform:uppercase;}
+  .tlsub{font-size:8px;color:#666;line-height:1.3;margin-top:1px;}
+  /* NEXT BOX */
+  .nb{background:var(--light);border:1px solid var(--mid);border-radius:2px;padding:8px 11px;border-left:3px solid var(--red);}
+  .nb p{font-size:9.5px;color:#2a2a2a;line-height:1.6;}
+  .nb p strong{color:var(--red);}
+  /* FOOTER */
+  .footer{background:var(--navy);padding:7px 18px;display:flex;justify-content:space-between;align-items:center;border-top:3px solid var(--yellow);gap:10px;flex-shrink:0;}
+  .fc{font-size:9px;color:rgba(255,255,255,.85);line-height:1.6;}
+  .fc strong{color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:10.5px;font-weight:700;display:block;text-transform:uppercase;}
+  .fc .ph{color:var(--white);font-size:10px;font-weight:600;}
+  .et{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,209,0,.3);padding:1px 5px;border-radius:2px;font-size:7.5px;color:rgba(255,255,255,.6);margin-top:1px;}
+  .qp{display:flex;gap:10px;align-items:center;flex-shrink:0;}
+  .qb{display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .ql{font-size:7px;color:rgba(255,255,255,.6);text-align:center;letter-spacing:.3px;line-height:1.3;text-transform:uppercase;}
+  .fr{text-align:right;font-size:9px;color:rgba(255,255,255,.6);line-height:1.6;}
+  .fr .w{color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;}
+  @media print{body{background:white;padding:0;}.page{box-shadow:none;width:100%;height:100vh;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="ay"></div><div class="ar"></div>
+    <div class="hc">
+      <div class="ob">
+        <div class="dba">Mission Aviation Academy · Infinity Aero Club Tampa Bay</div>
+        <h2>Commercial Drone Registered Apprenticeship</h2>
+        <div class="sub">Tampa North Aero Park (X39) · Wesley Chapel, FL · 501(c)(3) · EIN 85-1110607 · SAM.gov Active</div>
+      </div>
+      <div class="dt">
+        <div class="dtype">Program Overview</div>
+        <div class="dtitle">Sponsor of Record<br>Partnership Brief</div>
+      </div>
+    </div>
+  </div>
+  <div class="cs">
+    <div class="nm">LCDR Ricardo "Tattoo" Foster, USN (Ret.) · Founder &amp; CEO · SOCOM · CENTCOM · Naval Aviation Intelligence · 28 Yrs</div>
+    <div class="cr">Mentored by the Tuskegee Airmen · Flight Plan 2030</div>
+  </div>
+  <div class="intro">
+    <p>iACT/MAA has built Tampa Bay's operational drone and aviation workforce pipeline — <strong>1,999+ drone flights logged, 725 FAA credentials issued, 4 Part 107 commercial pilots produced, 28 JROTC units active.</strong> We ARE the DOL-registered Sponsor of Record — <strong>Program 2027-FL-151893 · RAPIDS 0167 · FL DOE Approved Oct 9, 2026</strong>. We need commercial UAS companies as <strong>Employer Partners</strong> — providing OJT sites while we deliver the credentialed cohort. Wage co-funding through WIOA and DOL expansion grants offsets cost. Apprentice wage scale: $15.00→$15.50→$18.20→$21.00/hr ($28.00/hr journeyworker). iACT is the registered sponsor — you are the employer partner.</p>
+  </div>
+  <div class="body">
+    <!-- LEFT -->
+    <div style="display:flex;flex-direction:column;gap:11px;overflow:hidden;">
+      <div>
+        <div class="sl">What Is a Registered Apprenticeship</div>
+        <ul class="slist">
+          <li><div class="snum">1</div><div class="scontent"><strong>Earn-and-Learn Model (DOL)</strong>Apprentices are paid employees from Day 1 — OJT + Related Technical Instruction (RTI). Registered through DOL's Office of Apprenticeship. Minimum 5,580 OJT hours + 360 RTI hours total.</div></li>
+          <li><div class="snum">2</div><div class="scontent"><strong>Sponsor of Record</strong><strong>iACT is the sponsor of record.</strong> You are the employer partner — you hire and employ apprentices for OJT. iACT handles all RTI instruction, curriculum, DOL reporting, and compliance.</div></li>
+          <li><div class="snum">3</div><div class="scontent"><strong>Pre-Apprenticeship (iACT's Role)</strong>iACT delivers: Part 107 cert (54 RTI hrs), operational flight hours, background checks, cohort placement. You receive job-ready, credentialed candidates — not raw recruits.</div></li>
+          <li><div class="snum">4</div><div class="scontent"><strong>OJT (Your Role)</strong>You employ apprentices and provide OJT sites across your commercial drone contracts. <strong>5,580 OJT hours / 34 months total. iACT provides all 360 RTI hours.</strong> Wage scale: $15.00→$21.00/hr over 34 months.</div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sl">Sponsor of Record Responsibilities</div>
+        <ul class="rlist">
+          <li>Register with DOL Office of Apprenticeship or Florida State Apprenticeship Agency</li>
+          <li>Designate Apprenticeship Coordinator (can be existing HR/training staff)</li>
+          <li>Provide OJT placements — commercial drone operations sites</li>
+          <li>Pay apprentice wages per DOL progressive wage schedule</li>
+          <li>Submit annual DOL reports (iACT provides admin support)</li>
+          <li>Maintain nondiscrimination and affirmative action plan</li>
+        </ul>
+      </div>
+    </div>
+    <!-- RIGHT -->
+    <div style="display:flex;flex-direction:column;gap:11px;overflow:hidden;">
+      <div>
+        <div class="sl">The Funding Stack — Your Net Cost</div>
+        <table class="ftable">
+          <tr><th>Source</th><th>What It Covers</th></tr>
+          <tr><td class="bold">WIOA Title I</td><td>Up to 100% of training costs for eligible workers in career transition</td></tr>
+          <tr><td class="bold">DOL Apprenticeship Expansion</td><td>Wage subsidies and admin support for new RA programs</td></tr>
+          <tr><td class="bold">FAA Workforce Dev. Grants</td><td>$1.3M active — curriculum, instruction, equipment</td></tr>
+          <tr><td class="bold">VA VR&amp;E / Chapter 31</td><td>100% of veteran apprentice wages + training</td></tr>
+          <tr><td class="bold" style="color:var(--red);">Your Net Cost</td><td><strong>OJT mentorship hours + compliance admin (iACT co-manages)</strong></td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="sl">Full Workforce Credential Ladder — With Hours</div>
+        <table class="ftable">
+          <tr><th>Stage</th><th>Credential</th><th>OJT</th><th>RTI</th></tr>
+          <tr><td><strong>Pre</strong></td><td>Part 107 Remote Pilot — commercial UAS (iACT)</td><td>—</td><td>54 hrs</td></tr>
+          <tr><td><strong>RA</strong></td><td>DOL Registered Apprenticeship — drone operations</td><td>5,580 hrs</td><td>360 total</td></tr>
+          <tr><td><strong>2</strong></td><td>FAA LSRM — Light Sport Repairman (Maintenance)</td><td>—</td><td>120 hrs</td></tr>
+          <tr><td><strong>3</strong></td><td>AMT Apprenticeship — OJT Part 147-compliant</td><td>OJT</td><td>Incl.</td></tr>
+          <tr><td><strong>4</strong></td><td>FAA A&amp;P — Airframe &amp; Powerplant (14 CFR 65.77)</td><td>30 mo</td><td>Incl.</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="sl">Timeline — 90 Days to First Cohort</div>
+        <div class="tl">
+          <div class="tli"><div class="tldot"><span>1</span></div><div class="tllabel">MOU</div><div class="tlsub">Signed partnership &amp; letter of intent</div></div>
+          <div class="tli"><div class="tldot"><span>2</span></div><div class="tllabel">DOL Reg.</div><div class="tlsub">Program registered with DOL/Florida SAA</div></div>
+          <div class="tli"><div class="tldot"><span>3</span></div><div class="tllabel">Cohort</div><div class="tlsub">First 5–10 apprentices placed in OJT</div></div>
+          <div class="tli"><div class="tldot"><span>4</span></div><div class="tllabel">Scale</div><div class="tlsub">Expand veteran &amp; youth tracks</div></div>
+        </div>
+      </div>
+      <div class="nb">
+        <div class="sl">Next Steps</div>
+        <p><strong>Step 1:</strong> Exchange contact info — intro only.<br>
+        <strong>Step 2:</strong> 30-min call with Ricardo + your BD/HR lead (Calendly QR below).<br>
+        <strong>Step 3:</strong> iACT delivers draft MOU + DOL program standards within 2 weeks.<br>
+        <strong>Step 4:</strong> Legal review → DOL registration → cohort placement within 90 days.<br>
+        No capital commitment required at Steps 1–3.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="fc">
+      <strong>LCDR Ricardo "Tattoo" Foster, USN (Ret.) · Founder &amp; CEO</strong>
+      <span class="ph">(813) 445-8889</span> · (833) FLY-STEM · Ricardo@infinityaeroclubtampa.org<br>
+      <span class="et">501(c)(3) · EIN 85-1110607 · SAM.gov Active · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</span>
+    </div>
+    <div class="qp">
+      <div class="qb"><div id="qr-partner"></div><div class="ql">Partnership<br>Inquiry</div></div>
+      <div class="qb"><div id="qr-cal"></div><div class="ql">Schedule<br>Meeting</div></div>
+    </div>
+    <div class="fr">
+      <div class="w">missionaviationacademy.org</div>
+      Tampa North Aero Park (X39) · Wesley Chapel, FL<br>
+      (813) 445-8889 · Flight Plan 2030 · 1M Youth · $10M
+    </div>
+  </div>
+</div>
+<script>
+  new QRCode(document.getElementById("qr-partner"),{text:"https://www.missionaviationacademy.org/enroll",width:62,height:62,colorDark:"#0A2240",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
+  new QRCode(document.getElementById("qr-cal"),{text:"https://calendly.com/admissions-missionaviationacademy/new-meeting",width:62,height:62,colorDark:"#8B0000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iACT/MAA — Workforce Simulation Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<meta name="description" content="iACT/MAA I/ITSEC 2026 workforce simulation partner brief. Florida's only DOL-registered Commercial Drone Pilot Apprenticeship. RAPIDS 0167. Partner with us.">
+<link rel="canonical" href="https://missionaviationacademy.org/itsec">
+<script src="/maa-nav.js" defer></script>
+<style>
+nav.maa-site-nav,.maa-site-nav{display:none!important;}
+
+  :root { --navy:#0A2240; --yellow:#FFD100; --red:#8B0000; --white:#FFFFFF; --light:#F4F6F9; --mid:#D0D7E2; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Barlow',sans-serif; background:#ccc; display:flex; justify-content:center; padding:20px; }
+  .page { width:8.5in; min-height:11in; background:var(--white); display:flex; flex-direction:column; box-shadow:0 4px 32px rgba(0,0,0,.3); }
+  .header { background:var(--navy); display:flex; align-items:stretch; min-height:1.3in; }
+  .accent-y { width:10px; background:var(--yellow); flex-shrink:0; }
+  .accent-r { width:6px; background:var(--red); flex-shrink:0; }
+  .header-content { flex:1; padding:16px 22px 16px 20px; display:flex; justify-content:space-between; align-items:center; }
+  .org-block h1 { font-family:'Barlow Condensed',sans-serif; font-size:27px; font-weight:800; color:var(--white); text-transform:uppercase; line-height:1; }
+  .org-block .dba { font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:600; color:var(--yellow); letter-spacing:1.5px; text-transform:uppercase; margin-top:3px; }
+  .org-block .sub { font-size:10.5px; color:var(--mid); margin-top:4px; }
+  .pos-block { text-align:right; }
+  .pos-block .plabel { font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:600; color:var(--yellow); letter-spacing:2px; text-transform:uppercase; }
+  .pos-block .ptitle { font-family:'Barlow Condensed',sans-serif; font-size:19px; font-weight:700; color:var(--white); text-transform:uppercase; line-height:1.1; margin-top:3px; }
+  .cmd-strip { background:var(--red); padding:7px 28px; display:flex; justify-content:space-between; align-items:center; }
+  .cmd-strip .name { font-family:'Barlow Condensed',sans-serif; font-size:11.5px; font-weight:700; color:var(--white); text-transform:uppercase; }
+  .cmd-strip .legacy { font-size:10.5px; color:rgba(255,255,255,.75); font-style:italic; }
+  .body { flex:1; display:grid; grid-template-columns:1fr 1fr; }
+  .left-col { padding:20px 16px 16px 26px; border-right:2px solid var(--mid); display:flex; flex-direction:column; gap:16px; }
+  .right-col { padding:20px 26px 16px 16px; display:flex; flex-direction:column; gap:16px; }
+  .sec-label { font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; color:var(--red); letter-spacing:2.5px; text-transform:uppercase; border-bottom:2px solid var(--yellow); padding-bottom:3px; margin-bottom:9px; }
+  .sec-title { font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:800; color:var(--navy); text-transform:uppercase; line-height:1.1; margin-bottom:8px; }
+  .body-text { font-size:11px; color:#2a2a2a; line-height:1.6; }
+  .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .stat-box { background:var(--navy); padding:8px 10px; border-radius:3px; border-left:4px solid var(--yellow); }
+  .stat-box.red { border-left-color:var(--red); }
+  .stat-box .snum { font-family:'Barlow Condensed',sans-serif; font-size:25px; font-weight:800; color:var(--yellow); line-height:1; }
+  .stat-box.red .snum { color:#FF9090; }
+  .stat-box .slabel { font-size:9.5px; color:rgba(255,255,255,.8); line-height:1.3; margin-top:3px; }
+  .ptable { width:100%; border-collapse:collapse; font-size:10px; }
+  .ptable th { background:var(--navy); color:var(--yellow); font-family:'Barlow Condensed',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:5px 7px; text-align:left; }
+  .ptable td { padding:5px 7px; color:#2a2a2a; border-bottom:1px solid var(--mid); vertical-align:top; line-height:1.4; }
+  .ptable tr:nth-child(even) td { background:var(--light); }
+  .stagenum { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:14px; color:var(--navy); }
+  .jstrip { background:var(--light); border:1px solid var(--mid); border-radius:3px; padding:9px 12px; display:flex; align-items:center; gap:12px; }
+  .jnum { font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:800; color:var(--navy); line-height:1; flex-shrink:0; }
+  .jtext { font-size:10.5px; color:#2a2a2a; line-height:1.5; }
+  .jtext strong { display:block; font-size:11.5px; color:var(--navy); }
+  .ask-box { background:var(--navy); padding:12px 14px; border-radius:3px; border-top:4px solid var(--yellow); }
+  .ask-box .alabel { font-family:'Barlow Condensed',sans-serif; font-size:9.5px; font-weight:700; color:var(--yellow); letter-spacing:2px; text-transform:uppercase; margin-bottom:5px; }
+  .ask-box .atitle { font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; color:var(--white); text-transform:uppercase; margin-bottom:7px; line-height:1.2; }
+  .ask-items { list-style:none; }
+  .ask-items li { font-size:10px; color:rgba(255,255,255,.88); padding:3px 0 3px 13px; position:relative; line-height:1.4; }
+  .ask-items li::before { content:'▶'; color:var(--yellow); font-size:7px; position:absolute; left:0; top:5px; }
+  .val-items { list-style:none; }
+  .val-items li { font-size:10.5px; color:#2a2a2a; padding:4px 0 4px 15px; position:relative; border-bottom:1px solid var(--light); line-height:1.4; }
+  .val-items li::before { content:'✓'; color:var(--red); font-weight:800; position:absolute; left:0; top:4px; font-size:10.5px; }
+  /* FOOTER */
+  .footer { background:var(--navy); padding:9px 20px; display:flex; justify-content:space-between; align-items:center; border-top:4px solid var(--yellow); gap:12px; }
+  .footer-contact { font-size:9.5px; color:rgba(255,255,255,.85); line-height:1.65; min-width:200px; }
+  .footer-contact strong { color:var(--yellow); font-family:'Barlow Condensed',sans-serif; font-size:11.5px; font-weight:700; display:block; text-transform:uppercase; }
+  .footer-contact .phone { color:var(--white); font-size:11px; font-weight:600; }
+  .ein-tag { display:inline-block; background:rgba(255,255,255,.1); border:1px solid rgba(255,209,0,.3); padding:1px 6px; border-radius:2px; font-size:8.5px; color:rgba(255,255,255,.6); margin-top:2px; }
+  .qr-pair { display:flex; gap:14px; align-items:center; flex-shrink:0; }
+  .qr-block { display:flex; flex-direction:column; align-items:center; gap:3px; }
+  .qr-block canvas { border-radius:3px; }
+  .qr-label { font-size:7.5px; color:rgba(255,255,255,.65); text-align:center; letter-spacing:.4px; line-height:1.3; text-transform:uppercase; }
+  .footer-right { text-align:right; font-size:9.5px; color:rgba(255,255,255,.65); line-height:1.65; }
+  .footer-right .web { color:var(--yellow); font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:700; }
+  @media print { body{background:white;padding:0;} .page{box-shadow:none;width:100%;} }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="accent-y"></div>
+    <div class="accent-r"></div>
+    <div class="header-content">
+      <div class="org-block">
+        <div class="dba">Mission Aviation Academy</div>
+        <h1>Infinity Aero Club Tampa Bay</h1>
+        <div class="sub">Tampa North Aero Park (X39) · Wesley Chapel, FL · 501(c)(3) · EIN 85-1110607 · SAM.gov Active</div>
+      </div>
+      <div class="pos-block">
+        <div class="plabel">I/ITSEC 2026</div>
+        <div class="ptitle">Workforce<br>Simulation<br>Partner</div>
+      </div>
+    </div>
+  </div>
+  <div class="cmd-strip">
+    <div class="name">LCDR Ricardo "Tattoo" Foster, USN (Ret.) · Founder &amp; CEO · Naval Aviation Intelligence · SOCOM · CENTCOM · 28 Years Service</div>
+    <div class="legacy">Mentored by the Tuskegee Airmen · "It's ALL About the Kids"</div>
+  </div>
+  <div class="body">
+    <div class="left-col">
+      <div>
+        <div class="sec-label">The Pipeline — Operational Proof</div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="snum">300K+</div><div class="slabel">Youth &amp; families reached since 2020</div></div>
+          <div class="stat-box"><div class="snum">1,999+</div><div class="slabel">Commercial drone flights logged · zero incidents</div></div>
+          <div class="stat-box red"><div class="snum">725</div><div class="slabel">FAA credentials issued since 2020</div></div>
+          <div class="stat-box red"><div class="snum">1,380+</div><div class="slabel">Training flights completed · zero safety incidents</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-label">Credential Ladder — Stackable &amp; DOL-Aligned</div>
+        <table class="ptable">
+          <tr><th>#</th><th>Credential</th><th>OJT</th><th>RTI</th></tr>
+          <tr><td><span class="stagenum">Pre</span></td><td>Part 107 Remote Pilot — commercial UAS (pre-apprenticeship)</td><td>—</td><td>54 hrs</td></tr>
+          <tr><td><span class="stagenum">RA</span></td><td>DOL Registered Apprenticeship — drone OJT</td><td>5,580 hrs</td><td>360 total</td></tr>
+          <tr><td><span class="stagenum">2</span></td><td>FAA LSRM — Light Sport Repairman (Maintenance)</td><td>—</td><td>120 hrs</td></tr>
+          <tr><td><span class="stagenum">3</span></td><td>AMT Apprenticeship — OJT Part 147-compliant</td><td>OJT</td><td>Incl.</td></tr>
+          <tr><td><span class="stagenum">4</span></td><td>FAA A&amp;P — Airframe &amp; Powerplant (14 CFR 65.77)</td><td>30 mo</td><td>Incl.</td></tr>
+        </table>
+      </div>
+      <div class="jstrip">
+        <div class="jnum">28</div>
+        <div class="jtext"><strong>Tampa Bay JROTC Units — Active Pipeline</strong>Hillsborough · Pasco · Pinellas · In-school visits year-round · Aviation &amp; drone career pathway activation · 4 Part 107 commercial pilots produced to date</div>
+      </div>
+      <div>
+        <div class="sec-label">Funding Infrastructure — Active</div>
+        <p class="body-text"><strong>$1.3M in active FAA federal workforce grants</strong> · WIOA-eligible training pathways · Step Up for Students (SUFS) K–12 approved (24 courses) · VA VR&amp;E / Chapter 31 veteran track active · DOL Registered Apprenticeship expansion funds applicable as co-grant</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <div>
+        <div class="sec-label">What We're Building</div>
+        <div class="sec-title">Youth Aircraft Factory™<br>&amp; Drone Apprenticeship Pathway</div>
+        <p class="body-text">A nationally scalable aviation and UAS workforce development program where youth (ages 13–18) and veterans build real, airworthy aircraft and earn FAA credentials through hands-on OJT. Core build platform: ICP Aviazione Savannah SR (2-place STOL, all-metal) advancing to Ventura for veteran cohorts.<br><br>The commercial drone apprenticeship track feeds directly from our Part 107 pre-apprenticeship cohort — trained, credentialed, background-checked, and ready for OJT placement with a commercial sponsor of record.</p>
+      </div>
+      <div>
+        <div class="sec-label">What You Get as Partner</div>
+        <ul class="val-items">
+          <li>Diverse, pre-credentialed UAS operator pipeline — Part 107-certified, operationally proven</li>
+          <li>Veterans on VA VR&amp;E — wage-subsidized OJT, federally supported</li>
+          <li>WIOA and DOL apprenticeship expansion funds offset apprentice wages</li>
+          <li>Community impact documentation — underserved youth, veteran, and minority-serving pipeline — ESG/CSR reporting package included</li>
+          <li>Co-grant applicant on FAA and DOL workforce development funding rounds</li>
+          <li>Operational proof: 300K+ reached, 725 FAA credentials, 28 JROTC units</li>
+          <li>Flight Plan 2030 — 1M youth · $10M · nationwide scalability roadmap</li>
+        </ul>
+      </div>
+      <div class="ask-box">
+        <div class="alabel">The Ask at I/ITSEC 2026</div>
+        <div class="atitle">Florida's ONLY Drone Apprenticeship<br>Employer Partner — OJT Sites + Hiring</div>
+        <ul class="ask-items">
+          <li>Partner as OJT employer — hire apprentices at $15.00→$21.00/hr · iACT is the registered sponsor</li>
+          <li>Provide OJT sites across your existing UAS service contracts</li>
+          <li>iACT handles ALL 360 RTI hours, compliance, DOL reporting — zero admin burden on you</li>
+          <li>Partnership MOU — legal team engagement post-conference</li>
+          <li>No upfront capital ask — wage co-funding through WIOA/DOL grants</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-contact">
+      <strong>LCDR Ricardo "Tattoo" Foster, USN (Ret.) · Founder &amp; CEO</strong>
+      <span class="phone">(813) 445-8889</span> · (833) FLY-STEM · Ricardo@infinityaeroclubtampa.org<br>
+      <span class="ein-tag">501(c)(3) · EIN 85-1110607 · SAM.gov Active · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</span>
+    </div>
+    <div class="qr-pair">
+      <div class="qr-block">
+        <div id="qr-partner"></div>
+        <div class="qr-label">Partnership<br>Inquiry</div>
+      </div>
+      <div class="qr-block">
+        <div id="qr-cal"></div>
+        <div class="qr-label">Schedule<br>Meeting</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="web">missionaviationacademy.org</div>
+      Tampa North Aero Park (X39) · Wesley Chapel, FL<br>
+      Flight Plan 2030 · 1M Youth · $10M · 2030
+    </div>
+  </div>
+</div>
+<script>
+  new QRCode(document.getElementById("qr-partner"),{text:"https://www.missionaviationacademy.org/enroll",width:68,height:68,colorDark:"#0A2240",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
+  new QRCode(document.getElementById("qr-cal"),{text:"https://calendly.com/admissions-missionaviationacademy/new-meeting",width:68,height:68,colorDark:"#8B0000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
+</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iACT/MAA — 5G BVLOS & Part 108 Partnership Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<meta name="description" content="iACT/MAA 5G BVLOS & FAA Part 108 operator pipeline partnership brief. Florida's only registered drone apprenticeship. RAPIDS 0167. First-mover partner opportunity.">
+<link rel="canonical" href="https://missionaviationacademy.org/bvlos">
+<script src="/maa-nav.js" defer></script>
+<style>
+nav.maa-site-nav,.maa-site-nav{display:none!important;}
+
+  :root{--navy:#0A2240;--yellow:#FFD100;--red:#8B0000;--white:#FFFFFF;--light:#F4F6F9;--mid:#D0D7E2;--blue:#1a4a7a;--teal:#0d6e6e;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Barlow',sans-serif;background:#ccc;display:flex;justify-content:center;padding:16px;}
+  .page{width:8.5in;height:11in;background:var(--white);display:flex;flex-direction:column;box-shadow:0 4px 32px rgba(0,0,0,.3);overflow:hidden;}
+
+  /* HEADER */
+  .header{background:var(--navy);display:flex;align-items:stretch;flex-shrink:0;}
+  .ay{width:9px;background:var(--yellow);flex-shrink:0;}
+  .ar{width:5px;background:var(--red);flex-shrink:0;}
+  .hc{flex:1;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;}
+  .ob h1{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--white);text-transform:uppercase;line-height:1;}
+  .ob .dba{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;color:var(--yellow);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+  .ob .sub{font-size:9.5px;color:var(--mid);margin-top:3px;}
+  .pb{text-align:right;}
+  .pb .pl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;color:var(--yellow);letter-spacing:2px;text-transform:uppercase;}
+  .pb .pt{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--white);text-transform:uppercase;line-height:1.1;margin-top:2px;}
+
+  /* RED STRIP */
+  .rstrip{background:var(--red);padding:5px 22px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+  .rstrip .nm{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--white);text-transform:uppercase;}
+  .rstrip .cr{font-size:9.5px;color:rgba(255,255,255,.75);font-style:italic;}
+
+  /* OPPORTUNITY BANNER */
+  .opp-banner{background:var(--blue);padding:9px 22px;display:flex;align-items:center;gap:16px;flex-shrink:0;border-bottom:2px solid var(--yellow);}
+  .opp-icon{font-size:28px;flex-shrink:0;line-height:1;}
+  .opp-text{font-size:11px;color:rgba(255,255,255,.92);line-height:1.55;}
+  .opp-text strong{color:var(--yellow);}
+
+  /* BODY */
+  .body{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;overflow:hidden;}
+  .lc{padding:11px 13px 10px 20px;border-right:2px solid var(--mid);display:flex;flex-direction:column;gap:11px;overflow:hidden;}
+  .rc{padding:11px 20px 10px 13px;display:flex;flex-direction:column;gap:11px;overflow:hidden;}
+
+  /* TYPOGRAPHY */
+  .sl{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;color:var(--red);letter-spacing:2.5px;text-transform:uppercase;border-bottom:2px solid var(--yellow);padding-bottom:2px;margin-bottom:7px;}
+  .st{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--navy);text-transform:uppercase;line-height:1.1;margin-bottom:6px;}
+  .bt{font-size:10.5px;color:#2a2a2a;line-height:1.6;}
+  .bt strong{color:var(--navy);}
+
+  /* STACK DIAGRAM */
+  .stack{display:flex;flex-direction:column;gap:4px;}
+  .stack-item{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:2px;border-left:4px solid var(--yellow);}
+  .stack-item.s1{background:rgba(26,74,122,.08);border-left-color:#4a9edd;}
+  .stack-item.s2{background:rgba(10,34,64,.06);border-left-color:var(--navy);}
+  .stack-item.s3{background:rgba(139,0,0,.07);border-left-color:var(--red);}
+  .stack-item.s3.ours{background:rgba(139,0,0,.12);border-left-color:var(--red);}
+  .stack-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;min-width:70px;flex-shrink:0;}
+  .stack-item.s1 .stack-label{color:#1a4a7a;}
+  .stack-item.s3 .stack-label{color:var(--red);}
+  .stack-desc{font-size:10px;color:#2a2a2a;line-height:1.4;}
+  .stack-desc strong{color:var(--navy);}
+  .stack-item.s3 .stack-desc strong{color:var(--red);}
+  .stack-arrow{text-align:center;font-size:14px;color:var(--mid);padding:1px 0;}
+
+  /* STATUS TABLE */
+  .stbl{width:100%;border-collapse:collapse;font-size:9.5px;}
+  .stbl th{background:var(--navy);color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 7px;text-align:left;}
+  .stbl td{padding:4px 7px;color:#2a2a2a;border-bottom:1px solid var(--mid);vertical-align:top;line-height:1.4;}
+  .stbl tr:nth-child(even) td{background:var(--light);}
+  .status-active{color:#1a7a1a;font-weight:700;font-size:9px;}
+  .status-ready{color:#1a4a7a;font-weight:700;font-size:9px;}
+  .status-pending{color:var(--red);font-weight:700;font-size:9px;}
+
+  /* PARTNER TARGETS */
+  .target-list{list-style:none;display:flex;flex-direction:column;gap:5px;}
+  .target-list li{display:flex;gap:8px;align-items:flex-start;font-size:10px;color:#2a2a2a;line-height:1.5;padding-bottom:5px;border-bottom:1px solid var(--mid);}
+  .target-list li:last-child{border-bottom:none;}
+  .target-list .ico{flex-shrink:0;font-size:12px;line-height:1.3;}
+  .target-list .tc{flex:1;}
+  .target-list .tc strong{display:block;color:var(--navy);font-size:10.5px;}
+  .tpill{display:inline-block;background:var(--navy);color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:7.5px;font-weight:700;padding:1px 5px;border-radius:1px;text-transform:uppercase;margin-left:4px;vertical-align:middle;}
+
+  /* VALUE LIST */
+  .vi{list-style:none;}
+  .vi li{font-size:10px;color:#2a2a2a;padding:3px 0 3px 13px;position:relative;border-bottom:1px solid var(--light);line-height:1.4;}
+  .vi li::before{content:'✓';color:var(--red);font-weight:800;position:absolute;left:0;top:3px;font-size:10px;}
+
+  /* ASK BOX */
+  .ab{background:var(--navy);padding:10px 12px;border-radius:2px;border-top:3px solid var(--yellow);}
+  .ab .al{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;color:var(--yellow);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;}
+  .ab .at{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;margin-bottom:6px;line-height:1.2;}
+  .ai{list-style:none;}
+  .ai li{font-size:9.5px;color:rgba(255,255,255,.88);padding:2px 0 2px 12px;position:relative;line-height:1.4;}
+  .ai li::before{content:'▶';color:var(--yellow);font-size:6px;position:absolute;left:0;top:4px;}
+
+  /* CURRICULUM STATUS BOX */
+  .curr-box{background:rgba(0,110,110,.07);border:1px solid rgba(0,110,110,.2);border-radius:2px;padding:8px 11px;border-left:3px solid var(--teal);}
+  .curr-box .ct{font-family:'Barlow Condensed',sans-serif;font-size:9.5px;font-weight:700;color:var(--teal);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+  .curr-box .cb{font-size:10px;color:#2a2a2a;line-height:1.55;}
+  .curr-box .cb strong{color:var(--teal);}
+
+  /* FOOTER */
+  .footer{background:var(--navy);padding:7px 18px;display:flex;justify-content:space-between;align-items:center;border-top:3px solid var(--yellow);gap:10px;flex-shrink:0;}
+  .fc{font-size:9px;color:rgba(255,255,255,.85);line-height:1.6;}
+  .fc strong{color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;display:block;text-transform:uppercase;}
+  .fc .ph{color:var(--white);font-size:10px;font-weight:600;}
+  .et{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,209,0,.3);padding:1px 5px;border-radius:2px;font-size:7.5px;color:rgba(255,255,255,.6);margin-top:1px;}
+  .qp{display:flex;gap:10px;align-items:center;flex-shrink:0;}
+  .qb{display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .ql{font-size:7px;color:rgba(255,255,255,.6);text-align:center;letter-spacing:.3px;line-height:1.3;text-transform:uppercase;}
+  .fr{text-align:right;font-size:9px;color:rgba(255,255,255,.6);line-height:1.6;}
+  .fr .w{color:var(--yellow);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;}
+  @media print{body{background:white;padding:0;}.page{box-shadow:none;width:100%;height:100vh;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="ay"></div><div class="ar"></div>
+    <div class="hc">
+      <div class="ob">
+        <div class="dba">Mission Aviation Academy · Infinity Aero Club Tampa Bay</div>
+        <h1>5G BVLOS &amp; Part 108 Operator Pipeline</h1>
+        <div class="sub">Tampa North Aero Park (X39) · Wesley Chapel, FL · 501(c)(3) · EIN 85-1110607 · SAM.gov Active</div>
+      </div>
+      <div class="pb">
+        <div class="pl">Strategic Partnership Brief</div>
+        <div class="pt">Training Partner<br>Dealer · Operator<br>Pipeline</div>
+      </div>
+    </div>
+  </div>
+  <div class="rstrip">
+    <div class="nm">LCDR Ricardo "Tattoo" Foster, USN (Ret.) · Founder &amp; CEO · Naval Aviation Intelligence · SOCOM · CENTCOM · 28 Years Service</div>
+    <div class="cr">Mentored by the Tuskegee Airmen · Florida's ONLY Registered Drone Apprenticeship · RAPIDS 0167</div>
+  </div>
+
+  <!-- OPPORTUNITY BANNER -->
+  <div class="opp-banner">
+    <div class="opp-icon">📡</div>
+    <div class="opp-text"><strong>FAA Part 108 BVLOS is coming.</strong> When it finalizes, every company deploying Beyond Visual Line of Sight drone operations will need three things: a 5G network, a UAS platform, and <strong>trained, credentialed BVLOS operators.</strong> We are the operator pipeline — Florida's only registered Commercial Drone Pilot Apprenticeship. We are ready to position as your training partner, dealer partner, and OJT employer network before the rule drops.</div>
+  </div>
+
+  <div class="body">
+    <!-- LEFT -->
+    <div class="lc">
+      <div>
+        <div class="sl">The BVLOS Commercial Stack — Three Layers</div>
+        <div class="stack">
+          <div class="stack-item s1">
+            <div class="stack-label">Layer 1<br>5G Network</div>
+            <div class="stack-desc"><strong>T-Mobile · AT&T FirstNet · Verizon Skyward</strong><br>5G C-Band / CBRS persistent coverage enables command &amp; control, telemetry, and C2 links for BVLOS operations beyond radio line of sight. Network is the prerequisite infrastructure.</div>
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item s2">
+            <div class="stack-label">Layer 2<br>UAS Platform</div>
+            <div class="stack-desc"><strong>Lockheed Martin · AeroVironment · Shield AI · Textron</strong><br>5G-enabled, autonomous or semi-autonomous UAS platforms designed for BVLOS operations — inspection, infrastructure, public safety, defense-adjacent commercial missions.</div>
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item s3 ours">
+            <div class="stack-label">Layer 3<br>iACT/MAA ✦</div>
+            <div class="stack-desc"><strong>Trained · Credentialed · DOL-Registered BVLOS Operator Pipeline</strong><br>Florida's ONLY registered Commercial Drone Pilot Apprenticeship (Program 2027-FL-151893 · RAPIDS 0167). We credential the humans who operate the platforms on the networks. Without trained operators, the stack doesn't fly.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sl">What iACT Brings to the Stack</div>
+        <table class="stbl">
+          <tr><th>Asset</th><th>Detail</th><th>Status</th></tr>
+          <tr><td><strong>Registered Apprenticeship</strong></td><td>Program 2027-FL-151893 · RAPIDS 0167 · 5,580 OJT hrs / 34 mo · 360 RTI hrs</td><td><span class="status-active">● ACTIVE</span></td></tr>
+          <tr><td><strong>FAA Part 107 Pipeline</strong></td><td>1,999+ drone flights logged · 725 FAA credentials issued · 4 commercial pilots certified</td><td><span class="status-active">● ACTIVE</span></td></tr>
+          <tr><td><strong>Part 108 Curriculum</strong></td><td>Operations Supervisor &amp; Flight Coordinator course + crosswalk drafted · Rule pending</td><td><span class="status-ready">◆ READY</span></td></tr>
+          <tr><td><strong>X39 Operations Base</strong></td><td>Tampa North Aero Park (X39) — potential FRIA or BVLOS test corridor site</td><td><span class="status-ready">◆ AVAILABLE</span></td></tr>
+          <tr><td><strong>JROTC Feeder</strong></td><td>28 Tampa Bay JROTC units → pre-qualified operator recruit pipeline</td><td><span class="status-active">● ACTIVE</span></td></tr>
+          <tr><td><strong>Veteran OJT Track</strong></td><td>VA VR&amp;E / Chapter 31 · 100% wage covered · mission-ready aptitude baseline</td><td><span class="status-active">● ACTIVE</span></td></tr>
+        </table>
+      </div>
+
+      <div class="curr-box">
+        <div class="ct">Part 108 Curriculum — Ready to Deploy</div>
+        <div class="cb">Operations Supervisor/Flight Coordinator course and crosswalk are drafted and in final development. <strong>Trigger: FAA publishes final Part 108 rule.</strong> Within 60 days of publication, iACT updates the registered apprenticeship curriculum (FLDOE process), activates the BVLOS operations track, and opens employer partner enrollment. Any 5G or UAS partner who MOUs now gets first-mover access to the updated program.</div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="rc">
+      <div>
+        <div class="sl">Collaboration Targets — I/ITSEC &amp; Beyond</div>
+        <ul class="target-list">
+          <li>
+            <div class="ico">📡</div>
+            <div class="tc">
+              <strong>T-Mobile / Drones for 5G Program <span class="tpill">5G Network</span></strong>
+              Active "Drones for 5G" commercial program · CBRS and C-Band drone operations · iACT as certified training partner for T-Mobile drone operator network. Training = program adoption.
+            </div>
+          </li>
+          <li>
+            <div class="ico">📡</div>
+            <div class="tc">
+              <strong>AT&amp;T FirstNet / Drones for Public Safety <span class="tpill">5G Network</span></strong>
+              FirstNet is the nationwide broadband network for public safety · drone operations on FirstNet are growing · iACT's veteran and JROTC pipeline is a natural public safety operator feeder.
+            </div>
+          </li>
+          <li>
+            <div class="ico">🚀</div>
+            <div class="tc">
+              <strong>Lockheed Martin — 5G+UAS Integration <span class="tpill">Platform + 5G</span></strong>
+              Lockheed has active 5G-to-aircraft integration programs · their workforce need is trained operators for next-generation systems · iACT as authorized training and pipeline partner.
+            </div>
+          </li>
+          <li>
+            <div class="ico">🛸</div>
+            <div class="tc">
+              <strong>AeroVironment — Commercial UAS Ops <span class="tpill">Platform</span></strong>
+              Booth 2317 at I/ITSEC · commercial drone divisions expanding · 5G-integrated BVLOS platforms in development · employer partner for OJT sites + commercial operator credentialing.
+            </div>
+          </li>
+          <li>
+            <div class="ico">🛡</div>
+            <div class="tc">
+              <strong>Verizon Skyward — Drone Ops Management <span class="tpill">5G + Software</span></strong>
+              Verizon Skyward is a drone operations management platform built on Verizon 5G · needs trained operators who understand their platform ecosystem · training partnership opportunity.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="sl">What a 5G / UAS Partner Gets</div>
+        <ul class="vi">
+          <li>Florida's ONLY registered drone pilot apprenticeship as your named training partner — credentialing your deployed operators</li>
+          <li>First-mover access when Part 108 curriculum activates (60 days post-rule) — before any competitor builds a training program</li>
+          <li>OJT employer network (iACT's 28 JROTC units + VR&amp;E veteran pipeline) feeding 5G drone operator roles</li>
+          <li>X39 as a potential authorized BVLOS test site / FRIA for pre-Part 108 operations development</li>
+          <li>Co-grant applicant on FAA BVLOS operations research and DOL workforce expansion funds</li>
+          <li>Dealer / reseller partner structure for 5G drone services — iACT refers and trains operators for your platform</li>
+          <li>Community impact documentation for ESG/CSR reporting — underserved youth and veteran BVLOS operator pipeline</li>
+        </ul>
+      </div>
+
+      <div class="ab">
+        <div class="al">The Ask — 5G + Part 108 Partners</div>
+        <div class="at">MOU Now · Activate When<br>Part 108 Drops · First Mover</div>
+        <ul class="ai">
+          <li>Sign a preliminary MOU establishing iACT as your authorized training partner for BVLOS operator credentialing</li>
+          <li>Identify 3–5 OJT employer sites for BVLOS operations apprentices within your existing commercial contracts</li>
+          <li>Co-develop Part 108 curriculum update (iACT leads — your platform engineers contribute technical spec)</li>
+          <li>Joint announcement when FAA publishes final rule — position both organizations as Day-1 ready</li>
+          <li>No capital required now · MOU is non-binding preliminary intent · legal review post-conference</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="fc">
+      <strong>LCDR Ricardo "Tattoo" Foster, USN (Ret.) · Founder &amp; CEO</strong>
+      <span class="ph">(813) 445-8889</span> · (833) FLY-STEM · Ricardo@infinityaeroclubtampa.org<br>
+      <span class="et">501(c)(3) · EIN 85-1110607 · Program 2027-FL-151893 · RAPIDS 0167 · SAM.gov Active · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</span>
+    </div>
+    <div class="qp">
+      <div class="qb"><div id="qr-partner"></div><div class="ql">Partnership<br>Inquiry</div></div>
+      <div class="qb"><div id="qr-cal"></div><div class="ql">Schedule<br>Meeting</div></div>
+    </div>
+    <div class="fr">
+      <div class="w">missionaviationacademy.org</div>
+      Tampa North Aero Park (X39) · Wesley Chapel, FL<br>
+      (813) 445-8889 · Flight Plan 2030 · 1M Youth · $10M
+    </div>
+  </div>
+</div>
+<script>
+  new QRCode(document.getElementById("qr-partner"),{text:"https://www.missionaviationacademy.org/enroll",width:62,height:62,colorDark:"#0A2240",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
+  new QRCode(document.getElementById("qr-cal"),{text:"https://calendly.com/admissions-missionaviationacademy/new-meeting",width:62,height:62,colorDark:"#8B0000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
+</script>
+</body>
+</html>

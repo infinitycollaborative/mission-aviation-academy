@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ricardo Foster · Mission Aviation Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<meta name="description" content="Ricardo 'Tattoo' Foster · Mission Aviation Academy · LCDR USN Ret. · Founder & CEO · Florida's only DOL-registered Commercial Drone Pilot Apprenticeship.">
+<link rel="canonical" href="https://missionaviationacademy.org/card">
+<script src="/maa-nav.js" defer></script>
+<style>
+nav.maa-site-nav,.maa-site-nav{display:none!important;}
+
+  :root {
+    --navy: #0A2240;
+    --yellow: #FFD100;
+    --red: #8B0000;
+    --white: #FFFFFF;
+    --light: #F5F7FA;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    min-height: 100vh;
+    background: var(--navy);
+    font-family: 'Barlow', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP STRIPE */
+  .stripe { height: 5px; background: linear-gradient(90deg, var(--red), var(--yellow), var(--red)); }
+
+  /* HERO */
+  .hero {
+    padding: 32px 24px 24px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .callsign {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .title {
+    font-size: 12px;
+    color: rgba(255,255,255,.6);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .org {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .org-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,.5);
+    margin-top: 2px;
+    letter-spacing: .5px;
+  }
+
+  /* BADGE ROW */
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 12px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .badge {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 10px;
+    color: rgba(255,255,255,.75);
+    font-weight: 500;
+    letter-spacing: .3px;
+  }
+  .badge.yellow { background: rgba(255,209,0,.12); border-color: rgba(255,209,0,.3); color: var(--yellow); }
+  .badge.red { background: rgba(139,0,0,.2); border-color: rgba(139,0,0,.4); color: #ff9090; }
+
+  /* ACTION BUTTONS */
+  .actions {
+    padding: 20px 20px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-decoration: none;
+    transition: background .15s, border-color .15s;
+    cursor: pointer;
+  }
+  .btn:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); }
+  .btn.primary { background: var(--yellow); border-color: var(--yellow); }
+  .btn.primary:hover { opacity: .92; }
+  .btn-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,.1);
+  }
+  .btn.primary .btn-icon { background: rgba(10,34,64,.15); }
+  .btn-text { flex: 1; }
+  .btn-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    display: block;
+  }
+  .btn.primary .btn-label { color: var(--navy); }
+  .btn-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,.55);
+    display: block;
+    margin-top: 1px;
+  }
+  .btn.primary .btn-sub { color: rgba(10,34,64,.65); }
+  .btn-arrow {
+    font-size: 16px;
+    color: rgba(255,255,255,.3);
+    flex-shrink: 0;
+  }
+  .btn.primary .btn-arrow { color: rgba(10,34,64,.35); }
+
+  /* STATS ROW */
+  .stats {
+    margin: 8px 20px 0;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 8px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--yellow);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 9px;
+    color: rgba(255,255,255,.55);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-top: 2px;
+    display: block;
+    line-height: 1.3;
+  }
+
+  /* APPRENTICESHIP HIGHLIGHT */
+  .appr-box {
+    margin: 10px 20px 0;
+    background: rgba(139,0,0,.18);
+    border: 1px solid rgba(139,0,0,.4);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .appr-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ff9090;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .appr-text {
+    font-size: 12px;
+    color: rgba(255,255,255,.85);
+    line-height: 1.5;
+  }
+  .appr-text strong { color: var(--yellow); }
+
+  /* QR SECTION */
+  .qr-section {
+    margin: 10px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .qr-box {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .qr-box canvas { border-radius: 4px; }
+  .qr-label {
+    font-size: 9px;
+    color: rgba(255,255,255,.55);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 16px 24px 32px;
+    text-align: center;
+    margin-top: auto;
+  }
+  .footer p {
+    font-size: 10px;
+    color: rgba(255,255,255,.3);
+    line-height: 1.5;
+  }
+  .footer .legacy {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,209,0,.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* SHARE BUTTON */
+  .share-btn {
+    margin: 0 20px 10px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+    padding: 11px;
+    color: rgba(255,255,255,.5);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    width: calc(100% - 40px);
+    transition: background .15s;
+  }
+  .share-btn:hover { background: rgba(255,255,255,.06); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="stripe"></div>
+
+  <div class="hero">
+    <div class="callsign">LCDR, USN (Ret.) · "Tattoo"</div>
+    <div class="name">Ricardo Foster</div>
+    <div class="title">Founder &amp; CEO · Naval Aviation Intelligence · SOCOM · CENTCOM · 28 Years</div>
+    <div class="org">Mission Aviation Academy</div>
+    <div class="org-sub">Infinity Aero Club Tampa Bay, Inc. · 501(c)(3) · EIN 85-1110607 · SAM.gov Active · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</div>
+  </div>
+
+  <div class="badge-row">
+    <div class="badge yellow">Florida's Only Drone Apprenticeship</div>
+    <div class="badge red">RAPIDS 0167 · FL DOE Registered</div>
+    <div class="badge">I/ITSEC 2026</div>
+    <div class="badge">Flight Plan 2030</div>
+  </div>
+
+  <div class="actions">
+    <a href="https://calendly.com/admissions-missionaviationacademy/new-meeting" class="btn primary">
+      <div class="btn-icon">📅</div>
+      <div class="btn-text">
+        <span class="btn-label">Schedule a Call</span>
+        <span class="btn-sub">30 min · Calendly · no prep needed</span>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+    <a href="tel:8134458889" class="btn">
+      <div class="btn-icon">📞</div>
+      <div class="btn-text">
+        <span class="btn-label">(813) 445-8889</span>
+        <span class="btn-sub">MAA business line · call or text</span>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+    <a href="tel:8333597836" class="btn">
+      <div class="btn-icon">✈️</div>
+      <div class="btn-text">
+        <span class="btn-label">(833) FLY-STEM</span>
+        <span class="btn-sub">MAA main line</span>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+    <a href="mailto:Ricardo@infinityaeroclubtampa.org" class="btn">
+      <div class="btn-icon">✉️</div>
+      <div class="btn-text">
+        <span class="btn-label">Send Email</span>
+        <span class="btn-sub">Ricardo@infinityaeroclubtampa.org</span>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+    <a href="https://www.missionaviationacademy.org/partners" class="btn">
+      <div class="btn-icon">🤝</div>
+      <div class="btn-text">
+        <span class="btn-label">Partner With Us</span>
+        <span class="btn-sub">missionaviationacademy.org/partners</span>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+    <a href="https://www.missionaviationacademy.org" class="btn">
+      <div class="btn-icon">🌐</div>
+      <div class="btn-text">
+        <span class="btn-label">MAA Website</span>
+        <span class="btn-sub">missionaviationacademy.org</span>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="appr-box">
+    <div class="appr-title">Florida's Only · DOL Registered · Oct 9, 2026</div>
+    <div class="appr-text"><strong>Commercial Drone Pilot Apprenticeship</strong> · RAPIDS 0167 · Program 2027-FL-151893 · 5,580 OJT hrs · 360 RTI hrs · 34 months · $15→$21/hr wage scale · We are the sponsor. You are the employer.</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-item"><span class="stat-num">300K+</span><span class="stat-label">Youth &amp; families reached</span></div>
+    <div class="stat-item"><span class="stat-num">1,999+</span><span class="stat-label">Drone flights logged</span></div>
+    <div class="stat-item"><span class="stat-num">725</span><span class="stat-label">FAA credentials issued</span></div>
+    <div class="stat-item"><span class="stat-num">28</span><span class="stat-label">JROTC units · active</span></div>
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-box">
+      <div id="qr-partner"></div>
+      <div class="qr-label">Partnership<br>Inquiry</div>
+    </div>
+    <div class="qr-box">
+      <div id="qr-cal"></div>
+      <div class="qr-label">Schedule<br>Meeting</div>
+    </div>
+  </div>
+
+  <button class="share-btn" onclick="shareCard()">Share This Card ↑</button>
+
+  <div class="footer">
+    <div class="legacy">Mentored by the Tuskegee Airmen · "It's ALL About the Kids"</div>
+    <p>Tampa North Aero Park (X39) · Wesley Chapel, FL · missionaviationacademy.org</p>
+  </div>
+</div>
+
+<script>
+  new QRCode(document.getElementById("qr-partner"),{text:"https://www.missionaviationacademy.org/enroll",width:110,height:110,colorDark:"#0A2240",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
+  new QRCode(document.getElementById("qr-cal"),{text:"https://calendly.com/admissions-missionaviationacademy/new-meeting",width:110,height:110,colorDark:"#8B0000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
+
+  function shareCard() {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Ricardo "Tattoo" Foster · Mission Aviation Academy',
+        text: 'Florida\'s only DOL-registered Commercial Drone Pilot Apprenticeship. Partner with us.',
+        url: window.location.href
+      }).catch(()=>{});
+    } else {
+      try {
+        navigator.clipboard.writeText(window.location.href);
+        document.querySelector('.share-btn').textContent = 'Link Copied ✓';
+        setTimeout(()=>{ document.querySelector('.share-btn').textContent = 'Share This Card ↑'; }, 2000);
+      } catch(e) {}
+    }
+  }
+</script>
+</body>
+</html>
