@@ -159,6 +159,7 @@
         { href: '/community',        label: 'Community & Events' },
         { href: '/stories',          label: 'Student Stories' },
         { href: '/tour',             label: 'Tour Schedule' },
+        { href: '/bhm2027',          label: 'BHM 2027 Fly-In', badge: 'FEB', badgeColor: '#8B0000' },
       ]
     },
     { label: 'About', href: '/about' },
