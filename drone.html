@@ -98,6 +98,11 @@
     .sched-table td{padding:10px 14px;border:1px solid #dde2ea;color:var(--text);vertical-align:top;}
     .sched-table tr:nth-child(even) td{background:var(--bg);}
     .ph1{color:var(--gold)!important;font-weight:bold;}
+    .cohort-cal{margin-top:36px;}
+    .cohort-cal h3{font-size:18px;font-weight:bold;color:var(--navy);margin-bottom:6px;}
+    .cohort-cal > p{font-size:13px;color:var(--muted);margin-bottom:14px;}
+    .sched-table td.next{background:var(--gold-light)!important;font-weight:bold;color:var(--navy);box-shadow:inset 4px 0 0 var(--gold);}
+    .next-tag{display:inline-block;background:var(--gold);color:var(--navy);font-size:9px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;margin-left:6px;vertical-align:middle;}
     .sched-note{font-size:11px;color:var(--muted);margin-top:10px;}
 
     /* FAA BOX */
@@ -181,7 +186,7 @@
 
 <!-- COHORT BAR -->
 <div class="cohort-bar">
-  <p>&#128197; &nbsp; Next Cohort Starts January 4, 2027 &nbsp;&middot;&nbsp; 2 Cohorts Per Quarter &nbsp;&middot;&nbsp; Enroll Now</p>
+  <p>&#128197; &nbsp; Next Cohort Starts <span id="next-cohort">January 4, 2027</span> &nbsp;&middot;&nbsp; 2 Cohorts Per Quarter &nbsp;&middot;&nbsp; Enroll Now</p>
 </div>
 
 <!-- PROMO BAR: holiday through Jan 18, 2027; post-holiday from Jan 19, 2027 -->
@@ -256,7 +261,7 @@
     <h2 class="section-title">A Time That Fits Your Life.</h2>
     <p class="section-desc">Phases rotate each quarter across all time slots &mdash; there&#39;s always a session that works, no matter when you enroll.</p>
     <div class="schedule-header">
-      <strong>&#128197; &nbsp; Jan 4, 2027 &nbsp;&middot;&nbsp; 5-Week Program &nbsp;&middot;&nbsp; 2 Cohorts Per Quarter &nbsp;&middot;&nbsp; No Fridays or Sundays</strong>
+      <strong>&#128197; &nbsp; 2027: 8 Cohorts &nbsp;&middot;&nbsp; 5-Week Program &nbsp;&middot;&nbsp; 2 Cohorts Per Quarter &nbsp;&middot;&nbsp; No Fridays or Sundays</strong>
       <p>Winter &middot; Spring &middot; Summer &middot; Fall 2027 &nbsp;&middot;&nbsp; Zoom or in-person for Phases 1 &amp; 2 &nbsp;&middot;&nbsp; In-person required for Phase 3</p>
     </div>
     <table class="sched-table">
@@ -289,6 +294,42 @@
       </tbody>
     </table>
     <p class="sched-note">Gold = Phase 1 &nbsp;&middot;&nbsp; Phase 2 runs concurrently with Phase 3 in the final week of each cohort</p>
+    <div class="cohort-cal">
+      <h3>2027 Cohort Calendar</h3>
+      <p>Each cohort is 5 weeks (Mon&ndash;Sat). One week off between cohorts, and a two-week break between quarters when the phase time slots rotate.</p>
+      <table class="sched-table">
+        <thead>
+          <tr><th>Quarter</th><th>Cohort A</th><th>Cohort B</th><th>Quarter Break</th></tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td style="font-weight:bold;">Q1 Winter</td>
+          <td data-start="2027-01-04">Jan 4 &ndash; Feb 6</td>
+          <td data-start="2027-02-15">Feb 15 &ndash; Mar 20</td>
+          <td>Mar 22 &ndash; Apr 3</td>
+        </tr>
+        <tr>
+          <td style="font-weight:bold;">Q2 Spring</td>
+          <td data-start="2027-04-05">Apr 5 &ndash; May 8</td>
+          <td data-start="2027-05-17">May 17 &ndash; Jun 19</td>
+          <td>Jun 21 &ndash; Jul 3</td>
+        </tr>
+        <tr>
+          <td style="font-weight:bold;">Q3 Summer</td>
+          <td data-start="2027-07-05">Jul 5 &ndash; Aug 7*</td>
+          <td data-start="2027-08-16">Aug 16 &ndash; Sep 18</td>
+          <td>Sep 20 &ndash; Oct 2</td>
+        </tr>
+        <tr>
+          <td style="font-weight:bold;">Q4 Fall</td>
+          <td data-start="2027-10-04">Oct 4 &ndash; Nov 6</td>
+          <td data-start="2027-11-15">Nov 15 &ndash; Dec 18**</td>
+          <td>Holiday break &middot; next cohort Jan 3, 2028</td>
+        </tr>
+        </tbody>
+      </table>
+      <p class="sched-note">*Mon Jul 5 is the observed Independence Day holiday &nbsp;&middot;&nbsp; **Thanksgiving (Thu Nov 25) falls within this cohort</p>
+    </div>
     <div class="faa-box">
       <h3>FAA Certification &mdash; What You Need to Know</h3>
       <p>Commercial drone operations require an <strong>FAA Part 107 Remote Pilot Certificate</strong>. Our program prepares you for the FAA Aeronautical Knowledge Test &mdash; completing the course does not itself issue the certificate. After training, students independently schedule and pass the FAA Knowledge Test at an approved testing center. Test fee: <strong>$175</strong> (paid to the testing center, not MAA).</p>
@@ -391,6 +432,18 @@
 
 <script>
 (function(){
+  var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
+  var today = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  var starts = ['2027-01-04','2027-02-15','2027-04-05','2027-05-17','2027-07-05','2027-08-16','2027-10-04','2027-11-15','2028-01-03'];
+  var next = starts.filter(function(s){ return s >= today; })[0];
+  if (next) {
+    var parts = next.split('-');
+    document.getElementById('next-cohort').textContent = new Date(+parts[0], parts[1] - 1, +parts[2]).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+    var cell = document.querySelector('td[data-start="' + next + '"]');
+    if (cell) { cell.classList.add('next'); cell.insertAdjacentHTML('beforeend', '<span class="next-tag">Next</span>'); }
+  } else {
+    document.getElementById('next-cohort').textContent = 'soon \u2014 call 813-445-8889 for 2028 dates';
+  }
   if (Date.now() < Date.parse('2027-01-19T00:00:00-05:00')) return;
   document.querySelectorAll('[data-promo]').forEach(function(el){
     el.hidden = el.getAttribute('data-promo') !== 'standard';

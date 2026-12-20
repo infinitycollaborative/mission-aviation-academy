@@ -115,6 +115,16 @@
 }
 `;
 
+  const DRONE_NEXT = (() => {
+    const starts = ['2027-01-04','2027-02-15','2027-04-05','2027-05-17','2027-07-05','2027-08-16','2027-10-04','2027-11-15','2028-01-03'];
+    const d = new Date(), pad = n => String(n).padStart(2,'0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+    const next = starts.find(s => s >= today);
+    if (!next) return 'Enroll';
+    const [y,m,day] = next.split('-').map(Number);
+    return new Date(y,m-1,day).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  })();
+
   const NAV_DATA = [
     {
       label: 'Programs', items: [
@@ -125,7 +135,7 @@
         { sep: true },
         { href: '/discovery-flight',label: 'Book a Discovery Flight' },
         { href: '/ground-school',   label: 'Ground School' },
-        { href: '/drone',           label: 'Drone Training (Part 107)', badge: 'Jan 4', badgeColor: '#8B0000' },
+        { href: '/drone',           label: 'Drone Training (Part 107)', badge: DRONE_NEXT, badgeColor: '#8B0000' },
         { href: '/jrotc',           label: 'JROTC Partnership' },
         { href: '/youth-aircraft-factory', label: 'Youth Aircraft Factory', badge: 'Enroll', badgeColor: '#8B0000' },
       ]
