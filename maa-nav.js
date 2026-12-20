@@ -125,6 +125,7 @@
         { sep: true },
         { href: '/discovery-flight',label: 'Book a Discovery Flight' },
         { href: '/ground-school',   label: 'Ground School' },
+        { href: '/drone',           label: 'Drone Training (Part 107)', badge: 'Jan 4', badgeColor: '#8B0000' },
         { href: '/jrotc',           label: 'JROTC Partnership' },
         { href: '/youth-aircraft-factory', label: 'Youth Aircraft Factory', badge: 'Enroll', badgeColor: '#8B0000' },
       ]
