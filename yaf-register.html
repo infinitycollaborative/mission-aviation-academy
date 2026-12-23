@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAF Wings of History — Student Registration | Mission Aviation Academy</title>
+<meta name="description" content="Register your student for the Youth Aircraft Factory Wings of History program. Ages 9–17, Saturdays 10am–2pm, Jan 16 – Apr 10, 2027. Orientation Jan 9. $1,100 total, SUFS accepted.">
+<link rel="canonical" href="https://missionaviationacademy.org/yaf-register">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/maa-nav.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  :root {
+    --navy: #0a2240;
+    --navy-mid: #0d2d52;
+    --navy-light: #1a3a5c;
+    --gold: #c9a227;
+    --gold-light: #e8bb2d;
+    --white: #ffffff;
+    --off-white: #f8f9fb;
+    --border: #d0d7e2;
+    --text: #1a2535;
+    --muted: #5a6a80;
+    --red: #d63031;
+    --green: #00897b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0;
+  }
+  .header-top {
+    background: var(--gold);
+    padding: 6px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-top span { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); }
+  .header-main {
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .header-brand { }
+  .header-brand .org { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .header-brand h1 { font-size: 28px; font-weight: 900; color: var(--white); line-height: 1.1; }
+  .header-brand .sub { font-size: 13px; font-weight: 600; color: var(--gold); margin-top: 4px; letter-spacing: 0.5px; }
+  .header-badge {
+    background: rgba(201,162,39,0.15);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 200px;
+  }
+  .header-badge .badge-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+  .header-badge .badge-val { font-size: 15px; font-weight: 800; color: var(--gold); }
+  .header-badge .badge-sub { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  /* ── NOTICE BAR ── */
+  .notice-bar {
+    background: var(--navy-light);
+    border-top: 1px solid rgba(201,162,39,0.3);
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .notice-item { display: flex; align-items: center; gap: 8px; }
+  .notice-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .notice-item span { font-size: 12px; color: rgba(255,255,255,0.75); font-weight: 500; }
+  .notice-item strong { color: var(--gold); }
+
+  /* ── BODY WRAPPER ── */
+  .form-body {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(10,34,64,0.06);
+  }
+  .section-header {
+    background: var(--navy);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 14px; font-weight: 800; color: var(--white); letter-spacing: 0.5px; text-transform: uppercase; }
+  .section-header .section-note { font-size: 11px; color: rgba(255,255,255,0.5); margin-left: auto; font-weight: 500; }
+  .section-body { padding: 24px; }
+
+  /* ── FIELD GRID ── */
+  .field-grid { display: grid; gap: 16px; }
+  .col-2 { grid-template-columns: 1fr 1fr; }
+  .col-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .col-1-2 { grid-template-columns: 1fr 2fr; }
+  .col-2-1 { grid-template-columns: 2fr 1fr; }
+  .span-2 { grid-column: 1 / -1; }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field label .req { color: var(--red); margin-left: 2px; }
+  .field label .opt { color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 4px; font-size: 10px; }
+
+  .field input, .field select, .field textarea {
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,162,39,0.12);
+  }
+  .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a6a80' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+  .field textarea { resize: vertical; min-height: 72px; }
+
+  .field-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── RADIO / CHECKBOX GROUP ── */
+  .radio-group, .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .radio-opt, .check-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 9px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--white);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .radio-opt:hover, .check-opt:hover { border-color: var(--gold); background: rgba(201,162,39,0.04); }
+  .radio-opt input, .check-opt input { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; flex-shrink: 0; }
+  .radio-opt.selected, .check-opt.selected { border-color: var(--gold); background: rgba(201,162,39,0.08); }
+
+  /* ── PAYMENT CARDS ── */
+  .payment-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .pay-card {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .pay-card:hover { border-color: var(--gold); }
+  .pay-card.selected { border-color: var(--gold); background: rgba(201,162,39,0.06); }
+  .pay-card input[type="radio"] { position: absolute; opacity: 0; }
+  .pay-card-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .pay-card-amount { font-size: 28px; font-weight: 900; color: var(--navy); line-height: 1; }
+  .pay-card-amount.gold { color: var(--gold); }
+  .pay-card-desc { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .pay-card-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+
+  /* ── SUFS BOX ── */
+  .sufs-box {
+    background: rgba(0,137,123,0.06);
+    border: 1.5px solid rgba(0,137,123,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+  .sufs-box h4 { font-size: 13px; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+  .sufs-box p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .sufs-box a { color: var(--green); font-weight: 600; }
+
+  /* ── SIGNATURE AREA ── */
+  .sig-area {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    min-height: 80px;
+    background: var(--white);
+    position: relative;
+  }
+  .sig-line {
+    border-bottom: 1.5px solid var(--navy);
+    margin-top: 50px;
+    margin-bottom: 6px;
+    width: 100%;
+  }
+  .sig-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+  /* ── ACKNOWLEDGMENT LIST ── */
+  .ack-list { display: flex; flex-direction: column; gap: 12px; }
+  .ack-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--off-white);
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .ack-item:hover { border-color: var(--gold); }
+  .ack-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); flex-shrink: 0; margin-top: 1px; cursor: pointer; }
+  .ack-item-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .ack-item-text strong { color: var(--navy); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+
+  /* ── SUBMIT BUTTON ── */
+  .submit-wrap {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 1px 4px rgba(10,34,64,0.06);
+  }
+  .submit-info h3 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .submit-info p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .btn-submit {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    transition: background 0.15s, transform 0.1s;
+    font-family: inherit;
+  }
+  .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-print {
+    background: transparent;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .btn-print:hover { background: var(--navy); color: var(--white); }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 20px 40px;
+    font-size: 11.5px;
+    margin-top: 20px;
+  }
+  .page-footer strong { color: var(--gold); }
+
+  /* ── PRINT STYLES ── */
+  @media print {
+    body { background: white; font-size: 11px; }
+    .page-header { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .form-body { max-width: 100%; margin: 0; padding: 10px; }
+    .section { break-inside: avoid; box-shadow: none; }
+    .btn-submit, .btn-print, .submit-wrap { display: none; }
+    .field input, .field select, .field textarea {
+      border: 1px solid #999;
+      background: white;
+      min-height: 28px;
+    }
+    .payment-cards { grid-template-columns: repeat(3, 1fr); }
+    .page-footer { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .header-main { flex-direction: column; align-items: flex-start; }
+    .header-badge { min-width: 100%; }
+    .col-2, .col-3, .col-1-2, .col-2-1 { grid-template-columns: 1fr; }
+    .payment-cards { grid-template-columns: 1fr; }
+    .submit-wrap { flex-direction: column; }
+    .notice-bar { padding: 10px 20px; }
+    .form-body { margin: 16px auto; }
+    .header-main { padding: 20px; }
+    .section-body { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="header-top">
+    <span>People &middot; Purpose &middot; Possibilities</span>
+    <span>Infinity Aero Club Tampa Bay, Inc. (iACT) &middot; 501(c)(3) &middot; EIN 85-1110607</span>
+  </div>
+  <div class="header-main">
+    <div class="header-brand">
+      <div class="org">Mission Aviation Academy &mdash; Youth Aircraft Factory</div>
+      <h1>Student Registration</h1>
+      <div class="sub">Wings of History &mdash; Q1 &bull; Jan 9 &ndash; Apr 10, 2027</div>
+    </div>
+    <div class="header-badge">
+      <div class="badge-label">Total Program Investment</div>
+      <div class="badge-val">$1,100 per student</div>
+      <div class="badge-sub">$200 reg &bull; $900 tuition &bull; SUFS eligible</div>
+    </div>
+  </div>
+  <div class="notice-bar">
+    <div class="notice-item"><div class="notice-dot"></div><span><strong>Saturdays 10am–2pm</strong> &middot; 4639 Birdsong Blvd, Wesley Chapel, FL 33559</span></div>
+    <div class="notice-item"><div class="notice-dot"></div><span>Ages <strong>9–17</strong> &middot; Max <strong>16 students</strong> per cohort</span></div>
+    <div class="notice-item"><div class="notice-dot"></div><span>Questions: <strong>(813) 445-8889</strong> &middot; missionaviationacademy.org</span></div>
+  </div>
+</div>
+
+<!-- FORM BODY -->
+<div class="form-body">
+<form id="regForm" novalidate>
+  <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+
+  <!-- SECTION 1: STUDENT INFO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Student Information</h2>
+      <span class="section-note">Required fields marked <span style="color:var(--red);">*</span></span>
+    </div>
+    <div class="section-body">
+      <div class="field-grid col-2">
+        <div class="field">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" name="student_first" placeholder="Legal first name" required>
+        </div>
+        <div class="field">
+          <label>Last Name <span class="req">*</span></label>
+          <input type="text" name="student_last" placeholder="Legal last name" required>
+        </div>
+        <div class="field">
+          <label>Preferred Name / Callsign <span class="opt">(optional)</span></label>
+          <input type="text" name="student_preferred" placeholder="What they go by">
+        </div>
+        <div class="field">
+          <label>Date of Birth <span class="req">*</span></label>
+          <input type="date" name="student_dob" required>
+        </div>
+        <div class="field">
+          <label>Age at Enrollment <span class="req">*</span></label>
+          <select name="student_age" required>
+            <option value="">Select age</option>
+            <option>9</option><option>10</option><option>11</option><option>12</option>
+            <option>13</option><option>14</option><option>15</option><option>16</option><option>17</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>T-Shirt Size <span class="req">*</span></label>
+          <select name="student_shirt" required>
+            <option value="">Select size</option>
+            <option>Youth S (6–8)</option>
+            <option>Youth M (10–12)</option>
+            <option>Youth L (14–16)</option>
+            <option>Adult S</option>
+            <option>Adult M</option>
+            <option>Adult L</option>
+            <option>Adult XL</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Current School <span class="req">*</span></label>
+          <input type="text" name="student_school" placeholder="School name" required>
+        </div>
+        <div class="field">
+          <label>Grade Level <span class="req">*</span></label>
+          <select name="student_grade" required>
+            <option value="">Select grade</option>
+            <option>3rd</option><option>4th</option><option>5th</option><option>6th</option>
+            <option>7th</option><option>8th</option><option>9th</option><option>10th</option>
+            <option>11th</option><option>12th</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label>Accommodations / Special Needs <span class="opt">(if any — helps us support your student)</span></label>
+          <textarea name="student_accommodations" placeholder="IEP, 504 plan, sensory needs, learning style, any information that helps our instructors"></textarea>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="field-grid">
+        <div class="field">
+          <label>How did you hear about MAA? <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="referral" value="social"> Social Media</label>
+            <label class="radio-opt"><input type="radio" name="referral" value="friend"> Friend / Family</label>
+            <label class="radio-opt"><input type="radio" name="referral" value="school"> School / Teacher</label>
+            <label class="radio-opt"><input type="radio" name="referral" value="flyer"> Flyer</label>
+            <label class="radio-opt"><input type="radio" name="referral" value="event"> Event / Info Session</label>
+            <label class="radio-opt"><input type="radio" name="referral" value="other"> Other</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: PARENT / GUARDIAN -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Parent / Guardian Information</h2>
+    </div>
+    <div class="section-body">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Primary guardian is the main point of contact for all program communications.</p>
+      <div class="field-grid col-2">
+        <div class="field">
+          <label>Guardian 1 — Full Name <span class="req">*</span></label>
+          <input type="text" name="g1_name" placeholder="Full legal name" required>
+        </div>
+        <div class="field">
+          <label>Relationship to Student <span class="req">*</span></label>
+          <select name="g1_relationship" required>
+            <option value="">Select</option>
+            <option>Mother</option><option>Father</option><option>Stepparent</option>
+            <option>Legal Guardian</option><option>Grandparent</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Cell Phone <span class="req">*</span></label>
+          <input type="tel" name="g1_phone" placeholder="(813) 000-0000" required>
+        </div>
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" name="g1_email" placeholder="primary@email.com" required>
+        </div>
+        <div class="field">
+          <label>Home Address <span class="req">*</span></label>
+          <input type="text" name="address_street" placeholder="Street address" required>
+        </div>
+        <div class="field">
+          <label>City <span class="req">*</span></label>
+          <input type="text" name="address_city" placeholder="City" required>
+        </div>
+        <div class="field">
+          <label>State <span class="req">*</span></label>
+          <input type="text" name="address_state" placeholder="FL" required maxlength="2">
+        </div>
+        <div class="field">
+          <label>ZIP Code <span class="req">*</span></label>
+          <input type="text" name="address_zip" placeholder="33544" required maxlength="10">
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Guardian 2 <span style="font-style:italic;">(optional — complete if applicable)</span></p>
+      <div class="field-grid col-2">
+        <div class="field">
+          <label>Guardian 2 — Full Name <span class="opt">(optional)</span></label>
+          <input type="text" name="g2_name" placeholder="Full name">
+        </div>
+        <div class="field">
+          <label>Relationship to Student</label>
+          <select name="g2_relationship">
+            <option value="">Select</option>
+            <option>Mother</option><option>Father</option><option>Stepparent</option>
+            <option>Legal Guardian</option><option>Grandparent</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Cell Phone</label>
+          <input type="tel" name="g2_phone" placeholder="(813) 000-0000">
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" name="g2_email" placeholder="secondary@email.com">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: EMERGENCY CONTACT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Emergency Contact</h2>
+      <span class="section-note">Must be different from Guardian 1</span>
+    </div>
+    <div class="section-body">
+      <div class="field-grid col-3">
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="ec_name" placeholder="Emergency contact name" required>
+        </div>
+        <div class="field">
+          <label>Relationship <span class="req">*</span></label>
+          <input type="text" name="ec_relationship" placeholder="Aunt, Uncle, Grandparent…" required>
+        </div>
+        <div class="field">
+          <label>Phone <span class="req">*</span></label>
+          <input type="tel" name="ec_phone" placeholder="(813) 000-0000" required>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: MEDICAL -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Medical &amp; Health Information</h2>
+      <span class="section-note">Confidential — instructors only</span>
+    </div>
+    <div class="section-body">
+      <div class="field-grid col-2">
+        <div class="field">
+          <label>Known Allergies <span class="opt">(food, environmental, medication)</span></label>
+          <input type="text" name="allergies" placeholder="None / list here">
+        </div>
+        <div class="field">
+          <label>Current Medications <span class="opt">(if carried to class)</span></label>
+          <input type="text" name="medications" placeholder="None / list name &amp; dose">
+        </div>
+        <div class="field span-2">
+          <label>Medical Conditions / Notes <span class="opt">(asthma, diabetes, ADHD, etc.)</span></label>
+          <textarea name="medical_notes" placeholder="Anything our instructors should be aware of to keep your student safe and supported"></textarea>
+        </div>
+        <div class="field">
+          <label>Primary Physician <span class="opt">(optional)</span></label>
+          <input type="text" name="physician_name" placeholder="Dr. Name">
+        </div>
+        <div class="field">
+          <label>Physician Phone <span class="opt">(optional)</span></label>
+          <input type="tel" name="physician_phone" placeholder="(000) 000-0000">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: PROGRAM SELECTION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Program &amp; Session Details</h2>
+    </div>
+    <div class="section-body">
+      <div class="field-grid">
+        <div class="field">
+          <label>Sibling Enrollment <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="sibling" value="no" checked> No — first student from our family</label>
+            <label class="radio-opt"><input type="radio" name="sibling" value="yes"> Yes — sibling already enrolled (save $200 registration fee)</label>
+          </div>
+          <div class="field-hint" id="sibling-hint" style="display:none;color:var(--green);font-weight:600;">&#10003; Sibling discount applied — $200 registration fee waived. Total: $900.</div>
+        </div>
+        <div class="field" id="sibling-name-field" style="display:none;">
+          <label>Enrolled Sibling's Name</label>
+          <input type="text" name="sibling_name" placeholder="Name of sibling already enrolled">
+        </div>
+        <div class="field">
+          <label>Prior Aviation / Aerospace Experience <span class="opt">(helps us group students)</span></label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="experience" value="none"> None — total beginner</label>
+            <label class="radio-opt"><input type="radio" name="experience" value="some"> Some — model kits, RC, drones</label>
+            <label class="radio-opt"><input type="radio" name="experience" value="moderate"> Moderate — flight sim, robotics, STEM club</label>
+            <label class="radio-opt"><input type="radio" name="experience" value="advanced"> Advanced — EAA Young Eagles, flight lessons</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: PAYMENT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Payment Selection</h2>
+      <span class="section-note">Total always $1,100 &bull; SUFS accepted</span>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>Choose your payment option <span class="req">*</span></label>
+        <div class="payment-cards">
+          <label class="pay-card" id="pay-opt-1">
+            <input type="radio" name="payment_option" value="register_now" checked>
+            <div class="pay-card-label">Anytime Now</div>
+            <div class="pay-card-amount">$200</div>
+            <div class="pay-card-desc">Registration fee only. Holds your seat. Remaining balance due Jan 9 ($450) + Jan 16 ($450).</div>
+            <div class="pay-card-badge">Start Today</div>
+          </label>
+          <label class="pay-card" id="pay-opt-2">
+            <input type="radio" name="payment_option" value="orientation_start">
+            <div class="pay-card-label">Jan 9 — Orientation Day</div>
+            <div class="pay-card-amount gold">$650</div>
+            <div class="pay-card-desc">$200 reg + $450 advance tuition. Bring to Orientation. Remaining $450 due Jan 16.</div>
+            <div class="pay-card-badge" style="background:var(--navy);color:var(--gold);">Most Common</div>
+          </label>
+          <label class="pay-card" id="pay-opt-3">
+            <input type="radio" name="payment_option" value="sufs">
+            <div class="pay-card-label">SUFS Scholarship</div>
+            <div class="pay-card-amount" style="color:var(--green);font-size:22px;">Scholarship</div>
+            <div class="pay-card-desc">Step Up for Students Tiered Programs 1–4. Registration fee may still apply.</div>
+            <div class="pay-card-badge" style="background:var(--green);color:white;">SUFS Eligible</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="sufs-box" id="sufs-info" style="display:none;">
+        <h4>&#127891; Step Up For Students (SUFS) Information</h4>
+        <p>MAA accepts SUFS Tiered Programs 1–4. Bring your award letter to Orientation Day (Jan 9). Questions about eligibility: <a href="https://www.stepupforstudents.org" target="_blank">stepupforstudents.org</a> or call (877) 735-7837.</p>
+        <div class="field-grid col-2" style="margin-top:10px;">
+          <div class="field">
+            <label>SUFS Student ID <span class="opt">(if known)</span></label>
+            <input type="text" name="sufs_id" placeholder="SUFS student ID number">
+          </div>
+          <div class="field">
+            <label>SUFS Tier</label>
+            <select name="sufs_tier">
+              <option value="">Select tier</option>
+              <option>Tier 1</option><option>Tier 2</option><option>Tier 3</option><option>Tier 4</option><option>Not sure</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;padding:14px 18px;background:rgba(201,162,39,0.08);border:1.5px solid rgba(201,162,39,0.3);border-radius:8px;">
+        <p style="font-size:12.5px;color:var(--navy);font-weight:600;">&#128274; Refund Policy: The $200 registration fee is non-refundable. The $450 advance tuition is 100% refundable if requested before Jan 16, 2027. After instruction begins, tuition is non-refundable.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: PHOTO RELEASE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Photo &amp; Media Release</h2>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">MAA documents the program journey for educational records, social media, grant reporting, and marketing materials. Photos and video may feature students working on aircraft builds, in-class activities, and events.</p>
+      <div class="field">
+        <label>Media Release Authorization <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="photo_release" value="full" required> &#10003; Yes — I authorize MAA to photograph/video my student for all program purposes</label>
+          <label class="radio-opt"><input type="radio" name="photo_release" value="limited"> Partial — Internal/grant use only, no social media</label>
+          <label class="radio-opt"><input type="radio" name="photo_release" value="none"> No — I do not authorize photography or video</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: ACKNOWLEDGMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h2>Acknowledgments &amp; Agreements</h2>
+      <span class="section-note">Please check all that apply</span>
+    </div>
+    <div class="section-body">
+      <div class="ack-list">
+        <label class="ack-item">
+          <input type="checkbox" name="ack_rules" required>
+          <div class="ack-item-text"><strong>Program Rules:</strong> I understand that students must wear closed-toe shoes to every class, attend Saturday sessions (10am–2pm), and follow all safety protocols in the build space. Open lab (Fridays 1–5pm) is available for makeup sessions.</div>
+        </label>
+        <label class="ack-item">
+          <input type="checkbox" name="ack_safety" required>
+          <div class="ack-item-text"><strong>Safety &amp; Liability:</strong> I acknowledge that the Youth Aircraft Factory program involves hands-on aerospace and aircraft construction activities. MAA takes all reasonable precautions; I accept responsibility for any risk associated with participation in this program.</div>
+        </label>
+        <label class="ack-item">
+          <input type="checkbox" name="ack_payment" required>
+          <div class="ack-item-text"><strong>Payment &amp; Refund Policy:</strong> I understand the $200 registration fee is non-refundable and that tuition becomes non-refundable once instruction begins (Jan 16, 2027). The total program cost for Q1 is $1,100 ($200 registration + $900 tuition).</div>
+        </label>
+        <label class="ack-item">
+          <input type="checkbox" name="ack_credentials" required>
+          <div class="ack-item-text"><strong>Program Credentials:</strong> I understand that my student will receive an MAA enrichment certificate, an EAA aircraft build logbook entry (which counts toward the A&amp;P license pathway), and credit toward continuing quarters (Q2–Q4).</div>
+        </label>
+        <label class="ack-item">
+          <input type="checkbox" name="ack_accurate" required>
+          <div class="ack-item-text"><strong>Accuracy:</strong> I certify that all information provided in this registration form is accurate and complete to the best of my knowledge.</div>
+        </label>
+      </div>
+
+      <hr class="divider">
+
+      <!-- SIGNATURES -->
+      <div class="field-grid col-2" style="margin-top:4px;">
+        <div class="field">
+          <label>Parent / Guardian Signature <span class="req">*</span></label>
+          <input type="text" name="signature_guardian" placeholder="Type full legal name as signature" required>
+          <div class="field-hint">Typed name constitutes legal electronic signature</div>
+        </div>
+        <div class="field">
+          <label>Date <span class="req">*</span></label>
+          <input type="date" name="signature_date" required>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-wrap">
+    <div class="submit-info">
+      <h3>Ready to secure your student's spot?</h3>
+      <p>After submitting, you'll receive a confirmation email within 24 hours.<br>Bring payment to Orientation Day, Jan 9, 2027 &bull; (813) 445-8889</p>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+      <button type="button" class="btn-print" onclick="window.print()">&#128438; Print Form</button>
+      <button type="submit" class="btn-submit">Submit Registration &#8594;</button>
+    </div>
+  </div>
+
+</form>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <strong>Mission Aviation Academy</strong> &mdash; Youth Aircraft Factory &bull; Wings of History &bull; Q1 2027<br>
+  4639 Birdsong Blvd &bull; Wesley Chapel, FL 33559 &bull; Tampa North Aero Park (X39) &bull; (813) 445-8889 &bull; missionaviationacademy.org<br>
+  Infinity Aero Club Tampa Bay, Inc. (iACT) &bull; 501(c)(3) &bull; EIN 85-1110607 &bull; <em>It's ALL About the Kids.</em><br>
+  iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate.
+</div>
+
+<script>
+  // Sibling toggle
+  document.querySelectorAll('input[name="sibling"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const yes = document.querySelector('input[name="sibling"][value="yes"]').checked;
+      document.getElementById('sibling-hint').style.display = yes ? 'block' : 'none';
+      document.getElementById('sibling-name-field').style.display = yes ? 'block' : 'none';
+    });
+  });
+
+  // Payment card highlight + SUFS reveal
+  document.querySelectorAll('input[name="payment_option"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.querySelectorAll('.pay-card').forEach(c => c.classList.remove('selected'));
+      r.closest('.pay-card').classList.add('selected');
+      document.getElementById('sufs-info').style.display =
+        r.value === 'sufs' ? 'block' : 'none';
+    });
+  });
+  // Init first card as selected
+  document.getElementById('pay-opt-1').classList.add('selected');
+
+  // Radio group highlight
+  document.querySelectorAll('.radio-opt input').forEach(r => {
+    r.addEventListener('change', () => {
+      const group = r.closest('.radio-group');
+      group.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+      r.closest('.radio-opt').classList.add('selected');
+    });
+  });
+
+  // Ack item highlight
+  document.querySelectorAll('.ack-item input').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('.ack-item').style.borderColor = cb.checked ? 'var(--gold)' : 'var(--border)';
+      cb.closest('.ack-item').style.background = cb.checked ? 'rgba(201,162,39,0.05)' : 'var(--off-white)';
+    });
+  });
+
+  // Submissions go to /api/lead, which creates the parent/guardian as a GHL
+  // contact and attaches the registration as a contact note server-side.
+  const LABELS = {
+    student_first:'Student first name', student_last:'Student last name', student_preferred:'Preferred name',
+    student_dob:'Date of birth', student_age:'Age', student_grade:'Grade', student_school:'School',
+    student_shirt:'T-shirt size', student_accommodations:'Accommodations',
+    g1_name:'Guardian 1 name', g1_relationship:'Guardian 1 relationship', g1_phone:'Guardian 1 phone', g1_email:'Guardian 1 email',
+    g2_name:'Guardian 2 name', g2_relationship:'Guardian 2 relationship', g2_phone:'Guardian 2 phone', g2_email:'Guardian 2 email',
+    address_street:'Street', address_city:'City', address_state:'State', address_zip:'ZIP',
+    ec_name:'Emergency contact', ec_relationship:'Emergency relationship', ec_phone:'Emergency phone',
+    allergies:'Allergies', medications:'Medications', medical_notes:'Medical notes',
+    physician_name:'Physician', physician_phone:'Physician phone',
+    sibling:'Sibling enrolled', sibling_name:'Sibling name', experience:'Experience level',
+    payment_option:'Payment option', sufs_id:'SUFS student ID', sufs_tier:'SUFS tier',
+    photo_release:'Photo release', referral:'How they heard about us',
+    signature_guardian:'Guardian signature', signature_date:'Signature date'
+  };
+
+  document.getElementById('regForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.btn-submit');
+
+    if (!this.checkValidity()) {
+      this.reportValidity();
+      return;
+    }
+
+    btn.textContent = 'Submitting…';
+    btn.disabled = true;
+
+    const fd = new FormData(this);
+    const get = (k) => String(fd.get(k) || '').trim();
+    const details = { Program: 'YAF Wings of History Q1 2027' };
+    for (const [key, label] of Object.entries(LABELS)) {
+      const v = get(key);
+      if (v) details[label] = v;
+    }
+    details['Acknowledgments'] = 'All five accepted';
+    details['Submitted'] = new Date().toISOString();
+
+    const guardian = get('g1_name').split(/\s+/);
+    const payload = {
+      form: 'yaf-registration',
+      company: get('company'),
+      email: get('g1_email'),
+      firstName: guardian[0] || '',
+      lastName: guardian.slice(1).join(' '),
+      phone: get('g1_phone'),
+      address1: get('address_street'),
+      city: get('address_city'),
+      state: get('address_state'),
+      postalCode: get('address_zip'),
+      paymentOption: get('payment_option'),
+      sibling: get('sibling') || 'no',
+      photoRelease: get('photo_release'),
+      details
+    };
+
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Server error');
+
+      btn.textContent = '✓ Submitted! Confirmation email coming within 24 hrs.';
+      btn.style.background = '#00897b';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const banner = document.createElement('div');
+      banner.setAttribute('role', 'status');
+      banner.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#00897b;color:white;text-align:center;padding:16px;font-weight:700;font-size:15px;z-index:9999;';
+      banner.textContent = '✓ Registration received! Check your email within 24 hours. See you at Orientation, Saturday Jan 9!';
+      document.body.prepend(banner);
+    } catch (err) {
+      btn.textContent = 'Submit Registration →';
+      btn.disabled = false;
+      btn.style.background = '';
+      alert((err && err.message && err.message !== 'Server error' ? err.message + '\n\n' : '') +
+        'If this keeps happening, please call (813) 445-8889 or email admissions@missionaviationacademy.org to register.');
+    }
+  });
+
+  // Auto-fill today's date in signature
+  document.querySelector('input[name="signature_date"]').value =
+    new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
