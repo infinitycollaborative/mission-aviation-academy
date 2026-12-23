@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Youth Aircraft Factory — Build a Plane Program | Mission Aviation Academy</title>
-<meta name="description" content="Kids build a real airplane at Tampa North Aero Park (X39). Ages 10–17 · $300/month · 16 seats · Sessions start January 2027. Mission Aviation Academy, Lutz, FL.">
+<meta name="description" content="Kids build a real airplane at Tampa North Aero Park (X39). Ages 10–17 · $300/month · 16 seats · Free info sessions Dec 26, Jan 2, 9 &amp; 16 · Program starts Saturday, January 23, 2027. Mission Aviation Academy, Lutz, FL.">
 
 <link rel="canonical" href="https://missionaviationacademy.org/youth-aircraft-factory">
 
@@ -13,11 +13,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://missionaviationacademy.org/youth-aircraft-factory">
 <meta property="og:title" content="Youth Aircraft Factory — Build a Plane | Mission Aviation Academy">
-<meta property="og:description" content="Kids 10–17 build a real kit aircraft at Tampa North Aero Park. $300/month. 16 seats. January 2027. Register now.">
+<meta property="og:description" content="Kids 10–17 build a real kit aircraft at Tampa North Aero Park. $300/month. 16 seats. Starts Saturday, January 23, 2027. Free info sessions on Saturdays before then.">
 <meta property="og:image" content="https://missionaviationacademy.org/images/yaf-photo-1.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Youth Aircraft Factory — Build a Plane">
-<meta name="twitter:description" content="Kids build a REAL airplane at X39 Tampa. $300/month · 16 seats · Jan 2027 · Mission Aviation Academy">
+<meta name="twitter:description" content="Kids build a REAL airplane at X39 Tampa. $300/month · 16 seats · Starts Jan 23, 2027 · Mission Aviation Academy">
 <meta name="twitter:image" content="https://missionaviationacademy.org/images/yaf-photo-1.jpeg">
 
 <!-- Schema.org structured data -->
@@ -206,6 +206,19 @@ button{cursor:pointer;border:none;font-family:inherit}
 .register-note strong{color:var(--dark)}
 
 /* ══ REGISTER ════════════════════════════════════════════════════════════════ */
+.info-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:2rem 0 1.5rem;}
+.info-date{background:#fff;border:1px solid rgba(13,34,64,.12);border-top:4px solid var(--gold);border-radius:var(--radius);padding:1.1rem 1rem;text-align:center;}
+.info-date .dow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
+.info-date .day{font-family:var(--font-head);font-weight:900;font-size:1.9rem;line-height:1.1;color:var(--navy);}
+.info-date .what{font-size:.8rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-top:.25rem;}
+.info-date.start{background:var(--navy);border-top-color:var(--red);}
+.info-date.start .day{color:#fff;}
+.info-date.start .dow{color:rgba(255,255,255,.6);}
+.info-date.past{opacity:.45;}
+.info-date.past .what::after{content:' · Passed';}
+.info-note{font-size:.95rem;color:var(--dim);max-width:720px;line-height:1.65;margin-bottom:1.5rem;}
+.info-ctas{display:flex;flex-wrap:wrap;gap:.75rem;}
+.info-ctas .btn-outline{border-color:var(--navy);color:var(--navy);}
 .register-section{background:var(--navy);padding:4rem 0;border-top:5px solid var(--yellow);}
 .reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
 .reg-info h2{
@@ -275,7 +288,7 @@ button{cursor:pointer;border:none;font-family:inherit}
     </div>
 
     <div class="hero-text">
-      <p class="hero-eyebrow">Now Enrolling · January 2027</p>
+      <p class="hero-eyebrow">Now Enrolling · Starts Saturday, Jan 23, 2027</p>
       <h1 class="hero-title">Youth<br><em>Aircraft</em><br>Factory</h1>
       <p class="hero-sub">Where Kids Build Planes</p>
       <div class="hero-tags" role="list">
@@ -286,7 +299,7 @@ button{cursor:pointer;border:none;font-family:inherit}
       </div>
       <div class="hero-ctas">
         <a href="#register" class="btn btn-primary">Reserve Your Seat</a>
-        <a href="#how-it-works" class="btn btn-outline">See How It Works</a>
+        <a href="#info-sessions" class="btn btn-outline">Free Info Sessions</a>
       </div>
       <p class="hero-heritage">Mentored by the Tuskegee Airmen · Red Tail Heritage · Build-to-Credential Pathway</p>
     </div>
@@ -311,7 +324,7 @@ button{cursor:pointer;border:none;font-family:inherit}
     <span class="scarcity-sep" aria-hidden="true">·</span>
     <span class="scarcity-label">0 Excuses</span>
     <span class="scarcity-sep" aria-hidden="true">·</span>
-    <span class="scarcity-note">Sessions start each quarter · Next session <strong style="color:#fff">January 2027</strong></span>
+    <span class="scarcity-note">Sessions start each quarter · Next session starts <strong style="color:#fff">Saturday, January 23, 2027</strong></span>
   </div>
 </div>
 
@@ -439,6 +452,36 @@ button{cursor:pointer;border:none;font-family:inherit}
   </div>
 </section>
 
+<!-- ══ INFO SESSIONS ═════════════════════════════════════════════════════════════ -->
+<section class="section" id="info-sessions">
+  <div class="container">
+    <p class="section-label">January 2027 Session</p>
+    <h2 class="section-title">Info Sessions &amp; Start Date</h2>
+    <p class="section-sub">Join a free information session on any of these Saturdays before the program begins. Pick a time that works for your family &mdash; we can also go over simulator sessions and a discovery flight on the same call.</p>
+    <div class="info-dates" role="list">
+      <div class="info-date" data-date="2026-12-26" role="listitem"><div class="dow">Saturday</div><div class="day">Dec 26</div><div class="what">Info Session</div></div>
+      <div class="info-date" data-date="2027-01-02" role="listitem"><div class="dow">Saturday</div><div class="day">Jan 2</div><div class="what">Info Session</div></div>
+      <div class="info-date" data-date="2027-01-09" role="listitem"><div class="dow">Saturday</div><div class="day">Jan 9</div><div class="what">Info Session</div></div>
+      <div class="info-date" data-date="2027-01-16" role="listitem"><div class="dow">Saturday</div><div class="day">Jan 16</div><div class="what">Info Session</div></div>
+      <div class="info-date start" data-date="2027-01-23" role="listitem"><div class="dow">Saturday</div><div class="day">Jan 23</div><div class="what">Orientation &amp; Program Start</div></div>
+    </div>
+    <p class="info-note">The program begins with orientation on <strong>Saturday, January 23, 2027</strong> and continues every Saturday per the program schedule. Families are also welcome at our <a href="/saturday" style="color:var(--navy);font-weight:700;">Saturday Open House</a>.</p>
+    <div class="info-ctas">
+      <a href="#register" class="btn btn-primary">Book an Info Session Time</a>
+      <a href="/saturday" class="btn btn-outline">Saturday Open House</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var d=new Date(),p=function(n){return(n<10?'0':'')+n;};
+  var today=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  document.querySelectorAll('.info-date[data-date]').forEach(function(el){
+    if(el.getAttribute('data-date')<today&&!el.classList.contains('start'))el.classList.add('past');
+  });
+})();
+</script>
+
 <!-- ══ REGISTER ════════════════════════════════════════════════════════════════ -->
 <section class="register-section" id="register" aria-label="Registration">
   <div class="container">
@@ -446,7 +489,7 @@ button{cursor:pointer;border:none;font-family:inherit}
 
       <div class="reg-info">
         <h2>Reserve Your Seat<br><span class="accent">Before It's Gone</span></h2>
-        <p>Only 16 seats available. Sessions fill fast. The January 2027 session is now open — secure your child's spot by booking a 15-minute admissions interview.</p>
+        <p>Only 16 seats available. Sessions fill fast. The January 2027 session starts Saturday, January 23 — secure your child's spot by booking a 15-minute admissions interview or a free info session before then.</p>
         <ul class="contact-list" aria-label="Contact information">
           <li>
             <span class="icon" aria-hidden="true">📍</span>
@@ -454,7 +497,7 @@ button{cursor:pointer;border:none;font-family:inherit}
           </li>
           <li>
             <span class="icon" aria-hidden="true">📅</span>
-            <span>Saturday sessions · 4 hrs each · Starts January 2027</span>
+            <span>Saturday sessions · 4 hrs each · Orientation &amp; first build day Saturday, January 23, 2027</span>
           </li>
           <li>
             <span class="icon" aria-hidden="true">📞</span>
