@@ -15,6 +15,8 @@
  */
 
 const GHL_ENDPOINT = "https://services.leadconnectorhq.com/contacts/upsert";
+const GHL_NOTES_ENDPOINT = (contactId) =>
+  `https://services.leadconnectorhq.com/contacts/${encodeURIComponent(contactId)}/notes`;
 const GHL_API_VERSION = "2021-07-28";
 
 // Each form maps to the tags that fire its GHL workflow, and where the
@@ -55,6 +57,14 @@ const FORMS = {
     tags: ["career-evaluator-lead", "website-signup"],
     source: "Website — Career Evaluator",
     redirect: null,
+  },
+  // The parent/guardian is the contact; the student's details travel as a
+  // contact note so no GHL custom-field IDs are needed.
+  "yaf-registration": {
+    tags: ["yaf-registration-q1-2027", "website-signup"],
+    source: "Website — YAF Wings of History Registration",
+    redirect: null,
+    note: "YAF Wings of History Q1 2027 — Student Registration",
   },
 };
 
@@ -111,6 +121,12 @@ module.exports = async (req, res) => {
   if (body.ageBand) tags.push(`age-${slug(body.ageBand)}`);
   if (body.grade)   tags.push(`grade-${slug(body.grade)}`);
   if (body.orgType) tags.push(`org-${slug(body.orgType)}`);
+  if (body.paymentOption) tags.push(`payment-${slug(body.paymentOption)}`);
+  if (body.sibling)       tags.push(`sibling-${slug(body.sibling)}`);
+  if (body.photoRelease)  tags.push(`photo-release-${slug(body.photoRelease)}`);
+
+  const note = form.note ? buildNote(form.note, body.details) : null;
+  if (form.note && !note) return fail(req, res, 400, "Registration details are missing.");
 
   const phone = String(body.phone || "").trim().replace(/[^0-9+\-() ]/g, "") || undefined;
 
@@ -129,6 +145,10 @@ module.exports = async (req, res) => {
         lastName,
         name: [firstName, lastName].filter(Boolean).join(" ") || undefined,
         phone,
+        address1: clean(body.address1, 200),
+        city: clean(body.city, 100),
+        state: clean(body.state, 50),
+        postalCode: clean(body.postalCode, 20),
         tags,
         source: form.source,
       }),
@@ -138,6 +158,25 @@ module.exports = async (req, res) => {
       const detail = await ghl.text();
       console.error("GHL rejected the contact", { status: ghl.status, detail });
       return fail(req, res, 502, "We could not complete your signup.");
+    }
+
+    if (note) {
+      const contactId = (await ghl.json().catch(() => ({})))?.contact?.id;
+      const saved = contactId && await fetch(GHL_NOTES_ENDPOINT(contactId), {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Version: GHL_API_VERSION,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ body: note }),
+      });
+      if (!saved || !saved.ok) {
+        // The contact exists but the student's details do not — tell the
+        // family to call rather than let a registration go half-recorded.
+        console.error("GHL note not saved", { form: body.form, contactId, status: saved && saved.status });
+        return fail(req, res, 502, "We saved your contact details but could not finish the registration. Please call 813-445-8889 so we can complete it.");
+      }
     }
 
     return succeed(req, res, form.redirect);
@@ -191,6 +230,22 @@ function parseBody(raw) {
 function splitName(value) {
   const parts = String(value || "").trim().split(/\s+/).filter(Boolean);
   return { firstName: parts[0] || "", lastName: parts.slice(1).join(" ") };
+}
+
+// Trimmed, length-capped string, or undefined so GHL leaves the field alone.
+function clean(value, max) {
+  const text = String(value || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+  return text ? text.slice(0, max) : undefined;
+}
+
+// Flattens { "Label": "value" } into a plain-text note, capped in size.
+function buildNote(title, details) {
+  if (!details || typeof details !== "object") return null;
+  const lines = Object.entries(details)
+    .slice(0, 80)
+    .map(([k, v]) => `${clean(k, 80) || "Field"}: ${String(v ?? "").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ").trim().slice(0, 1000) || "—"}`);
+  if (!lines.length) return null;
+  return `${title}\n\n${lines.join("\n")}`.slice(0, 20000);
 }
 
 function slug(value) {
