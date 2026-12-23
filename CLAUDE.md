@@ -12,8 +12,9 @@
 1. **Make the change.**
 2. **Run the audit script** immediately after:
    ```bash
-   python3 /tmp/claude-0/-home-user-mission-aviation-academy/68c00f99-7554-574e-97fb-756f3bf2bf2d/scratchpad/audit.py
+   python3 tools/audit.py
    ```
+   (Lives in the repo; `tools/` is excluded from the Vercel deploy via `.vercelignore`. Update its skip lists when adding standalone or redirect-only pages.)
 3. **Fix every CRIT and HIGH** before committing. Review MEDs and LOWs — fix if quick.
 4. **Code review** — after the audit passes, verify the changed files by checking:
    - Key wiring (links, form actions, hidden fields, JS handlers) is correct
@@ -21,6 +22,7 @@
    - New pages have correct canonical, EIN footer, and maa-nav.js
    - Confirm Vercel deployment READY on the correct commit SHA
 5. **Commit + push** only when audit shows 0 CRIT / 0 HIGH and code review passes.
+6. **Deploy** — push to the session's dev branch, open a PR to `main`, merge, then confirm the Vercel deployment for the merge SHA reports `success`.
 
 > This rule applies to every session, every change, no exceptions.
 
@@ -40,6 +42,26 @@
 - Students flown: **1,380+**
 - SUFS cycle value: **$8,000/student/cycle**
 - B.O.S.S. Moves — always formatted as "B.O.S.S. Moves" (not "BOSS MOVES")
+- Phone: **813-445-8889** (never 8899). Facility ZIP: **33559** (not 33544).
+- Site contact email: `admissions@missionaviationacademy.org` (flyers also use `info@infinityaeroclubtampa.org`).
+
+## Books (updated Dec 2026)
+- **Your Aviation Blueprint** — NOT yet released. Pre-orders open; **launches Jan 2, 2027**. PB $19.99 · HC $29.99 · Bulk (10+) $10. Keep "Pre-order" wording until launch.
+- **Ricky the Explorer: Takes a Magic Flight** — PUBLISHED Nov 16, 2026. Amazon: `https://www.amazon.com/gp/product/B0HRTW18N9` · $19.99 · **Ages 6–11**. Describe as the 1927 magic-flight adventure (matches Amazon), NOT a "Tuskegee Airmen tribute". Cover: `images/ricky-cover.jpg` (from official Ingram cover).
+
+## Program dates & pricing (updated Dec 2026)
+- **Drone Training (`/drone`)** — Phase 1 $800 · Phase 2 $450 · Phase 3 $1,650 · Bundle $2,500 · Individual $100/hr · FAA test $175. 5-week cohorts, 2 per quarter, 1 week off between cohorts, 2-week quarter break.
+  - 2027 cohort starts: Jan 4, Feb 15, Apr 5, May 17, Jul 5, Aug 16, Oct 4, Nov 15 → Jan 3, 2028.
+  - The start-date list is duplicated in `drone.html` (inline script) and `maa-nav.js` (`DRONE_NEXT`) — update BOTH. Both auto-advance to the next start.
+  - Holiday flyer shows through Jan 18, 2027; training flyer auto-switches Jan 19 (date check in `drone.html`). Flyers: `images/drone-flyer-holiday.jpg`, `images/drone-flyer-2027.jpg`.
+- **Youth Aircraft Factory (`/youth-aircraft-factory`)** — Ages **9–17** (Group A 9–13, Group B 14–17+), 16 students max. Free info sessions Sat Dec 26 & Jan 2 · Orientation Sat Jan 9, 10am–1pm · Class **Jan 16 – Apr 10, 2027**, Saturdays 10am–2pm (12 sessions, 48 hrs). Phase 1 total **$1,100** ($200 registration, $650 at orientation, $450 week 1); siblings save $200; SUFS accepted.
+- **Saturday Open House (`/saturday`)** — open every Saturday, including Dec 26; January dates line up with the YAF info session / orientation / start.
+
+## 2026 tour stops (all complete — `/tour`)
+- TPA "Take Flight With Us!" Career Connection Week, Oct 19–23 — 15 adults, 3 hires, 2 in progress (also on `/tpa-connect`).
+- Las Vegas, NV (MCON 2026 / Together We Thrive, Flying Over Time Spirit100), Oct 23–26 — 12 students.
+- Great American Teach-In & community events, November — 2,500+ people, 8 events, 9 days.
+- Orlando I/ITSEC 2026, Nov 29 – Dec 4 (links to `/itsec`).
 
 ## Author canonical format
 - YAB: `LCDR Ricardo "Tattoo" Foster, USN (Ret.) & MAJ Bruce "BOMBER" Blashka, USMC (Ret.)`
