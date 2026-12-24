@@ -17,6 +17,8 @@
 const GHL_ENDPOINT = "https://services.leadconnectorhq.com/contacts/upsert";
 const GHL_NOTES_ENDPOINT = (contactId) =>
   `https://services.leadconnectorhq.com/contacts/${encodeURIComponent(contactId)}/notes`;
+const GHL_TAGS_ENDPOINT = (contactId) =>
+  `https://services.leadconnectorhq.com/contacts/${encodeURIComponent(contactId)}/tags`;
 const GHL_API_VERSION = "2021-07-28";
 
 // Each form maps to the tags that fire its GHL workflow, and where the
@@ -67,6 +69,15 @@ const FORMS = {
     note: "YAF Wings of History Q1 2027 — Student Registration",
   },
 };
+
+// Answers where only one tag can be true at a time. When a family registers
+// again with a different answer, the old one comes off, so they are never in
+// two payment workflows at once. Tags not listed here are never removed.
+const ONE_OF = [
+  ["payment-register-now", "payment-orientation-start", "payment-sufs"],
+  ["sibling-yes", "sibling-no"],
+  ["photo-release-full", "photo-release-limited", "photo-release-none"],
+];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -130,14 +141,18 @@ module.exports = async (req, res) => {
 
   const phone = String(body.phone || "").trim().replace(/[^0-9+\-() ]/g, "") || undefined;
 
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Version: GHL_API_VERSION,
+    "Content-Type": "application/json",
+  };
+
   try {
+    // No tags here: GHL's upsert replaces every tag already on the contact.
+    // They are added in their own call below, which keeps the existing ones.
     const ghl = await fetch(GHL_ENDPOINT, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Version: GHL_API_VERSION,
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify({
         locationId,
         email,
@@ -149,7 +164,6 @@ module.exports = async (req, res) => {
         city: clean(body.city, 100),
         state: clean(body.state, 50),
         postalCode: clean(body.postalCode, 20),
-        tags,
         source: form.source,
       }),
     });
@@ -160,21 +174,50 @@ module.exports = async (req, res) => {
       return fail(req, res, 502, "We could not complete your signup.");
     }
 
+    const contactId = (await ghl.json().catch(() => ({})))?.contact?.id;
+    if (!contactId) {
+      console.error("GHL returned no contact id", { form: body.form });
+      return fail(req, res, 502, "We could not complete your signup.");
+    }
+
+    const outdated = ONE_OF
+      .filter((group) => group.some((tag) => tags.includes(tag)))
+      .flat()
+      .filter((tag) => !tags.includes(tag));
+    if (outdated.length) {
+      // GHL ignores tags the contact does not have.
+      const removed = await fetch(GHL_TAGS_ENDPOINT(contactId), {
+        method: "DELETE",
+        headers,
+        body: JSON.stringify({ tags: outdated }),
+      });
+      if (!removed.ok) {
+        // Not worth losing the signup over; the new answer is still added.
+        console.error("GHL outdated tags not removed", { form: body.form, contactId, status: removed.status });
+      }
+    }
+
+    // The tags start the GHL workflow, so a signup without them is a lost one.
+    const tagged = await fetch(GHL_TAGS_ENDPOINT(contactId), {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ tags }),
+    });
+    if (!tagged.ok) {
+      console.error("GHL tags not added", { form: body.form, contactId, status: tagged.status });
+      return fail(req, res, 502, "We could not complete your signup.");
+    }
+
     if (note) {
-      const contactId = (await ghl.json().catch(() => ({})))?.contact?.id;
-      const saved = contactId && await fetch(GHL_NOTES_ENDPOINT(contactId), {
+      const saved = await fetch(GHL_NOTES_ENDPOINT(contactId), {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Version: GHL_API_VERSION,
-          "Content-Type": "application/json",
-        },
+        headers,
         body: JSON.stringify({ body: note }),
       });
-      if (!saved || !saved.ok) {
+      if (!saved.ok) {
         // The contact exists but the student's details do not — tell the
         // family to call rather than let a registration go half-recorded.
-        console.error("GHL note not saved", { form: body.form, contactId, status: saved && saved.status });
+        console.error("GHL note not saved", { form: body.form, contactId, status: saved.status });
         return fail(req, res, 502, "We saved your contact details but could not finish the registration. Please call 813-445-8889 so we can complete it.");
       }
     }
