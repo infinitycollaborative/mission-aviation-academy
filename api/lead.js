@@ -30,11 +30,6 @@ const FORMS = {
     source: "Website — Career Pathway Guide",
     redirect: "/thanks-guide",
   },
-  "yab-arc": {
-    tags: ["yab-arc-download", "website-signup"],
-    source: "Website — Your Aviation Blueprint ARC",
-    redirect: "/thanks-arc",
-  },
   "rte-preorder": {
     tags: ["rte-preorder-waitlist", "website-signup"],
     source: "Website — Ricky the Explorer pre-order",
@@ -116,7 +111,7 @@ module.exports = async (req, res) => {
   }
 
   // Accept firstName/lastName sent separately (aerospace, tpa-connect) or
-  // as a combined name field (yab-guide, ricky, arc). Separate wins if present.
+  // as a combined name field (yab-guide, ricky). Separate wins if present.
   let firstName, lastName;
   if (body.firstName || body.lastName) {
     firstName = String(body.firstName || "").trim();
