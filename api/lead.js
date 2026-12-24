@@ -25,8 +25,8 @@ const GHL_API_VERSION = "2021-07-28";
 // visitor lands afterwards. Adding a form = adding an entry here.
 // redirect: null means the form handles its own UI (no page navigation).
 const FORMS = {
-  // The full guide is no longer a free download. This list waits for the free
-  // sample and the paid edition, so it must not carry the old
+  // The full guide is no longer a free download. This form gives the free
+  // sample and lists people for the paid edition, so it must not carry the old
   // yab-guide-fall2026 tag, whose GHL email links to the removed PDF.
   "yab-guide-list": {
     tags: ["yab-guide-list", "website-signup"],
