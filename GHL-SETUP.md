@@ -47,7 +47,7 @@ tags are what start your automation.
 
 > **Dec 24, 2026: the full guide is no longer a free download.** The PDF was
 > removed and its old address redirects to `/yab`. The `/yab` form now adds the
-> tag `yab-guide-list` and nothing is emailed yet. Switch off Workflow A below,
+> tag `yab-guide-list` and leads to the free 12-page sample. Nothing is emailed yet. Switch off Workflow A below,
 > or replace its link, before anyone is given the old `yab-guide-fall2026` tag.
 
 **Workflow A — Career guide delivery**
@@ -76,7 +76,7 @@ itself on launch day without anyone remembering to do it.
 | --- | --- |
 | `website-signup` | Came from this website (on every contact) |
 | `yab-guide-fall2026` | Requested the career guide (before Dec 24, 2026) |
-| `yab-guide-list` | Waiting for the guide sample and the paid edition |
+| `yab-guide-list` | Got the free sample; waiting for the paid edition |
 | `rte-preorder-waitlist` | Wants pre-order notification |
 | `role-student`, `role-parent-or-guardian`, `role-veteran-or-transitioning-service-member`, `role-educator-or-counselor`, `role-other` | Selected role |
 | `age-13-17`, `age-18-or-older` | Selected age range |
@@ -113,8 +113,8 @@ the only version of this that belongs in git.
 ## Part 3 — The guide
 
 The full guide is a paid product. Do not commit it to this repo or link it from
-any page: everything here is served publicly. `/thanks-guide` confirms the list
-sign-up and has no download.
+any page: everything here is served publicly. `/thanks-guide` offers only the
+free 12-page sample, `/guide/maa-career-guide-free-sample.pdf`.
 
 ---
 
@@ -128,7 +128,7 @@ sign-up and has no download.
 5. Check, in order:
    - the contact appears in GHL with the right tags
    - any workflow email arrives and its links work
-   - `/thanks-guide` confirms the list sign-up
+   - `/thanks-guide` downloads the free sample
 6. Merge. Production deploys automatically.
 
 To test a failure, submit with the environment variables unset — you should
