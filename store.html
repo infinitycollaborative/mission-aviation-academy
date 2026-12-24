@@ -23,7 +23,6 @@
     body { font-family: 'Inter', Arial, sans-serif; background: #fff; color: #1f2937; margin: 0; font-size: 16px; line-height: 1.6; }
     a { color: #0D2240; }
     .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
-    .review { background: #FFF6DA; color: #5b4300; border-bottom: 1px solid #e3cf8d; font-size: 14px; font-weight: 600; text-align: center; padding: 10px 20px; }
 
     .hero { background: #0D2240; color: #fff; padding: 56px 0 60px; }
     .hero .wrap { display: grid; grid-template-columns: 290px 1fr; gap: 56px; align-items: center; }
@@ -103,9 +102,6 @@
   </style>
 </head>
 <body>
-
-<!-- REVIEW-ONLY: remove this line when the store opens -->
-<div class="review" id="reviewBar">Review copy. The store is not open, and no button on this page can take money.</div>
 
 <div class="hero">
   <div class="wrap">
@@ -213,6 +209,8 @@
     <div>
       <h3>When do I get the book?</h3>
       <p>February 2, 2027, by email. You pay today, and it goes to the address you enter at checkout.</p>
+      <h3>Can I get a refund?</h3>
+      <p>Yes, on any pre-order. You can get a full refund on the book, or on the book and guide together, any time before February 2, 2027. Email <a href="mailto:admissions@missionaviationacademy.org?subject=Pre-order%20refund">admissions@missionaviationacademy.org</a>. The career guide bought on its own is emailed right after you pay, so this refund doesn't cover it.</p>
       <h3>Who am I paying?</h3>
       <p>Infinity Aero Club Tampa Bay, Inc., the 501(c)(3) nonprofit that runs Mission Aviation Academy. That name shows at checkout. Buying a book is a purchase, not a donation.</p>
       <h3>Can I share my copy?</h3>
@@ -228,19 +226,17 @@
 </footer>
 
 <script>
-/* Checkout links (GoHighLevel payment links, paid to the nonprofit's Stripe account).
-   To OPEN the store: fill in all three with links switched to Live, and delete #reviewBar above.
-   While a link is empty, a tap on its buttons says "Not open yet" and goes nowhere.
-   "book" is in TEST mode for review: it shows the real checkout but can't charge a card. */
+/* Checkout links: GoHighLevel payment links, Live, paid to the nonprofit's Stripe account.
+   The "Book Store - Orders and guide delivery" workflow emails each buyer after payment.
+   To close an item, empty its link: its buttons then say "Not open yet" and go nowhere. */
 var CHECKOUT = {
   book:  'https://link.fastpaydirect.com/payment-link/6b2d640e2904a980b888b46c',
-  guide: '',
-  pair:  ''
+  guide: 'https://link.fastpaydirect.com/payment-link/6b2d6b0ca17ab0498e0590fc',
+  pair:  'https://link.fastpaydirect.com/payment-link/6b2d6b48a17ab0498e0590ff'
 };
 document.querySelectorAll('[data-buy]').forEach(function (a) {
   var url = CHECKOUT[a.getAttribute('data-buy')];
   if (url) { a.href = url; return; }
-  /* Review only: the button looks finished, but a tap goes nowhere. */
   a.addEventListener('click', function (e) { e.preventDefault(); a.textContent = 'Not open yet'; });
 });
 document.getElementById('paperForm').addEventListener('submit', function (e) {
