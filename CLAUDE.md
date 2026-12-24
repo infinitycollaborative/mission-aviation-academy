@@ -54,7 +54,7 @@
   - 2027 cohort starts: Jan 4, Feb 15, Apr 5, May 17, Jul 5, Aug 16, Oct 4, Nov 15 → Jan 3, 2028.
   - The start-date list is duplicated in `drone.html` (inline script) and `maa-nav.js` (`DRONE_NEXT`) — update BOTH. Both auto-advance to the next start.
   - Holiday flyer shows through Jan 18, 2027; training flyer auto-switches Jan 19 (date check in `drone.html`). Flyers: `images/drone-flyer-holiday.jpg`, `images/drone-flyer-2027.jpg`.
-- **Youth Aircraft Factory (`/youth-aircraft-factory`)** — Ages **9–17** (Group A 9–13, Group B 14–17+), 16 students max. Free info sessions Sat Dec 26 & Jan 2 · Orientation Sat Jan 9, 10am–1pm · Class **Jan 16 – Apr 10, 2027**, Saturdays 10am–2pm (12 sessions, 48 hrs). Phase 1 total **$1,100** ($200 registration, $650 at orientation, $450 week 1); siblings save $200; SUFS accepted.
+- **Youth Aircraft Factory (`/youth-aircraft-factory`)** — Ages **9–17** (Group A 9–13, Group B 14–17+), 16 students max. Free info sessions Sat Dec 26 & Jan 2 · Orientation Sat Jan 9, 10am–1pm · Class **Jan 16 – Apr 10, 2027**, Saturdays 10am–2pm (12 sessions, 48 hrs). Phase 1 registration + tuition **$1,100**, student kit separate, up to $500 ($200 registration, $650 at orientation, $450 week 1); siblings save $200; SUFS accepted.
 - **Saturday Open House (`/saturday`)** — open every Saturday, including Dec 26; January dates line up with the YAF info session / orientation / start.
 
 ## 2026 tour stops (all complete — `/tour`)
