@@ -519,7 +519,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:6px;}
     </div>
     <div class="divider-or">or</div>
     <div class="cta-btns">
-      <a href="/yab-preorder" class="btn-outline" id="yabBtn">Pre-Order Your Aviation Blueprint</a>
+      <a href="/store" class="btn-outline" id="yabBtn">Get Your Aviation Blueprint</a>
     </div>
     <p class="yab-note">App Exclusive: $100 off regular $300 session rate. Discount applied automatically at checkout.</p>
     <button class="restart-btn" onclick="restart()">Evaluate another resume</button>
@@ -633,7 +633,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:6px;}
 const FORMSPREE = null;
 const APP_URL   = 'https://missionaviationacademy.org/career-evaluator';
 const BOOKING   = 'https://www.flightcircle.com/shop/f2ef4eacb717/4000016315';
-const YAB_URL   = 'https://missionaviationacademy.org/yab-preorder';
+const YAB_URL   = 'https://missionaviationacademy.org/store';
 const CW_WEEK   = { start: null, end: null }; // Evergreen — no fixed dates
 
 // ── State ─────────────────────────────────────────────────────────
@@ -842,7 +842,7 @@ function renderFullReport(d) {
     bt.textContent='Your Aviation Blueprint Career Session';
     bi.innerHTML='<li>Personal review of your AI evaluation results with Ricardo</li><li>Signed digital copy of <em>Your Aviation Blueprint</em> — included</li><li>Custom aviation career roadmap: FAA cert path, hours strategy, and job targeting</li><li>Access to Ricardo\'s MAA, HTN, and aviation industry network</li><li>Priority follow-up support for 7 days post-session</li>';
     bc.textContent='Book My Aviation Blueprint Session — $200 →';
-    yabBtn.textContent='Pre-Order Physical Copy — Your Aviation Blueprint';
+    yabBtn.textContent='Get the Digital Book — Your Aviation Blueprint';
   } else if (S.sector==='veteran') {
     bt.textContent='Military-to-Civilian Career Blueprint Session';
     bi.innerHTML='<li>MOS/AFSC/NEC code translation to civilian career paths</li><li>SkillBridge program identification and application strategy</li><li>Resume rewrite from military to civilian language</li><li>Custom civilian career roadmap with Ricardo</li><li>Priority follow-up support for 7 days post-session</li>';
@@ -974,7 +974,7 @@ const WEEKLY_Q = [
   {id:'w_goal',type:'text',label:'Your #1 career commitment for the next 90 days:',req:true},
   {id:'w_nps',type:'scale',label:'How likely are you to recommend MAA Career Experience? (0 = not at all, 10 = absolutely)',min:'Not at all (0)',max:'Absolutely (10)',req:true},
   {id:'w_return',type:'select',label:'Would you attend a future MAA program or cohort?',options:['Absolutely — sign me up for next cohort','Probably yes','Maybe','Probably not']},
-  {id:'w_interested',type:'multicheck',label:'I\'m interested in: (check all that apply)',options:['1-on-1 Career Session with Ricardo ($200)','MAA Private Pilot Program','Part 107 Drone Certification','AI Innovation & Apps Program','Your Aviation Blueprint (pre-order)','MAA Entrepreneurship Cohort']},
+  {id:'w_interested',type:'multicheck',label:'I\'m interested in: (check all that apply)',options:['1-on-1 Career Session with Ricardo ($200)','MAA Private Pilot Program','Part 107 Drone Certification','AI Innovation & Apps Program','Your Aviation Blueprint (digital book)','MAA Entrepreneurship Cohort']},
   {id:'w_rating',type:'stars',label:'Overall MAA Career Experience rating:',req:true},
   {id:'w_final',type:'text',label:'Any final thoughts, wins, or words for the MAA team?'}
 ];
