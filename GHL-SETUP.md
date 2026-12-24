@@ -45,6 +45,11 @@ identifies which sub-account the contacts land in.
 The function does not send email. It creates a contact and applies tags; the
 tags are what start your automation.
 
+> **Dec 24, 2026: the full guide is no longer a free download.** The PDF was
+> removed and its old address redirects to `/yab`. The `/yab` form now adds the
+> tag `yab-guide-list` and nothing is emailed yet. Switch off Workflow A below,
+> or replace its link, before anyone is given the old `yab-guide-fall2026` tag.
+
 **Workflow A — Career guide delivery**
 
 - Trigger: **Contact Tag Added**, tag `yab-guide-fall2026`
@@ -70,7 +75,8 @@ itself on launch day without anyone remembering to do it.
 | Tag | Meaning |
 | --- | --- |
 | `website-signup` | Came from this website (on every contact) |
-| `yab-guide-fall2026` | Requested the career guide |
+| `yab-guide-fall2026` | Requested the career guide (before Dec 24, 2026) |
+| `yab-guide-list` | Waiting for the guide sample and the paid edition |
 | `rte-preorder-waitlist` | Wants pre-order notification |
 | `role-student`, `role-parent-or-guardian`, `role-veteran-or-transitioning-service-member`, `role-educator-or-counselor`, `role-other` | Selected role |
 | `age-13-17`, `age-18-or-older` | Selected age range |
@@ -104,22 +110,11 @@ the only version of this that belongs in git.
 
 ---
 
-## Part 3 — The PDF
+## Part 3 — The guide
 
-The download button on `/thanks-guide` points at:
-
-```
-/guide/maa-aviation-aerospace-career-guide-fall-2026.pdf
-```
-
-That file is **not in the repo yet**. Export the current guide from Drive
-(`MAA_Aviation_Aerospace_Career_Guide_Fall2026_rev2.docx` is the newest
-content) to PDF, and commit it at exactly that path.
-
-Host it here rather than linking to Google Drive. Drive shows an interstitial
-instead of downloading, throttles with "too many users have viewed this file"
-precisely when a post does well, breaks whenever folder permissions change,
-and gives you no download numbers.
+The full guide is a paid product. Do not commit it to this repo or link it from
+any page: everything here is served publicly. `/thanks-guide` confirms the list
+sign-up and has no download.
 
 ---
 
@@ -127,14 +122,13 @@ and gives you no download numbers.
 
 1. Set the two environment variables (Part 2) **before** merging, so the form
    works the moment it goes live.
-2. Commit the PDF (Part 3).
+2. Check that no full book or guide PDF is in the commit (Part 3).
 3. Open a pull request. Vercel builds a preview automatically.
 4. On the preview URL, submit both forms with a real address you control.
 5. Check, in order:
    - the contact appears in GHL with the right tags
-   - the workflow email arrives
-   - the download link in the email works
-   - `/thanks-guide` downloads the PDF
+   - any workflow email arrives and its links work
+   - `/thanks-guide` confirms the list sign-up
 6. Merge. Production deploys automatically.
 
 To test a failure, submit with the environment variables unset — you should
