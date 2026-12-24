@@ -145,6 +145,7 @@
         { href: '/career',           label: 'Career Platform' },
         { href: '/career-evaluator', label: 'Free Career Evaluator',   badge: 'AI',      badgeColor: '#4B0082' },
         { sep: true },
+        { href: '/store',            label: 'Book Store',              badge: 'Pre-order', badgeColor: '#8B6A00' },
         { href: '/yab',              label: 'Your Aviation Blueprint' },
         { href: '/ricky',            label: 'Ricky the Explorer' },
         { href: '/books',            label: 'All Books' },
