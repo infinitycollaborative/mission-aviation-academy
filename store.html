@@ -43,7 +43,6 @@
     .btn-line { color: #fff; border: 1.5px solid rgba(255,255,255,.5); padding: 12.5px 22px; }
     .btn-line:hover { border-color: #fff; }
     .btn:focus-visible, input:focus-visible { outline: 3px solid #4A90D9; outline-offset: 2px; }
-    .btn[aria-disabled="true"] { background: #e5e7eb; color: #4b5563; cursor: default; }
 
     section { padding: 60px 0; }
     h2 { font-size: 30px; line-height: 1.15; font-weight: 900; color: #0D2240; margin: 0 0 8px; text-wrap: balance; }
@@ -127,7 +126,7 @@
 <section id="shop">
   <div class="wrap">
     <h2>Digital editions</h2>
-    <p class="lead">Read them on a phone, tablet or computer. Checkout is by card through Stripe.</p>
+    <p class="lead">Read them on a phone, tablet or computer. Checkout is secure, through Stripe.</p>
     <div class="shop">
 
       <div class="item">
@@ -231,7 +230,7 @@
 <script>
 /* Checkout links (GoHighLevel payment links, paid to the nonprofit's Stripe account).
    To OPEN the store: fill in all three with links switched to Live, and delete #reviewBar above.
-   While a link is empty, its buttons read "Not open yet" and do nothing.
+   While a link is empty, a tap on its buttons says "Not open yet" and goes nowhere.
    "book" is in TEST mode for review: it shows the real checkout but can't charge a card. */
 var CHECKOUT = {
   book:  'https://link.fastpaydirect.com/payment-link/6b2d640e2904a980b888b46c',
@@ -241,10 +240,8 @@ var CHECKOUT = {
 document.querySelectorAll('[data-buy]').forEach(function (a) {
   var url = CHECKOUT[a.getAttribute('data-buy')];
   if (url) { a.href = url; return; }
-  a.removeAttribute('href');
-  a.setAttribute('role', 'link');
-  a.setAttribute('aria-disabled', 'true');
-  a.textContent = 'Not open yet';
+  /* Review only: the button looks finished, but a tap goes nowhere. */
+  a.addEventListener('click', function (e) { e.preventDefault(); a.textContent = 'Not open yet'; });
 });
 document.getElementById('paperForm').addEventListener('submit', function (e) {
   e.preventDefault();
