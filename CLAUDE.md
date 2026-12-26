@@ -46,7 +46,7 @@
 - Site contact email: `admissions@missionaviationacademy.org` (flyers also use `info@infinityaeroclubtampa.org`).
 
 ## Books (updated Dec 2026)
-- **Your Aviation Blueprint** — DIGITAL PRELAUNCH: the PDF is sold now and emailed right after payment; **full launch (Kindle, print) Feb 2, 2027**. PB $19.99 · HC $29.99 · Digital $19.99 · Bulk (10+) $10. Don't call the digital book a pre-order. Sold on `/store` (GoHighLevel payment links, nonprofit's Stripe; order emails come from the GoHighLevel workflow "Book Store - Prelaunch, instant delivery"). All digital sales are final (book, guide, pair); a file that fails gets a new copy from admissions@. Paper copies not open for orders until printing and shipping are settled. Cover: `images/yab-cover-2027.jpg`.
+- **Your Aviation Blueprint** — DIGITAL PRELAUNCH: the PDF is sold now and emailed right after payment; **full launch (Kindle, print) Feb 2, 2027**. Color PB $29.99 · Color HC $39.99 · Digital $19.99 · Bulk (10+) $10. Don't call the digital book a pre-order. Sold on `/store` (GoHighLevel payment links, nonprofit's Stripe; order emails come from the GoHighLevel workflow "Book Store - Prelaunch, instant delivery"). All digital sales are final (book, guide, pair); a file that fails gets a new copy from admissions@. Paper copies not open for orders until printing and shipping are settled. Cover: `images/yab-cover-2027.jpg`.
 - **Ricky the Explorer: Takes a Magic Flight** — PUBLISHED Nov 16, 2026. Amazon: `https://www.amazon.com/gp/product/B0HRTW18N9` · $19.99 · **Ages 6–11**. Describe as the 1927 magic-flight adventure (matches Amazon), NOT a "Tuskegee Airmen tribute". Cover: `images/ricky-cover.jpg` (from official Ingram cover).
 
 ## Program dates & pricing (updated Dec 2026)
