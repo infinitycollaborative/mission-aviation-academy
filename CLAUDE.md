@@ -38,7 +38,7 @@
 - **Do** add `<script src="/maa-nav.js"></script>` in `<head>` on every new page.
 
 ## Key stats / content (update here when changed)
-- FAA credentials issued: **730+** (updated Oct 2026)
+- FAA credentials issued: **752** (updated Oct 2026)
 - Students flown: **1,380+**
 - SUFS cycle value: **$8,000/student/cycle**
 - B.O.S.S. Moves — always formatted as "B.O.S.S. Moves" (not "BOSS MOVES")
