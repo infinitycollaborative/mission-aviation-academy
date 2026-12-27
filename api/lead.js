@@ -74,6 +74,10 @@ const FORMS = {
     redirect: "/thanks-info-session",
     note: "YAF free info session — Saturday, January 2, 2027, 10am–12pm",
     noteFields: { "Student age group": "studentAges", "People coming": "partySize" },
+    // Its tag emails the family the January 2 details, so stop taking
+    // requests once the session is over (noon, Eastern time).
+    closesAt: "2027-01-02T12:00:00-05:00",
+    closedMessage: "The January 2 info session has ended. Please call 813-445-8889 and we'll tell you about the next one.",
   },
 };
 
@@ -101,6 +105,10 @@ module.exports = async (req, res) => {
   // Honeypot. It is hidden from people and irresistible to bots; when it is
   // filled we answer exactly as we would on success so the bot learns nothing.
   if (body.company) return succeed(req, res, form.redirect);
+
+  if (form.closesAt && Date.now() > Date.parse(form.closesAt)) {
+    return fail(req, res, 410, form.closedMessage);
+  }
 
   const email = String(body.email || "").trim().toLowerCase();
   if (!EMAIL_RE.test(email)) {
