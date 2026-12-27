@@ -92,6 +92,16 @@ body{background:#111;color:var(--text);}
 .fb-counter{color:rgba(255,255,255,.5);font-size:.78rem;white-space:nowrap;}
 .fb-dl{color:var(--gold);font-size:.78rem;text-decoration:none;}
 .fb-dl:hover{text-decoration:underline;}
+/* Phones: let slides grow so tables and lists aren't cut off */
+@media (max-width:700px){
+  .fb-slide{aspect-ratio:auto;overflow:visible;}
+  .slide-cover,.slide-stats,.slide-content{height:auto;}
+  .slide-cover{padding:2rem 1.25rem;gap:1.5rem;}
+  .slide-stats,.slide-content{padding:1.25rem 1rem;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);height:auto;}
+  .slide-two-col{grid-template-columns:1fr;}
+  .slide-content,.slide-comparison{overflow-x:auto;}
+}
 </style>
   <script src="/maa-nav.js" defer></script>
 </head>

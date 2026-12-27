@@ -6,7 +6,7 @@
 <link rel="canonical" href="/tpa-connect"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Take Flight with Us! — TPA Career Connection Event</title>
-<meta name="description" content="Take Flight with Us: a free five-day career connection event at Tampa International Airport, October 19–23, 2026. Ages 18+. Apply by October 17.">
+<meta name="description" content="Take Flight with Us was a free five-day career connection event at Tampa International Airport, October 19–23, 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -105,7 +105,7 @@ footer a{color:var(--gold);text-decoration:none}
     <span class="badge">🍽 Meals Provided Daily</span>
     <span class="badge">🏢 Limited to 30 Seats</span>
   </div>
-  <a href="#apply" class="hero-cta">Apply Now — RSVP by Oct 17 →</a>
+  <a href="/tpa-connect" class="hero-cta">This event has ended. See career programs →</a>
 </section>
 
 <div class="countdown" id="countdown">
@@ -180,10 +180,9 @@ footer a{color:var(--gold);text-decoration:none}
 <!-- APPLICATION FORM — GoHighLevel survey -->
 <div class="form-bg" id="apply">
   <div class="form-inner">
-    <div class="sec-lbl" style="text-align:center">Apply Now</div>
-    <h2>Ready to Take Flight?</h2>
-    <p class="lead">Complete the application below. Seats are limited to 30 participants.<br><strong style="color:#A6192E">⏰ Apply by October 17, 2026 · Ages 18+</strong></p>
-    <iframe src="https://api.leadconnectorhq.com/widget/survey/UKIzSoz0iwwcXpjW1qQY" style="border:none;width:100%;" scrolling="no" id="UKIzSoz0iwwcXpjW1qQY" title="TPA Career Connection Event Application" data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe>
+    <div class="sec-lbl" style="text-align:center">Applications Closed</div>
+    <h2>This event has ended</h2>
+    <p class="lead">Thank you to everyone who took part, October 19–23, 2026. For what comes next, see our <a href="/tpa-connect">career connection page</a> or call <a href="tel:8134458889">813-445-8889</a>.</p>
   </div>
 </div>
 
@@ -204,7 +203,6 @@ footer a{color:var(--gold);text-decoration:none}
   <span style="font-size:11px;opacity:0.7;">Infinity Aero Club Tampa Bay, Inc. · 501(c)(3) Nonprofit · EIN 85-1110607 · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</span>
 </footer>
 
-<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 <script>
 // Event countdown (Tampa local time; handles daylight saving time)
 const target = new Date('2026-10-19T08:30:00-04:00');
@@ -212,7 +210,7 @@ function tick(){
   const el=document.getElementById('countdown');
   if(!el)return;
   const diff=target-new Date();
-  if(diff<=0){el.innerHTML='<div style="font-family:Barlow Condensed,sans-serif;font-weight:800;font-size:32px;color:#0D2240">🚀 The event is live!</div>';return;}
+  if(diff<=0){el.innerHTML='<div style="font-family:Barlow Condensed,sans-serif;font-weight:800;font-size:32px;color:#0D2240">This event has ended</div>';return;}
   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
   document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
   document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
