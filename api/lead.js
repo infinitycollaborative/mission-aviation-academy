@@ -53,10 +53,15 @@ const FORMS = {
     source: "Website — Red Tail Dispatch Newsletter",
     redirect: null,
   },
-  "evaluator-lead": {
-    tags: ["career-evaluator-lead", "website-signup"],
-    source: "Website — Career Evaluator",
-    redirect: null,
+  // Adults ask for themselves; for anyone under 18 the parent or guardian is
+  // the contact. Both answers are fixed choices, so no child's details arrive.
+  "career-mentoring": {
+    tags: ["career-mentoring-request", "website-signup"],
+    source: "Website — Career Mentoring",
+    redirect: "/thanks-mentoring",
+    note: "Career mentoring request",
+    noteFields: { "Mentoring for": "mentoringFor", "Wants to": "careerGoal" },
+    phoneIsEnough: true,
   },
   // The parent/guardian is the contact; the student's details travel as a
   // contact note so no GHL custom-field IDs are needed.
@@ -111,7 +116,12 @@ module.exports = async (req, res) => {
   }
 
   const email = String(body.email || "").trim().toLowerCase();
-  if (!EMAIL_RE.test(email)) {
+  const phone = String(body.phone || "").trim().replace(/[^0-9+\-() ]/g, "") || undefined;
+  const hasPhone = (phone || "").replace(/\D/g, "").length >= 10;
+  if (form.phoneIsEnough && !email && !hasPhone) {
+    return fail(req, res, 400, "Please give us an email address or a phone number with the area code.");
+  }
+  if (!EMAIL_RE.test(email) && !(form.phoneIsEnough && !email)) {
     return fail(req, res, 400, "Please enter a valid email address.");
   }
 
@@ -157,8 +167,6 @@ module.exports = async (req, res) => {
   const note = form.note ? buildNote(form.note, details) : null;
   if (form.note && !note) return fail(req, res, 400, "Registration details are missing.");
 
-  const phone = String(body.phone || "").trim().replace(/[^0-9+\-() ]/g, "") || undefined;
-
   const headers = {
     Authorization: `Bearer ${token}`,
     Version: GHL_API_VERSION,
@@ -173,7 +181,7 @@ module.exports = async (req, res) => {
       headers,
       body: JSON.stringify({
         locationId,
-        email,
+        email: email || undefined,
         firstName,
         lastName,
         name: [firstName, lastName].filter(Boolean).join(" ") || undefined,

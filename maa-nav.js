@@ -151,8 +151,7 @@
     },
     {
       label: 'Career', items: [
-        { href: '/career',           label: 'Career Platform' },
-        { href: '/career-evaluator', label: 'Free Career Evaluator',   badge: 'AI',      badgeColor: '#4B0082' },
+        { href: '/career',           label: 'Career Mentoring',        badge: 'New',     badgeColor: '#8B6A00' },
         { sep: true },
         { href: '/store',            label: 'Book Store',              badge: 'Out now', badgeColor: '#8B6A00' },
         { href: '/yab',              label: 'Your Aviation Blueprint' },

@@ -174,11 +174,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://missionaviationacademy.org/career-evaluator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://missionaviationacademy.org/tpa-connect</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
