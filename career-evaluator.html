@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Career Evaluator — Mission Aviation Academy</title>
+<meta property="og:image" content="https://missionaviationacademy.org/images/share-maa.jpg">
+<meta property="og:title" content="Free Career Evaluator — Mission Aviation Academy">
+<meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Find out exactly where your aviation career stands. Free AI-powered evaluation: scored resume review, purpose assessment, and a personalized roadmap — coached by Ricardo Foster, LCDR USN Ret."/>
 <link rel="canonical" href="https://missionaviationacademy.org/career-evaluator">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,7 +84,7 @@ textarea.big{min-height:180px;}
 
 /* HERO */
 .hero{background:var(--navy);padding:48px 20px 64px;text-align:center;position:relative;overflow:hidden;}
-.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50px;background:linear-gradient(to bottom,transparent,var(--g50));pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:0;background:none;pointer-events:none;}
 .hero-pill{display:inline-block;background:rgba(245,166,35,.14);border:1px solid rgba(245,166,35,.28);color:var(--gold);font-size:10px;font-weight:500;letter-spacing:1px;padding:5px 13px;border-radius:100px;margin-bottom:22px;text-transform:uppercase;}
 .hero h1{font-family:var(--fh);font-size:clamp(28px,5.5vw,48px);font-weight:700;color:var(--white);line-height:1.08;margin-bottom:16px;max-width:620px;margin-left:auto;margin-right:auto;}
 .hero h1 em{font-style:normal;color:var(--gold);}
@@ -320,6 +323,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:6px;}
   .shape-card { border:1pt solid #ccc; background:#fff; }
   @page { margin:0.75in; }
 }
+@media(max-width:560px){.hdr{flex-wrap:wrap;}.hdr-nav{flex-wrap:wrap;flex-shrink:1;}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="/maa-nav.js" defer></script>
