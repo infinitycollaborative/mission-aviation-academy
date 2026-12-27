@@ -30,7 +30,7 @@
 - Static HTML deployed via Vercel auto-deploy from `main` branch of `infinitycollaborative/mission-aviation-academy`
 - Shared nav: `maa-nav.js` — self-injecting (8 KB). Every page loads it in `<head>`. No separate CSS file needed.
 - Shared CSS: `maa-shared.css` — base variables and utilities for non-standard pages.
-- Serverless: `api/evaluate.js` — Vercel function proxying Claude API for the career evaluator.
+- `/career-evaluator` (retired Dec 27, 2026) redirects to the mentoring form at `/career#mentor`, which posts to `api/lead.js`.
 
 ## Nav architecture (current — post Oct 2026 deploy)
 - **Do NOT** add `<nav class="maa-site-nav">` HTML blocks — old architecture, retired.
