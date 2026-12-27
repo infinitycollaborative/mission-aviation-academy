@@ -38,7 +38,7 @@
 - **Do** add `<script src="/maa-nav.js"></script>` in `<head>` on every new page.
 
 ## Key stats / content (update here when changed)
-- FAA credentials issued: **752** (updated Oct 2026)
+- FAA credentials issued: **752** (Dec 26, 2026: about 725 TRUST, 23 Part 107, 2 private pilot, 2 LSRM). First solos: **12**, always counted apart. FAA workforce grants ($1.3M) are submitted, not awarded: never call them active
 - Students flown: **1,380+**
 - SUFS cycle value: **$8,000/student/cycle**
 - B.O.S.S. Moves — always formatted as "B.O.S.S. Moves" (not "BOSS MOVES")

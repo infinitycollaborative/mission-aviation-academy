@@ -92,6 +92,8 @@
 #maa-mobile-menu {
   display: none; background: #0D2240; border-top: 1px solid rgba(201,162,39,0.15);
   padding: 12px 16px 20px;
+  max-height: calc(100vh - 67px); max-height: calc(100dvh - 67px);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
 }
 #maa-mobile-menu.open { display: block; }
 .maa-mobile-section-label {
@@ -195,8 +197,8 @@
         const badge = i.badge ? `<span class="maa-nav-dd-badge" style="background:${i.badgeColor||'#333'};color:#fff">${i.badge}</span>` : '';
         return `<a class="maa-nav-dd-link" href="${i.href}">${i.label}${badge}</a>`;
       }).join('');
-      return `<div class="maa-nav-item${active ? ' open' : ''}" data-dropdown>
-        <button class="maa-nav-link${active ? ' active' : ''}">${item.label}<span class="maa-nav-arrow">▾</span></button>
+      return `<div class="maa-nav-item" data-dropdown>
+        <button class="maa-nav-link${active ? ' active' : ''}" aria-expanded="false">${item.label}<span class="maa-nav-arrow">▾</span></button>
         <div class="maa-nav-dropdown">${ddLinks}</div>
       </div>`;
     }).join('');
@@ -293,14 +295,22 @@
       mobileMenu.setAttribute('aria-hidden', String(!open));
     });
 
+    function closeMobileMenu() {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+    }
     mobileMenu.addEventListener('click', (e) => {
-      if (e.target.closest('a')) {
-        burger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-        mobileMenu.setAttribute('aria-hidden', 'true');
-      }
+      if (e.target.closest('a')) closeMobileMenu();
     });
+
+    // Close everything on a tap outside the nav, on Escape, and when Back restores the page
+    document.addEventListener('click', (e) => { if (!nav.contains(e.target)) closeMobileMenu(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeDropdowns(); closeMobileMenu(); }
+    });
+    window.addEventListener('pageshow', () => { closeDropdowns(); closeMobileMenu(); });
   }
 
   if (document.readyState === 'loading') {
