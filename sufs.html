@@ -129,53 +129,27 @@
   <div class="calc-card">
     <div class="calc-header">
       <h2>SUFS Scholarship Estimator</h2>
-      <p>Answer three questions to see which Florida scholarship programs your family may qualify for.</p>
+      <p>Answer two questions to see which Florida scholarship programs your family may qualify for.</p>
     </div>
     <div class="calc-body">
-      <div class="form-row">
-        <div class="form-group">
-          <label for="familySize">Household size (including student)</label>
-          <select id="familySize">
-            <option value="">Select family size</option>
-            <option value="1">1 person</option>
-            <option value="2">2 people</option>
-            <option value="3">3 people</option>
-            <option value="4">4 people</option>
-            <option value="5">5 people</option>
-            <option value="6">6 people</option>
-            <option value="7">7 people</option>
-            <option value="8">8+ people</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="income">Annual household income (approximate)</label>
-          <select id="income">
-            <option value="">Select income range</option>
-            <option value="under30">Under $30,000</option>
-            <option value="30to50">$30,000 – $50,000</option>
-            <option value="50to75">$50,000 – $75,000</option>
-            <option value="75to100">$75,000 – $100,000</option>
-            <option value="100to125">$100,000 – $125,000</option>
-            <option value="over125">Over $125,000</option>
-          </select>
-        </div>
+      <div class="form-group" style="margin-bottom:20px;">
+        <label for="schooling">How does your student learn now?</label>
+        <select id="schooling">
+          <option value="">Select one</option>
+          <option value="home">At home or parent-directed, not enrolled full time in a school</option>
+          <option value="homeed">In a registered Florida Home Education Program</option>
+          <option value="private">In private school</option>
+          <option value="public">In public or charter school</option>
+        </select>
       </div>
 
       <div class="form-group disability-row">
-        <label style="margin-bottom:10px;">Student eligibility (check all that apply)</label>
+        <label style="margin-bottom:10px;">Does this apply to your student?</label>
         <label class="checkbox-group">
           <input type="checkbox" id="hasIEP"/>
           <span class="checkbox-label">
             <strong>Student has an IEP, 504 plan, or documented disability</strong>
             May qualify for FES-UA (Family Empowerment Scholarship for Unique Abilities)
-          </span>
-        </label>
-        <br/>
-        <label class="checkbox-group">
-          <input type="checkbox" id="isHomeschool"/>
-          <span class="checkbox-label">
-            <strong>Student is home-educated or in a non-public school</strong>
-            Affects which SUFS programs apply
           </span>
         </label>
       </div>
@@ -190,7 +164,7 @@
           <p>These results are estimates only. MAA's admissions team will confirm your specific eligibility and walk you through the application — at no cost to you.</p>
           <a href="https://calendly.com/admissions-missionaviationacademy/new-meeting" target="_blank" rel="noopener noreferrer">Confirm Eligibility With Admissions →</a>
         </div>
-        <div class="disclaimer">⚠️ This estimator is based on publicly available 2024–25 SUFS program guidelines and approximate federal poverty level thresholds. Income limits and program rules change annually. Eligibility is always confirmed by Step Up For Students — not by MAA. Do not make enrollment decisions based solely on these results. Contact MAA admissions or call SUFS directly at (877) 735-7837 before applying.</div>
+        <div class="disclaimer">⚠️ This estimator follows the program rules on the Step Up For Students website, checked December 27, 2026. PEP, FES-EO and FTC are open at any household income. Program rules can change every year. Eligibility is always confirmed by Step Up For Students — not by MAA. Do not make enrollment decisions based solely on these results. Contact MAA admissions or call SUFS directly at (877) 735-7837 before applying.</div>
       </div>
     </div>
   </div>
@@ -203,7 +177,7 @@
       <div class="program-card">
         <div class="program-name">PEP</div>
         <div class="program-tag" style="background:#dbeafe;color:#1e40af;">NO INCOME LIMIT</div>
-        <div class="program-desc">Personalized Education Program. Up to $24,000 rollover. Quarterly funding cycles. Available to all Florida families.</div>
+        <div class="program-desc">Personalized Education Program. Up to $24,000 rollover. Quarterly funding cycles. For K–12 students who aren't enrolled full time in public or private school.</div>
       </div>
       <div class="program-card">
         <div class="program-name">FES-UA</div>
@@ -212,13 +186,13 @@
       </div>
       <div class="program-card">
         <div class="program-name">FES-EO</div>
-        <div class="program-tag" style="background:#f0fdf4;color:#15803d;">INCOME-BASED</div>
-        <div class="program-desc">Family Empowerment Scholarship for Educational Options. Income-eligible families. MAA programs qualify as supplemental enrichment and elective providers.</div>
+        <div class="program-tag" style="background:#dbeafe;color:#1e40af;">NO INCOME LIMIT</div>
+        <div class="program-desc">Family Empowerment Scholarship for Educational Options. For students in private school, at any household income. MAA programs qualify as supplemental enrichment and elective providers.</div>
       </div>
       <div class="program-card">
         <div class="program-name">FTC</div>
-        <div class="program-tag" style="background:#f0fdf4;color:#15803d;">INCOME-BASED</div>
-        <div class="program-desc">Florida Tax Credit Scholarship. Corporate-funded. Income-eligible families. MAA qualifies for enrichment and elective services.</div>
+        <div class="program-tag" style="background:#dbeafe;color:#1e40af;">NO INCOME LIMIT</div>
+        <div class="program-desc">Florida Tax Credit Scholarship. Corporate-funded. For students in private school, at any household income. MAA qualifies for enrichment and elective services.</div>
       </div>
       <div class="program-card">
         <div class="program-name">NWSA</div>
@@ -299,73 +273,63 @@
 </footer>
 
 <script>
-// 2024 Federal Poverty Levels × 375% (FES-EO / FTC income threshold)
-// Source: HHS 2024 FPL guidelines. Verify annually — thresholds update each year.
+// Program rules read on stepupforstudents.org, December 27, 2026.
+// PEP, FES-EO and FTC have no income limit. Check again each school year.
 // These are ESTIMATES ONLY — eligibility confirmed by SUFS, not MAA.
-const FPL_375 = {
-  1: 56475, 2: 76650, 3: 96825, 4: 117000,
-  5: 137175, 6: 157350, 7: 177525, 8: 197700
-};
-
-const INCOME_MIDPOINTS = {
-  under30: 15000, '30to50': 40000, '50to75': 62500,
-  '75to100': 87500, '100to125': 112500, over125: 150000
-};
-
 function calculate() {
-  const size = parseInt(document.getElementById('familySize').value);
-  const incomeKey = document.getElementById('income').value;
+  const schooling = document.getElementById('schooling').value;
   const hasIEP = document.getElementById('hasIEP').checked;
-  const isHomeschool = document.getElementById('isHomeschool').checked;
 
-  if (!size || !incomeKey) {
-    alert('Please select your household size and income range.');
+  if (!schooling) {
+    alert('Please choose how your student learns now.');
     return;
   }
 
-  const income = INCOME_MIDPOINTS[incomeKey];
-  const threshold = FPL_375[Math.min(size, 8)];
-  const incomeEligible = income <= threshold;
   const cards = [];
 
-  // PEP — everyone qualifies
-  cards.push({
-    type: 'eligible',
-    icon: '✅',
-    title: 'PEP — Personalized Education Program',
-    desc: `<strong>You likely qualify.</strong> PEP has no income limit — it's available to all Florida families. Up to $24,000 rollover annually. Covers MAA enrichment programs, drone courses, STEM labs, and curriculum. Quarterly funding cycles: July, October, January, April.`
-  });
+  // PEP — K-12, not enrolled full time in public or private school, any income
+  if (schooling === 'home') {
+    cards.push({
+      type: 'eligible',
+      icon: '✅',
+      title: 'PEP — Personalized Education Program',
+      desc: `<strong>You may qualify, at any household income.</strong> PEP is for K–12 students who aren't enrolled full time in public or private school. Ask us which MAA classes are listed for it.`
+    });
+  } else if (schooling === 'homeed') {
+    cards.push({
+      type: 'conditional',
+      icon: '⚠️',
+      title: 'PEP — Personalized Education Program',
+      desc: `<strong>Check with SUFS first.</strong> PEP has no income limit, but it's separate from Florida's Home Education Program, and a student can't be in both. SUFS can explain what switching would mean: (877) 735-7837.`
+    });
+  }
 
-  // FES-UA — IEP / disability
+  // FES-EO and FTC — private school, any income
+  if (schooling === 'private') {
+    cards.push({
+      type: 'eligible',
+      icon: '✅',
+      title: 'FES-EO & FTC — Private School Scholarships',
+      desc: `<strong>You may qualify, at any household income.</strong> These mostly pay private school tuition and fees. Ask us whether any of your student's scholarship can be used for an MAA class.`
+    });
+  }
+
+  if (schooling === 'public') {
+    cards.push({
+      type: 'conditional',
+      icon: '⚠️',
+      title: 'PEP, FES-EO & FTC',
+      desc: `<strong>These depend on where your student learns, not on your income.</strong> PEP is for students who aren't enrolled full time in a school. FES-EO and FTC are for students in private school. If you're planning a change, talk with SUFS before you make it.`
+    });
+  }
+
+  // FES-UA — qualifying diagnosis
   if (hasIEP) {
     cards.push({
       type: 'eligible',
       icon: '✅',
       title: 'FES-UA — Family Empowerment Scholarship for Unique Abilities',
-      desc: `<strong>You may qualify.</strong> FES-UA is for students with documented disabilities, IEPs, or 504 plans. Drone certification was explicitly added as an eligible elective in 2025–26. Covers discovery flights, ground school, drone, AI, and STEM programs at MAA.`
-    });
-  }
-
-  // FES-EO — income-based
-  if (incomeEligible) {
-    cards.push({
-      type: 'eligible',
-      icon: '✅',
-      title: 'FES-EO — Family Empowerment Scholarship for Educational Options',
-      desc: `<strong>Your income range may qualify.</strong> Based on estimated 375% of the federal poverty level for a household of ${size} (~$${threshold.toLocaleString()}/yr), your household may be income-eligible. MAA programs qualify as supplemental enrichment and electives.`
-    });
-    cards.push({
-      type: 'eligible',
-      icon: '✅',
-      title: 'FTC — Florida Tax Credit Scholarship',
-      desc: `<strong>Your income range may qualify.</strong> Corporate-funded scholarships for income-eligible families. Same income threshold as FES-EO. MAA enrichment and elective services are eligible.`
-    });
-  } else {
-    cards.push({
-      type: 'conditional',
-      icon: '⚠️',
-      title: 'FES-EO & FTC — Income-Based Scholarships',
-      desc: `<strong>Based on your inputs, your income may be above the estimated threshold</strong> (~$${threshold.toLocaleString()}/yr for a household of ${size}). These scholarships are income-tested — confirm directly with SUFS. Income thresholds change annually and your actual eligibility may differ.`
+      desc: `<strong>You may qualify.</strong> FES-UA is for students age 3 through grade 12 with a qualifying diagnosis. SUFS reviews the paperwork and decides.`
     });
   }
 
@@ -377,9 +341,7 @@ function calculate() {
     desc: `<strong>Closed to new applications.</strong> If you already have an account, ask SUFS how you can use what is left in it: (877) 735-7837.`
   });
 
-  const headline = incomeEligible || hasIEP
-    ? '🎯 Good news — your family may qualify for $0 MAA enrollment.'
-    : 'Here\'s what we found for your household.';
+  const headline = 'Here is where your family could start.';
 
   document.getElementById('resultHeadline').textContent = headline;
   document.getElementById('resultCards').innerHTML = cards.map(c => `
