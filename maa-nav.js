@@ -2,6 +2,13 @@
 // Usage: <script src="/maa-nav.js"></script> in every page <head>
 // Injects full nav with dropdowns + mobile hamburger automatically
 
+// Visit counts (see count.js)
+(function () {
+  const s = document.createElement('script');
+  s.src = '/count.js';
+  document.head.appendChild(s);
+})();
+
 (function () {
   const CSS = `
 #maa-nav-global {
