@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Youth Aircraft Factory — Ages 9–17 · Build. Learn. Fly. | Mission Aviation Academy</title>
-<meta name="description" content="Youth Aircraft Factory at Mission Aviation Academy, Wesley Chapel, FL. Ages 9–17. Build a drone, build an airplane, learn from aviation history’s greatest designers. Free info sessions Dec 26 &amp; Jan 2 · Orientation Jan 9 · Class starts Jan 16, 2027.">
+<meta name="description" content="Youth Aircraft Factory at Mission Aviation Academy, Wesley Chapel, FL. Ages 9–17. Build a drone, build an airplane, learn from aviation history’s greatest designers. Free info session Jan 2 · Orientation Jan 9 · Class starts Jan 16, 2027.">
 
 <link rel="canonical" href="https://missionaviationacademy.org/youth-aircraft-factory">
 
@@ -13,11 +13,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://missionaviationacademy.org/youth-aircraft-factory">
 <meta property="og:title" content="Youth Aircraft Factory — Build a Plane | Mission Aviation Academy">
-<meta property="og:description" content="Ages 9–17 build a drone and an airplane at Tampa North Aero Park (X39). 12 Saturdays · 48 hours hands-on · 16 students max. Free info sessions Dec 26 &amp; Jan 2. Class starts Jan 16, 2027.">
+<meta property="og:description" content="Ages 9–17 build a drone and an airplane at Tampa North Aero Park (X39). 12 Saturdays · 48 hours hands-on · 16 students max. Free info session Jan 2. Class starts Jan 16, 2027.">
 <meta property="og:image" content="https://missionaviationacademy.org/images/yaf-photo-1.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Youth Aircraft Factory — Build a Plane">
-<meta name="twitter:description" content="Ages 9–17 build a drone and an airplane at X39 · 12 Saturdays · Free info sessions Dec 26 &amp; Jan 2 · Class starts Jan 16, 2027">
+<meta name="twitter:description" content="Ages 9–17 build a drone and an airplane at X39 · 12 Saturdays · Free info session Jan 2 · Class starts Jan 16, 2027">
 <meta name="twitter:image" content="https://missionaviationacademy.org/images/yaf-photo-1.jpeg">
 
 <!-- Schema.org structured data -->
@@ -163,6 +163,21 @@ h1 span{color:var(--gold);display:block;}
 .session-card.past .sc-label::after{content:' · Passed';}
 @media(max-width:820px){.book-inner{grid-template-columns:1fr;padding:56px 20px;}}
 
+/* SAVE A SEAT */
+[hidden]{display:none!important;}
+.seat-box{background:#fff;color:var(--navy);max-width:480px;margin:0 auto 40px;padding:32px 28px;border-radius:12px;text-align:left;scroll-margin-top:80px;}
+.seat-box h3{font-size:22px;font-weight:900;margin-bottom:6px;}
+.seat-box p{font-size:14px;color:#4b5563;margin-bottom:14px;}
+.seat-box label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;}
+.seat-box input,.seat-box select{width:100%;font:inherit;font-size:16px;color:var(--navy);padding:11px 12px;border:1px solid #9ca3af;border-radius:6px;background:#fff;}
+.seat-box button{width:100%;max-width:none;border:none;cursor:pointer;margin-top:20px;font-family:inherit;}
+.seat-box button:disabled{opacity:.6;cursor:default;}
+.seat-box .hp{position:absolute;left:-9999px;}
+.seat-box .form-status{margin:10px 0 0;font-weight:700;}
+.seat-box .form-status.is-error{color:#b91c1c;}
+.seat-box .seat-note{font-size:13px;margin:14px 0 0;}
+.seat-box .seat-note a{color:var(--navy);font-weight:700;}
+
 footer{background:#06151f;padding:28px 40px;text-align:center;}
 footer p{color:rgba(255,255,255,0.4);font-size:12px;line-height:1.9;}
 footer strong{color:var(--gold);}
@@ -190,7 +205,7 @@ footer strong{color:var(--gold);}
     <p class="hero-desc">Build a drone. Build an airplane. Learn from the greatest designers in aviation history. <strong style="color:#fff;">Real tools. Real aircraft. Real credentials.</strong></p>
     <div class="hero-btns">
       <a href="/yaf-register" class="btn-primary">Register Online →</a>
-      <a href="#info-sessions" class="btn-secondary">Free Info Sessions ↓</a>
+      <a href="#save-a-seat" class="btn-secondary" data-until="2027-01-02T12:00:00-05:00">Free Info Session, Jan 2 ↓</a>
     </div>
     <div class="hero-stats">
       <div class="hstat"><div class="hstat-num">12</div><div class="hstat-label">Saturdays</div></div>
@@ -202,13 +217,13 @@ footer strong{color:var(--gold);}
 </div>
 
 <!-- ALERT -->
-<div class="alert">
+<div class="alert" data-until="2027-01-02T12:00:00-05:00">
   <div class="alert-inner">
     <div>
-      <strong>Free Info Sessions — Dec 26 &amp; Jan 2, 10am–12pm.</strong>
+      <strong>Free Info Session — Saturday, Jan 2, 10am–12pm.</strong>
       <span>No commitment. Come see the facility, meet the team, and let your student fly a simulator.</span>
     </div>
-    <a href="tel:8134458889">Call to Reserve a Spot</a>
+    <a href="#save-a-seat">Save a Seat</a>
   </div>
 </div>
 
@@ -240,17 +255,11 @@ footer strong{color:var(--gold);}
 <div class="sessions-bg" id="info-sessions">
 <div class="sessions-inner">
   <div class="section-label">Spring 2027</div>
-  <div class="section-title">Start Here — Free Info Sessions</div>
+  <div class="section-title">Start Here — Free Info Session</div>
   <div class="section-sub">No commitment. No pressure. Come with your student, see the facility, and get every question answered before you decide.</div>
   <div class="session-cards">
-    <div class="session-card" data-date="2026-12-26">
-      <div class="sc-label">Info Session 1 · Free</div>
-      <div class="sc-date">Dec 26</div>
-      <div class="sc-day">Saturday · 10am–12pm</div>
-      <div class="sc-what">Program overview, build ladder walkthrough, Q&amp;A. Every student who attends flies the simulator. Free — no commitment required.</div>
-    </div>
     <div class="session-card" data-date="2027-01-02">
-      <div class="sc-label">Info Session 2 · Free</div>
+      <div class="sc-label">Info Session · Free</div>
       <div class="sc-date">Jan 2</div>
       <div class="sc-day">Saturday · 10am–12pm</div>
       <div class="sc-what">Designer preview, Savannah SR show-and-tell, SUFS scholarship walk-through. Enrollment opens. Free — no commitment required.</div>
@@ -262,10 +271,42 @@ footer strong{color:var(--gold);}
       <div class="sc-what">Instructor briefs, facility tour, accounts + logbooks, team formation. Enrollment fees collected. Class begins Jan 16.</div>
     </div>
   </div>
-  <p class="session-cta">Can't make an info session? <strong>Call (813) 445-8889</strong> to schedule a private family walkthrough by appointment.</p>
+  <div class="seat-box" id="save-a-seat" data-until="2027-01-02T12:00:00-05:00">
+    <h3>Save a seat for January 2</h3>
+    <p>Saturday, 10am–12pm at Tampa North Aero Park. A parent or guardian fills this in.</p>
+    <form data-signup action="/api/lead" method="POST">
+      <input type="hidden" name="form" value="yaf-info-session">
+      <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+      <label for="s-name">Parent or guardian name</label>
+      <input id="s-name" name="name" type="text" autocomplete="name" required>
+      <label for="s-email">Email</label>
+      <input id="s-email" name="email" type="email" autocomplete="email" required>
+      <label for="s-phone">Phone</label>
+      <input id="s-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="s-ages">Student age group</label>
+      <select id="s-ages" name="studentAges" required>
+        <option value="">Select one</option>
+        <option>9 to 13</option>
+        <option>14 to 17</option>
+        <option>Both age groups</option>
+      </select>
+      <label for="s-party">How many people are coming?</label>
+      <select id="s-party" name="partySize" required>
+        <option value="">Select one</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5 or more</option>
+      </select>
+      <button class="btn-primary" type="submit">Save my seat</button>
+      <p class="form-status" data-status role="status" aria-live="polite"></p>
+    </form>
+    <p class="seat-note">Prefer to call? <a href="tel:8134458889">(813) 445-8889</a>. See our <a href="/privacy">privacy policy</a>. Looking for drone or pilot training? <a href="/saturday#rsvp">Visit on a Saturday</a>.</p>
+  </div>
+  <p class="session-cta">Can't make the info session? <strong>Call (813) 445-8889</strong> to schedule a private family walkthrough by appointment.</p>
   <div class="hero-btns" style="margin-bottom:0;">
     <a href="/yaf-register" class="btn-primary" style="font-size:16px;padding:16px 44px;">Register Online →</a>
-    <a href="tel:8134458889" class="btn-secondary">Reserve a Spot — (813) 445-8889</a>
+    <a href="tel:8134458889" class="btn-secondary">Call (813) 445-8889</a>
   </div>
 </div>
 </div>
@@ -378,7 +419,7 @@ footer strong{color:var(--gold);}
 <!-- BOTTOM CTA -->
 <div class="bottom-cta">
   <h2>Ready to Build Something?</h2>
-  <p>Free info sessions Dec 26 and Jan 2, 10am–12pm. Class starts Jan 16. Call now — 16 seats fill fast.</p>
+  <p><span data-until="2027-01-02T12:00:00-05:00">Free info session Jan 2, 10am–12pm. </span>Class starts Jan 16. 16 seats.</p>
   <a class="big" href="/yaf-register">Register Online →</a>
   <div style="margin-top:14px;font-size:15px;font-weight:700;"><a href="tel:8134458889" style="color:var(--navy);">or call (813) 445-8889</a></div>
   <div class="addr-line">4639 Birdsong Blvd · Wesley Chapel, FL 33559 · missionaviationacademy.org</div>
@@ -402,5 +443,16 @@ footer strong{color:var(--gold);}
 })();
 </script>
 
+<script src="/signup.js" defer></script>
+<script>
+// Dated content, Eastern time: data-until hides after that moment, data-from shows from it.
+(function () {
+  var now = Date.now();
+  document.querySelectorAll('[data-until],[data-from]').forEach(function (el) {
+    var until = el.getAttribute('data-until'), from = el.getAttribute('data-from');
+    el.hidden = (until && now >= Date.parse(until)) || (from && now < Date.parse(from)) || false;
+  });
+})();
+</script>
 </body>
 </html>
