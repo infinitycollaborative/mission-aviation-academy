@@ -66,6 +66,15 @@ const FORMS = {
     redirect: null,
     note: "YAF Wings of History Q1 2027 — Student Registration",
   },
+  // A seat at the free info session. The parent/guardian is the contact; the
+  // two plain answers below are saved as a note, so it works without scripts.
+  "yaf-info-session": {
+    tags: ["yaf-info-session-2027-01-02", "website-signup"],
+    source: "Website — YAF Info Session, Jan 2, 2027",
+    redirect: "/thanks-info-session",
+    note: "YAF free info session — Saturday, January 2, 2027, 10am–12pm",
+    noteFields: { "Student age group": "studentAges", "People coming": "partySize" },
+  },
 };
 
 // Answers where only one tag can be true at a time. When a family registers
@@ -134,7 +143,10 @@ module.exports = async (req, res) => {
   if (body.sibling)       tags.push(`sibling-${slug(body.sibling)}`);
   if (body.photoRelease)  tags.push(`photo-release-${slug(body.photoRelease)}`);
 
-  const note = form.note ? buildNote(form.note, body.details) : null;
+  const details = form.noteFields
+    ? Object.fromEntries(Object.entries(form.noteFields).map(([label, field]) => [label, body[field]]))
+    : body.details;
+  const note = form.note ? buildNote(form.note, details) : null;
   if (form.note && !note) return fail(req, res, 400, "Registration details are missing.");
 
   const phone = String(body.phone || "").trim().replace(/[^0-9+\-() ]/g, "") || undefined;

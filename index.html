@@ -103,6 +103,7 @@ body{font-family:Georgia,serif;color:var(--text);background:var(--white);line-he
 .hero-sub{font-family:Arial,sans-serif;font-size:.95rem;color:rgba(255,255,255,.72);max-width:48ch;margin-bottom:2rem;line-height:1.65;}
 .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
 .btn{font-family:Arial,sans-serif;font-weight:bold;font-size:.95rem;padding:.85rem 1.8rem;text-decoration:none;display:inline-block;transition:.2s;}
+.btn[hidden]{display:none;}
 .btn-gold{background:var(--gold);color:var(--navy);}
 .btn-gold:hover{background:#a87e1a;color:var(--white);}
 .btn-ghost{border:2px solid rgba(255,255,255,.35);color:var(--white);}
@@ -114,6 +115,17 @@ body{font-family:Georgia,serif;color:var(--text);background:var(--white);line-he
 .stat-num{font-family:Arial,sans-serif;font-size:2rem;font-weight:bold;color:var(--gold);line-height:1;}
 .stat-label{font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.65);margin-top:.3rem;}
 .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+/* HAPPENING NOW */
+.now-bg{background:var(--light);padding:3rem 2rem;}
+.now-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.6rem;}
+.now-card{background:var(--white);border-top:3px solid var(--gold);padding:1.4rem 1.2rem;display:flex;flex-direction:column;}
+.now-card[hidden]{display:none;}
+.now-card h3{font-family:Arial,sans-serif;font-size:1.05rem;color:var(--navy);line-height:1.3;margin-bottom:.5rem;}
+.now-card p{font-family:Arial,sans-serif;font-size:.88rem;color:var(--mid);line-height:1.55;margin-bottom:1.1rem;}
+.now-card .btn{margin-top:auto;font-size:.88rem;padding:.75rem 1rem;text-align:center;}
+@media(max-width:960px){.now-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.now-grid{grid-template-columns:1fr;}.now-bg{padding:2.2rem 1.2rem;}}
 
 /* STRIP — Saturday */
 .saturday-strip{background:var(--sky);padding:1.2rem 2rem;}
@@ -298,7 +310,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         through hands-on training, FAA credentials, and scholarship funding.
       </p>
       <div class="hero-ctas">
-        <a href="/saturday#rsvp" class="btn btn-gold">Start Your Flight Path</a>
+        <a href="/youth-aircraft-factory#save-a-seat" class="btn btn-gold" data-until="2027-01-02T12:00:00-05:00">Start Your Flight Path</a>
+        <a href="/saturday#rsvp" class="btn btn-gold" data-from="2027-01-02T12:00:00-05:00" hidden>Start Your Flight Path</a>
         <a href="/programs" class="btn btn-ghost">Explore Programs</a>
       </div>
     </div>
@@ -331,10 +344,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
+<!-- HAPPENING NOW -->
+<section class="now-bg" id="now">
+  <div class="inner">
+    <h2 style="margin-bottom:0;">Happening now</h2>
+    <div class="now-grid">
+      <div class="now-card" data-until="2027-01-02T12:00:00-05:00">
+        <h3>Build a real airplane this spring.</h3>
+        <p>Ages 9 to 17, 16 seats. Free info session January 2, 10 AM to 12 PM.</p>
+        <a href="/youth-aircraft-factory#save-a-seat" class="btn btn-navy">Save a seat</a>
+      </div>
+      <div class="now-card" data-from="2027-01-02T12:00:00-05:00" hidden>
+        <h3>Build a real airplane this spring.</h3>
+        <p>Ages 9 to 17, 16 seats. Orientation January 9, classes start January 16.</p>
+        <a href="/youth-aircraft-factory" class="btn btn-navy">See the program</a>
+      </div>
+      <div class="now-card" data-until="2027-02-06T18:00:00-05:00">
+        <h3>Fly in with us February 5 and 6.</h3>
+        <p>Flight Night, breakfast and youth flights.</p>
+        <a href="/bhm2027" class="btn btn-navy">Tickets and sponsors</a>
+      </div>
+      <div class="now-card">
+        <h3>Hire a drone apprentice.</h3>
+        <p>We run the program, you give them the job.</p>
+        <a href="/partner-intake" class="btn btn-navy">For employers</a>
+      </div>
+      <div class="now-card">
+        <h3>Your Aviation Blueprint.</h3>
+        <p>Digital book out now. Printed book February 2.</p>
+        <a href="/store" class="btn btn-navy">Get the book</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- SATURDAY STRIP -->
 <div class="saturday-strip">
   <div class="saturday-inner">
-    <p><strong>Every Saturday · 8am–6pm · X39 Lutz / Wesley Chapel</strong> — Drone certification, AI app building, PPL simulator, free open house.</p>
+    <p><strong>Free open house every Saturday · 10am–2pm · X39 Lutz / Wesley Chapel</strong> — Drone, AI app building and simulator classes run the same day.</p>
     <div class="strip-ctas">
       <a href="/saturday" class="strip-btn strip-btn-primary">See the Saturday schedule →</a>
     </div>
@@ -584,9 +631,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="https://calendly.com/admissions-missionaviationacademy/new-meeting" style="background:var(--gold);color:var(--navy);font-family:Arial,sans-serif;font-size:.85rem;font-weight:bold;padding:.65rem 1rem;text-decoration:none;text-align:center;display:block;" target="_blank" rel="noopener">Talk to Admissions</a>
             <a href="/partners#school" style="background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.4);font-family:Arial,sans-serif;font-size:.85rem;font-weight:bold;padding:.65rem 1rem;text-decoration:none;text-align:center;display:block;">Become a Co-Op Partner</a>
           </div>
-          <div style="margin-top:.8rem;text-align:center;">
-            <a href="https://flightplan2030.org" style="font-family:Arial,sans-serif;font-size:.75rem;color:rgba(255,255,255,.5);text-decoration:none;" target="_blank" rel="noopener">flightplan2030.org →</a>
-          </div>
         </div>
         <div style="margin-top:1rem;padding:1.2rem;background:var(--white);border-left:4px solid var(--gold);">
           <p style="font-family:Arial,sans-serif;font-size:.82rem;color:var(--mid);line-height:1.6;">
@@ -614,7 +658,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button type="submit">Subscribe</button>
       </form>
       <p class="dispatch-note" id="dispatchStatus" role="status" aria-live="polite" style="color:var(--gold);"></p>
-      <p class="dispatch-note">Published by Hidden Treasures Network (HTN) · hiddentreasuresnetwork.org · No spam. Real content.</p>
+      <p class="dispatch-note">Published by Hidden Treasures Network (HTN) · No spam. Real content.</p>
     </div>
   </div>
 </section>
@@ -642,13 +686,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="network-label">Community Platform</div>
         <h3>Hidden Treasures Network</h3>
         <p>Partner schools, JROTC units, housing authorities. Publishes Red Tail Dispatch. Global reach.</p>
-        <a href="https://hiddentreasuresnetwork.org" target="_blank" rel="noopener">hiddentreasuresnetwork.org →</a>
       </div>
       <div class="network-card">
         <div class="network-label">The Campaign</div>
         <h3>Flight Plan 2030</h3>
         <p>The aircraft, the tour, the Tuskegee tribute, the one-million-lives campaign. Donors and sponsors.</p>
-        <a href="https://flightplan2030.org" target="_blank" rel="noopener">flightplan2030.org →</a>
       </div>
     </div>
   </div>
@@ -763,6 +805,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         status.textContent = 'Something went wrong. Email admissions@missionaviationacademy.org to subscribe.';
       })
       .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+<script>
+// Dated content, Eastern time: data-until hides after that moment, data-from shows from it.
+(function () {
+  var now = Date.now();
+  document.querySelectorAll('[data-until],[data-from]').forEach(function (el) {
+    var until = el.getAttribute('data-until'), from = el.getAttribute('data-from');
+    el.hidden = (until && now >= Date.parse(until)) || (from && now < Date.parse(from)) || false;
   });
 })();
 </script>
