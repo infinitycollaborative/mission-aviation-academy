@@ -124,7 +124,13 @@
 }
 @media (max-width: 820px) {
   .maa-nav-links, .maa-nav-cta { display: none !important; }
-  #maa-hamburger { display: flex !important; }
+  #maa-hamburger { display: flex !important; flex-shrink: 0; margin-right: -8px; }
+  #maa-nav-inner { padding: 0 16px; }
+  .maa-nav-logo { min-width: 0; flex-shrink: 1; }
+  .maa-nav-logo img { flex-shrink: 0; }
+}
+@media (max-width: 460px) {
+  .maa-nav-logo { white-space: normal; font-size: 14px; line-height: 1.2; letter-spacing: 0.02em; }
 }
 `;
 
