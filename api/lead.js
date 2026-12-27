@@ -63,6 +63,13 @@ const FORMS = {
     noteFields: { "Mentoring for": "mentoringFor", "Wants to": "careerGoal" },
     phoneIsEnough: true,
   },
+  "sponsor-interest": {
+    tags: ["sponsor-interest", "website-signup"],
+    source: "Website — Sponsor Interest",
+    redirect: "/sponsor-thank-you",
+    note: "Sponsor interest",
+    noteFields: { "Organization": "organization", "Would like to support": "interest" },
+  },
   // The parent/guardian is the contact; the student's details travel as a
   // contact note so no GHL custom-field IDs are needed.
   "yaf-registration": {

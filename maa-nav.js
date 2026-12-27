@@ -24,6 +24,10 @@
 .maa-nav-logo {
   color: #C9A227; font-weight: 800; font-size: 15px;
   text-decoration: none; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0;
+  display: flex; align-items: center; gap: 10px;
+}
+.maa-nav-logo img {
+  height: 42px; width: auto; background: #fff; border-radius: 5px; padding: 3px 5px; display: block;
 }
 .maa-nav-links {
   display: flex !important; align-items: center; gap: 2px !important; flex: 1; justify-content: center;
@@ -143,6 +147,7 @@
         { href: '/sufs',             label: 'SUFS Calculator',            badge: '$0', badgeColor: '#16a34a' },
         { sep: true },
         { href: '/discovery-flight',label: 'Book a Discovery Flight' },
+        { href: '/aviation-scholarships-tampa-bay', label: 'Aviation Scholarships' },
         { href: '/ground-school',   label: 'Ground School' },
         { href: '/drone',           label: 'Drone Training (Part 107)', badge: DRONE_NEXT, badgeColor: '#8B0000' },
         { href: '/jrotc',           label: 'JROTC Partnership' },
@@ -238,7 +243,7 @@
     nav.id = 'maa-nav-global';
     nav.innerHTML = `
       <div id="maa-nav-inner">
-        <a class="maa-nav-logo" href="/">Mission Aviation Academy</a>
+        <a class="maa-nav-logo" href="/"><img src="/images/maa-emblem.png" alt="" width="77" height="42">Mission Aviation Academy</a>
         <nav class="maa-nav-links" aria-label="Main navigation">${buildDesktopNav()}</nav>
         <a class="maa-nav-cta" href="/saturday#rsvp">Start Your Flight Path</a>
         <button id="maa-hamburger" aria-label="Toggle menu" aria-expanded="false">
