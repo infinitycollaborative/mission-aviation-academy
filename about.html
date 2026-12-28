@@ -39,14 +39,14 @@
 <style>
 .page-hero{background:var(--navy);padding:4rem 2rem 3rem;text-align:center;}
 .page-hero h1{color:var(--white);font-size:clamp(1.8rem,4vw,2.8rem);max-width:680px;margin:0 auto .8rem;}
-.page-hero p{font-family:Arial,sans-serif;color:rgba(255,255,255,.7);max-width:56ch;margin:0 auto;}
+.page-hero p{font-family:Arial,sans-serif;color:rgba(255,255,255,.8);max-width:56ch;margin:0 auto;}
 
 /* ABOUT */
 .founder-grid{display:grid;grid-template-columns:1fr 2fr;gap:2.5rem;align-items:start;margin-top:2rem;}
 .founder-sidebar{background:var(--navy);padding:1.8rem;}
 .founder-sidebar h3{font-family:Arial,sans-serif;font-size:1rem;font-weight:bold;color:var(--gold);margin-bottom:.8rem;}
-.founder-sidebar p{font-family:Arial,sans-serif;font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:.6rem;}
-.founder-cred{font-family:Arial,sans-serif;font-size:.78rem;color:rgba(255,255,255,.45);padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.founder-sidebar p{font-family:Arial,sans-serif;font-size:.82rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:.6rem;}
+.founder-cred{font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.08);}
 .founder-body p{color:var(--mid);margin-bottom:1.1rem;font-size:.95rem;line-height:1.7;}
 .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:#ddd;border:1px solid #ddd;margin-top:2rem;}
 .team-card{background:var(--white);padding:1.4rem;}
@@ -56,17 +56,17 @@
 .org-chart{background:var(--light);padding:2rem;margin-top:2rem;}
 .org-chart h3{font-family:Arial,sans-serif;font-size:.9rem;font-weight:bold;color:var(--navy);margin-bottom:1.2rem;text-align:center;}
 .org-row{display:flex;justify-content:center;gap:0;margin-bottom:0;}
-.org-node{background:var(--navy);color:var(--white);font-family:Arial,sans-serif;font-size:.78rem;padding:.7rem 1.2rem;text-align:center;position:relative;}
+.org-node{background:var(--navy);color:var(--white);font-family:Arial,sans-serif;font-size:.8rem;padding:.7rem 1.2rem;text-align:center;position:relative;}
 .org-node .name{font-weight:bold;color:var(--gold);display:block;}
-.org-node .role{color:rgba(255,255,255,.55);font-size:.7rem;margin-top:.1rem;}
+.org-node .role{color:rgba(255,255,255,.8);font-size:.8rem;margin-top:.1rem;}
 .org-connector{display:flex;justify-content:center;gap:3rem;margin:.4rem 0;}
 .org-connector span{font-size:1.2rem;color:var(--gold);}
 .org-children{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:.8rem;}
-.org-child{background:var(--sky);color:var(--white);font-family:Arial,sans-serif;font-size:.75rem;padding:.6rem .8rem;text-align:center;}
+.org-child{background:var(--sky);color:var(--white);font-family:Arial,sans-serif;font-size:.8rem;padding:.6rem .8rem;text-align:center;}
 .org-child .c-name{font-weight:bold;display:block;margin-bottom:.1rem;}
-.org-child .c-tag{color:rgba(255,255,255,.65);font-size:.68rem;}
+.org-child .c-tag{color:rgba(255,255,255,.8);font-size:.8rem;}
 .compliance-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;}
-.comp-badge{font-family:Arial,sans-serif;font-size:.75rem;font-weight:bold;background:var(--greenbg);color:var(--green);border:1px solid #b2d8b9;padding:.3rem .8rem;}
+.comp-badge{font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;background:var(--greenbg);color:var(--green);border:1px solid #b2d8b9;padding:.3rem .8rem;}
 .partners-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
 .partner-group h4{font-family:Arial,sans-serif;font-size:.82rem;font-weight:bold;color:var(--sky);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6rem;}
 .partner-group ul{list-style:none;}
@@ -80,18 +80,40 @@
 }
 </style>
   <script src="/maa-nav.js" defer></script>
+<style>
+/* Photo beside the headline */
+.ph-hero{text-align:left}
+.ph-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;position:relative;z-index:1}
+.ph-grid h1,.ph-grid p{margin-left:0;margin-right:0}
+.ph-grid .hero-inner{margin:0}
+.ph-grid .hero-badges,.ph-grid .hero-ctas,.ph-grid .hero-btns{justify-content:flex-start}
+.ph-grid .hero-stats{margin-left:0}
+.ph-photo{margin:0}
+.ph-photo img{display:block;width:100%;height:auto;border-radius:8px;border-bottom:4px solid #C9A227}
+@media(max-width:820px){.ph-grid{grid-template-columns:1fr;gap:1.6rem}}
+</style>
+<style>
+.more summary{cursor:pointer;font:bold .85rem/1.4 Arial,sans-serif;color:var(--gold);padding:.6rem 0}
+.more.dark summary{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.founder-body a{color:var(--sky)}
+</style>
 </head>
 <body>
-<div class="page-hero">
+<div class="page-hero ph-hero">
+<div class="ph-grid">
+<div>
   <span class="section-label" style="color:var(--gold);display:block;margin-bottom:.6rem;">Infinity Aero Club Tampa Bay, Inc. · DBA Mission Aviation Academy</span>
   <h1>Before our story, theirs.</h1>
   <p>Founded by a Tuskegee Airmen mentee. Built for the kids nobody saw coming.</p>
 </div>
+<figure class="ph-photo"><img src="/images/about-cessna.jpg" alt="A pilot in a flight suit walking past our red-tailed Cessna 172" width="1100" height="621" fetchpriority="high"></figure>
+</div>
+</div>
 
 <!-- LEGAL NOTICE -->
 <div style="background:var(--sky);padding:1rem 2rem;text-align:center;">
-  <p style="font-family:Arial,sans-serif;font-size:.82rem;color:var(--white);max-width:900px;margin:0 auto;line-height:1.65;">
-    <strong>Our Legal Structure:</strong> Mission Aviation Academy (MAA) is the academic division of Infinity Aero Club Tampa Bay, Inc. (iACT), a Florida 501(c)(3) nonprofit flying club. MAA operates as a DBA of iACT for official filing and tax purposes. iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 school certificate. Flight instruction is delivered through our partner CFIs and flight schools.
+  <p style="font-family:Arial,sans-serif;font-size:.85rem;color:var(--white);max-width:900px;margin:0 auto;line-height:1.6;">
+    Mission Aviation Academy (MAA) is the academic division of Infinity Aero Club Tampa Bay, Inc. (iACT), a Florida 501(c)(3) nonprofit. iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate. Our partner instructors and flight schools teach the flying.
   </p>
 </div>
 
@@ -111,15 +133,16 @@
         <div class="founder-cred">Member · Tuskegee Airmen Inc. (TAI) National Chapter</div>
         <div class="founder-cred">Member · TAI General Daniel "Chappie" James Jr. Chapter (Orlando)</div>
         <div class="founder-cred">Member · 100 Black Men of America, Tampa Bay Chapter</div>
+        <details class="more"><summary>Commands and ships</summary>
         <p style="margin-top:.8rem;">Commands: VFA-105 · NAS Oceana · USCENTCOM · 4th Fleet/DESRON 40 · Fleet Forces · NALF Fentress · SOCOM Tampa</p>
         <p>Ships: USS Enterprise · USS Harry S. Truman · USS Ronald Reagan (plank owner) · USS Theodore Roosevelt · USNS Comfort · USNS Spearhead (T-EPF-1) · USS Nassau (LHA-4)</p>
+        </details>
       </div>
       <div class="founder-body">
-        <p>Ricardo Foster grew up in Jamaica and Brooklyn watching planes overhead and wondering if that sky was for him. In 1990 he enlisted in the U.S. Navy — E-1 to LCDR, 28 years, naval aviation intelligence, advanced to commissioned officer. He retired from the Navy in 2018, then continued serving the mission as a DoD civilian at USCENTCOM. Two years later, while still working at CENTCOM, he founded iACT — the aviation company where he puts it all into practice: getting kids into cockpits, putting drones in their hands, and opening doors to aviation, STEM, entrepreneurship, and AI. He has been building it ever since.</p>
-        <p>His philosophy is built on the six traits of the Tuskegee Airmen who mentored him: Courage, Perseverance, Excellence, Teamwork, Discipline, and Service. It is also built on Ubuntu — "I am because we are" — and the conviction that cost, geography, or circumstance do not get to determine who flies.</p>
-        <p>He was personally mentored by Lt. Col. George Hardy (Class 44-H-SE, 332nd Fighter Group, the youngest Red Tail at 19 and the last combat pilot at 100), Brig. Gen. Charles McGee, Flight Officer Daniel Keel — 103 years young, triple-rated airman, and member of the TAI National Chapter and the General Daniel "Chappie" James Jr. Chapter (Orlando) — and inspired by Rev. Reginald Davis, CDR, USN (Ret.) · Airline Captain (Ret.) — carrier pilot, American Airlines Captain, student of Chief Charles Alfred Anderson (Father of Black Aviation), and fellow member of the TAI National Chapter and the General Daniel "Chappie" James Jr. Chapter (Orlando).</p>
-        <p>Today Ricardo leads Flight Plan 2030 — an initiative targeting one million youth impacted and $10 million raised by 2030. He is also a two-time author: <em>Your Aviation Blueprint</em> (digital book out now, printed book February 2, 2027) and <em>Ricky the Explorer: Takes a Magic Flight</em> (Nov 16, 2026).</p>
-        <p>"I saw talented kids with no pathway. I built the bridge."</p>
+        <p>Ricardo Foster grew up in Jamaica and Brooklyn, watching planes overhead and wondering if that sky was for him. He joined the U.S. Navy in 1990 and served 28 years in naval aviation intelligence, rising from E-1 to LCDR. In 2020, while working as a civilian at USCENTCOM, he founded iACT to get kids into cockpits.</p>
+        <p>He was mentored by Tuskegee Airmen: Lt. Col. George Hardy, the youngest Red Tail at 19 and the last combat pilot at 100; Brig. Gen. Charles McGee; and Flight Officer Daniel Keel, 103 years young. He was inspired by Rev. Reginald Davis, CDR, USN (Ret.), a carrier pilot and American Airlines captain who trained under Chief Charles Alfred Anderson.</p>
+        <p>He teaches their six traits: Courage, Perseverance, Excellence, Teamwork, Discipline and Service. He also leads Flight Plan 2030, which aims to reach one million youth by 2030, and wrote <a href="/store"><em>Your Aviation Blueprint</em></a> and <a href="/ricky"><em>Ricky the Explorer: Takes a Magic Flight</em></a>.</p>
+        <p><strong>"I saw talented kids with no pathway. I built the bridge."</strong></p>
       </div>
     </div>
   </div>
@@ -134,27 +157,28 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:2rem;">
 
       <div>
-        <p style="font-family:Arial,sans-serif;font-size:.72rem;font-weight:bold;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">Organizational Awards</p>
+        <p style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">Organizational Awards</p>
         <ul style="font-family:Arial,sans-serif;font-size:.88rem;color:var(--mid);line-height:1.65;list-style:none;padding:0;margin:0;">
           <li style="padding:.45rem 0;border-bottom:1px solid #e5e7eb;">
             <strong style="color:var(--navy);">Ambassador of the Year — Community Service</strong><br>
-            Hillsborough County Black Chamber of Commerce (HCBCC) · 2023<br>
-            <span style="font-size:.78rem;color:var(--sky);">Founding Member · Recognized for sustained community service and economic impact in Hillsborough County</span>
+            Hillsborough County Black Chamber of Commerce (HCBCC) · 2023
           </li>
           <li style="padding:.45rem 0;">
             <strong style="color:var(--navy);">Finalist — 36th Annual Pasco EDC Business Awards</strong><br>
-            Pasco Economic Development Council · 2024<br>
-            <span style="font-size:.78rem;color:var(--sky);">1 of 11 organizations selected · Recognized for innovation, community impact, and workforce development</span>
+            Pasco Economic Development Council · 2024
           </li>
         </ul>
       </div>
 
       <div>
-        <p style="font-family:Arial,sans-serif;font-size:.72rem;font-weight:bold;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">Select Military Decorations</p>
+        <p style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">Select Military Decorations</p>
         <ul style="font-family:Arial,sans-serif;font-size:.85rem;color:var(--mid);line-height:1.7;list-style:none;padding:0;margin:0;">
           <li>Defense Meritorious Service Medal</li>
           <li>Combat Action Ribbon</li>
           <li>Joint Service Commendation Medal <em>(×2)</em></li>
+        </ul>
+        <details class="more dark"><summary>All decorations</summary>
+        <ul style="font-family:Arial,sans-serif;font-size:.85rem;color:var(--mid);line-height:1.7;list-style:none;padding:0;margin:0;">
           <li>Joint Service Achievement Medal <em>(×3)</em></li>
           <li>Navy/Marine Corps Achievement Medal <em>(×3)</em></li>
           <li>Joint Meritorious Unit Award <em>(×3)</em></li>
@@ -163,12 +187,13 @@
           <li>NATO Medal</li>
           <li>Kuwait Liberation Medals <em>(×2)</em></li>
           <li>Expert Pistol · Marksman Rifle</li>
-          <li style="font-size:.78rem;color:var(--sky);margin-top:.3rem;">20+ additional awards</li>
+          <li style="font-size:.8rem;color:var(--sky);margin-top:.3rem;">20+ additional awards</li>
         </ul>
+        </details>
       </div>
 
       <div>
-        <p style="font-family:Arial,sans-serif;font-size:.72rem;font-weight:bold;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">Speaking Recognition</p>
+        <p style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">Speaking Recognition</p>
         <ul style="font-family:Arial,sans-serif;font-size:.88rem;color:var(--mid);line-height:1.65;list-style:none;padding:0;margin:0;">
           <li style="padding:.45rem 0;border-bottom:1px solid #e5e7eb;">
             <strong style="color:var(--navy);">Keynote Speaker — EAA AirVenture Oshkosh</strong><br>
@@ -184,17 +209,15 @@
           </li>
         </ul>
 
-        <p style="font-family:Arial,sans-serif;font-size:.72rem;font-weight:bold;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-top:1.5rem;margin-bottom:.75rem;">Academic &amp; Institutional Recognition</p>
+        <p style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-top:1.5rem;margin-bottom:.75rem;">Academic &amp; Institutional Recognition</p>
         <ul style="font-family:Arial,sans-serif;font-size:.88rem;color:var(--mid);line-height:1.65;list-style:none;padding:0;margin:0;">
           <li style="padding:.45rem 0;border-bottom:1px solid #e5e7eb;">
             <strong style="color:var(--navy);">Certificate of Recognition</strong><br>
-            University of South Florida · USF Air Force ROTC<br>
-            <span style="font-size:.78rem;color:var(--sky);">For aviation instruction and officer cadet flight training contributions</span>
+            University of South Florida · USF Air Force ROTC
           </li>
           <li style="padding:.45rem 0;">
             <strong style="color:var(--navy);">SMARTstart Feature</strong><br>
-            Pasco County Economic Development Partnership<br>
-            <span style="font-size:.78rem;color:var(--sky);">Spotlight recognition for entrepreneurship and aviation workforce development</span>
+            Pasco County Economic Development Partnership
           </li>
         </ul>
       </div>
@@ -242,22 +265,22 @@
       <div class="team-card">
         <h3>LCDR Ricardo Foster</h3>
         <div class="cred">Founder &amp; CEO · FAA Remote Pilot · LSRM</div>
-        <p>28 years Navy. Program lead, curriculum design, and the CFI pathway. Personally completing the pilot credential MAA teaches.</p>
+        <p>Leads the program and designs the classes. Working on his own pilot certificate.</p>
       </div>
       <div class="team-card">
         <h3>Walter Matthews</h3>
         <div class="cred">CFI · Flight Instructor · Board Secretary</div>
-        <p>Chief CFI and Skyway Bound Aviation Services founder. Conducts certificate flight instruction through partner aircraft.</p>
+        <p>Chief CFI and founder of Skyway Bound Aviation Services.</p>
       </div>
       <div class="team-card">
         <h3>Phil Mednick</h3>
         <div class="cred">CFI · Flight Mentor</div>
-        <p>Flight instructor and mentor at MAA. Conducts certificate instruction through partner schools' aircraft at X39.</p>
+        <p>Teaches and mentors student pilots at X39.</p>
       </div>
       <div class="team-card">
         <h3>Ahviyona Floyd</h3>
         <div class="cred">CFI / CFII / MEI · Flight Instructor</div>
-        <p>Multi-rated CFI with commercial, instrument, and multi-engine instructor qualifications. Community-facing role.</p>
+        <p>Teaches instrument and multi-engine flying.</p>
       </div>
     </div>
   </div>
@@ -339,20 +362,24 @@
       <div class="partner-group">
         <h4>Heritage &amp; Legacy (Red Tail Roost)</h4>
         <ul>
-          <li>Tuskegee Airmen Inc. (TAI) — National Chapter · General Daniel "Chappie" James Jr. Chapter (Orlando)</li>
-          <li>LCDR Ricardo Foster — Member, TAI National · TAI Daniel "Chappie" James Jr. Chapter</li>
-          <li>Rev. Reginald Davis, CDR, USN (Ret.) · Airline Captain (Ret.) — Member, TAI National · TAI Chappie James Chapter (Orlando)</li>
-          <li>Flight Officer Daniel Keel — Member, TAI National · TAI Chappie James Chapter (Orlando)</li>
-          <li>Ramone Hemphill — 99th Squadron (Melbourne, FL) · Member, TAI National · TAI Chappie James Chapter (Orlando)</li>
-          <li>Rodney Jones — Member, TAI National</li>
-          <li>Aliyah Ray — Member, TAI National · TAI Chappie James Chapter (Orlando)</li>
-          <li>President Toby Hubbard — Member, TAI National · TAI Chappie James Chapter (Orlando)</li>
-          <li>Karen Willis-Barrett — Member, TAI National · TAI Chappie James Chapter (Orlando)</li>
-          <li>Victor Young Foundation — Aircraft Restoration Donor</li>
-          <li>Foster's Aircraft Refinishing, Inc. (Lakeland, FL) — Paint &amp; Restoration Partner</li>
-          <li>AviNation, Inc. — Industry Media Partner</li>
-          <li>Fly Compton Foundation — Aviation Partner</li>
+          <li>Tuskegee Airmen Inc. (TAI), National Chapter and General Daniel "Chappie" James Jr. Chapter (Orlando)</li>
+          <li>Victor Young Foundation: aircraft restoration donor</li>
+          <li>Foster's Aircraft Refinishing, Inc. (Lakeland, FL): paint and restoration</li>
+          <li>AviNation, Inc.: media partner</li>
+          <li>Fly Compton Foundation: aviation partner</li>
         </ul>
+        <details class="more dark"><summary>Our Tuskegee Airmen Inc. members</summary>
+        <ul>
+          <li>President Toby Hubbard (Chappie James Chapter)</li>
+          <li>LCDR Ricardo Foster, USN (Ret.)</li>
+          <li>Rev. Reginald Davis, CDR, USN (Ret.), Airline Captain (Ret.)</li>
+          <li>Flight Officer Daniel Keel</li>
+          <li>Ramone Hemphill, 99th Squadron (Melbourne, FL)</li>
+          <li>Rodney Jones (TAI National)</li>
+          <li>Aliyah Ray</li>
+          <li>Karen Willis-Barrett</li>
+        </ul>
+        </details>
       </div>
     </div>
   </div>
@@ -369,10 +396,9 @@
       <p style="color:var(--white);font-size:1.05rem;line-height:1.75;font-style:italic;">
         "The Tuskegee Airmen didn't just break a barrier — they redefined what was possible
         and proved that excellence has no color. Red Tail Roost exists so every generation
-        after them gets to dream as big, fly as high, and do more. Every visit, every flight,
-        every book, every class is one more student who knows the sky was made for them too."
+        after them gets to dream as big, fly as high, and do more."
       </p>
-      <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.45);margin-top:.6rem;">
+      <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);margin-top:.6rem;">
         — LCDR Ricardo "Tattoo" Foster, USN (Ret.) · Founder &amp; CEO
       </p>
     </div>
@@ -380,42 +406,20 @@
     <!-- AIRCRAFT STORY + FLEET -->
     <div class="grid-2" style="gap:2.5rem;margin-top:2rem;">
       <div>
-        <p style="color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.7;margin-bottom:1rem;">
-          The Red Tail Roost doesn't sit in a hangar. She flies — carrying the Tuskegee legacy
-          into communities, schools, and airfields across the region so that every young person
-          who sees her knows the sky was made for them too.
+        <p style="color:rgba(255,255,255,.85);font-size:.95rem;line-height:1.7;margin-bottom:1rem;">
+          The Red Tail Roost doesn't sit in a hangar. She flies. She is a 1960 Cessna 172B in Tuskegee Airmen colors,
+          named for the 332nd Fighter Group, the Red Tails.
         </p>
-        <p style="color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.7;margin-bottom:1rem;">
-          A 1960 Cessna 172B Skyhawk painted in Tuskegee Airmen tribute colors. Named in honor
-          of the 332nd Fighter Group — the Red Tails who proved that Black pilots could fly,
-          fight, and lead with the same skill and courage as anyone else.
+        <p style="color:rgba(255,255,255,.85);font-size:.95rem;line-height:1.7;margin-bottom:1rem;">
+          Her restoration took 8½ years. <strong style="color:var(--gold);">Foster's Aircraft Refinishing, Inc.</strong>
+          painted her in Lakeland, paid for by the <strong style="color:var(--gold);">Victor Young Foundation</strong>.
+          The interior and avionics are still in progress.
         </p>
-        <p style="color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.7;margin-bottom:1rem;">
-          Recently restored after 8½ years of work. Engine complete. Paint completed at Lakeland
-          by <strong style="color:var(--gold);">Foster's Aircraft Refinishing, Inc.</strong> —
-          funded by a generous donation from the
-          <strong style="color:var(--gold);">Victor Young Foundation</strong>.
-          Interior and avionics in progress. She flies.
+        <p style="color:rgba(255,255,255,.85);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem;">
+          Over six years, more than <strong style="color:var(--gold);">100 volunteer pilots and instructors</strong> and
+          <strong style="color:var(--gold);">50+ aircraft</strong> have helped fly
+          <strong style="color:var(--gold);">1,380+ students</strong>.
         </p>
-        <p style="color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem;">
-          Over the last six years, <strong style="color:var(--gold);">50+ aircraft</strong> and
-          more than <strong style="color:var(--gold);">100 volunteer pilots and CFIs</strong>
-          have contributed to putting
-          <strong style="color:var(--gold);">1,380+ students</strong> on their first flights —
-          one of the most significant youth aviation outreach records in the Southeast.
-        </p>
-
-        <!-- TAI MEMBERSHIP -->
-        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.2);padding:1.2rem;margin-bottom:1.5rem;">
-          <div style="font-family:Arial,sans-serif;font-size:.75rem;font-weight:bold;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem;">Tuskegee Airmen Inc. (TAI) Members</div>
-          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.7;">
-            LCDR Ricardo Foster, USN (Ret.); Rev. Reginald Davis, CDR, USN (Ret.) · Airline Captain (Ret.); and Flight Officer Daniel Keel are all
-            members of the <strong style="color:var(--white);">TAI National Chapter</strong> and the
-            <strong style="color:var(--white);">General Daniel "Chappie" James Jr. Chapter</strong>
-            (Orlando) — led by President <strong style="color:var(--white);">Toby Hubbard</strong> —
-            honoring the legacy of the first African American four-star general in United States history.
-          </p>
-        </div>
       </div>
 
       <!-- CTAs -->
@@ -423,36 +427,36 @@
 
         <div style="background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.25);padding:1.4rem;">
           <div style="font-family:Arial,sans-serif;font-weight:bold;color:var(--gold);font-size:.9rem;margin-bottom:.4rem;">✈ Book a Discovery Flight</div>
-          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:.8rem;">Put a student in the cockpit for the first time. One flight changes everything. Available at Tampa North Aero Park (X39) — limited slots, pre-registration required.</p>
-          <a href="/saturday#rsvp" style="font-family:Arial,sans-serif;font-size:.78rem;font-weight:bold;color:var(--gold);">Start Your Flight Path</a>
+          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:.8rem;">A first time in the cockpit, at Tampa North Aero Park (X39). Sign up ahead; slots are limited.</p>
+          <a href="/saturday#rsvp" style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;color:var(--gold);">Start Your Flight Path</a>
         </div>
 
         <div style="background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.25);padding:1.4rem;">
           <div style="font-family:Arial,sans-serif;font-weight:bold;color:var(--gold);font-size:.9rem;margin-bottom:.4rem;">🏫 Book a School or Group Visit</div>
-          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:.8rem;">Bring the Red Tail Roost tour to your school, JROTC unit, Boys &amp; Girls Club, or community event. Students experience the aircraft, explore the Tuskegee tribute, and discover careers in aviation, STEM, entrepreneurship, and AI innovation.</p>
-          <a href="/partners#school" style="font-family:Arial,sans-serif;font-size:.78rem;font-weight:bold;color:var(--gold);">Become a Co-Op Partner</a>
+          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:.8rem;">Bring the Red Tail Roost to your school, JROTC unit, club or community event.</p>
+          <a href="/partners#school" style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;color:var(--gold);">Ask about a visit or a talk</a>
         </div>
 
         <div style="background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.25);padding:1.4rem;">
           <div style="font-family:Arial,sans-serif;font-weight:bold;color:var(--gold);font-size:.9rem;margin-bottom:.4rem;">🎤 Book Ricardo to Speak</div>
-          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:.8rem;">Available for schools, conferences, corporate events, and military installations. Topics: Tuskegee Airmen legacy, aviation careers, Flight Plan 2030, entrepreneurship, and AI innovation. Signed copies of <em>Your Aviation Blueprint</em> and <em>Ricky the Explorer</em> available.</p>
-          <a href="/partners#school" style="font-family:Arial,sans-serif;font-size:.78rem;font-weight:bold;color:var(--gold);">Become a Co-Op Partner</a>
+          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:.8rem;">For schools, conferences, companies and military bases. Topics: the Tuskegee Airmen, aviation careers, entrepreneurship and AI.</p>
+          <a href="/partners#school" style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;color:var(--gold);">Ask about a visit or a talk</a>
         </div>
 
         <div style="background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.25);padding:1.4rem;">
           <div style="font-family:Arial,sans-serif;font-weight:bold;color:var(--gold);font-size:.9rem;margin-bottom:.4rem;">📚 Bring the Books</div>
-          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:.8rem;"><em>Your Aviation Blueprint</em> and <em>Ricky the Explorer</em> travel with the aircraft. Bulk orders for schools, libraries, JROTC units, and community organizations. Sponsor a copy for a student who can't afford one. Bulk rates for 10+ copies: <em>Ricky the Explorer</em> $10; <em>Your Aviation Blueprint</em> $17 paperback or $28 hardcover, plus shipping, from Feb 2, 2027.</p>
-          <a href="https://calendly.com/admissions-missionaviationacademy/new-meeting" style="font-family:Arial,sans-serif;font-size:.78rem;font-weight:bold;color:var(--gold);" target="_blank" rel="noopener">Talk to Admissions</a>
+          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:.8rem;">Bulk rates for 10 or more copies: <em>Ricky the Explorer</em> $10; <em>Your Aviation Blueprint</em> $17 paperback or $28 hardcover, plus shipping, from Feb 2, 2027.</p>
+          <a href="https://calendly.com/admissions-missionaviationacademy/new-meeting" style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;color:var(--gold);" target="_blank" rel="noopener">Talk to Admissions</a>
         </div>
 
         <!-- SCHOLARSHIPS -->
         <div style="background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.2);padding:1.2rem;">
           <div style="font-family:Arial,sans-serif;font-weight:bold;color:var(--gold);margin-bottom:.4rem;font-size:.82rem;">Two Named Scholarships</div>
-          <p style="font-family:Arial,sans-serif;font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.5;margin-bottom:.5rem;">
+          <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);line-height:1.5;margin-bottom:.5rem;">
             Tuskegee Airman "1st Top Gun Trophy" Scholarship ·
             Brave Bess "Never Stop Learning" Scholarship
           </p>
-          <a href="/scholarships" style="color:var(--gold);font-family:Arial,sans-serif;font-size:.78rem;">Apply or Donate →</a>
+          <a href="/scholarships" style="color:var(--gold);font-family:Arial,sans-serif;font-size:.8rem;">Apply or Donate →</a>
         </div>
 
       </div>
@@ -463,10 +467,11 @@
 <!-- FP2030 DONATE NUDGE -->
 <section style="background:var(--navy);padding:2.5rem 2rem;text-align:center;">
   <div class="inner-narrow" style="text-align:center;">
-    <p style="font-family:Arial,sans-serif;font-size:.75rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Flight Plan 2030 · Phase I — "Takeoff"</p>
+    <p style="font-family:Arial,sans-serif;font-size:.8rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Flight Plan 2030 · Phase I — "Takeoff"</p>
     <h2 style="color:var(--white);margin-bottom:.75rem;">Help us close the gap.</h2>
-    <p style="font-family:Arial,sans-serif;color:rgba(255,255,255,.65);max-width:46ch;margin:0 auto 1.5rem;line-height:1.65;">$102,000 raised of a $200,000 Phase I goal. Every dollar restores the Red Tail Roost aircraft, funds youth scholarships, and extends the Hidden Treasures Tour nationwide.</p>
-    <a href="/partners" class="btn btn-gold">Fly With Us</a>
+    <p style="font-family:Arial,sans-serif;color:rgba(255,255,255,.8);max-width:46ch;margin:0 auto 1.5rem;line-height:1.65;">$102,000 raised of a $200,000 Phase I goal. Your gift restores the Red Tail Roost, pays for youth scholarships and takes the tour to more cities.</p>
+    <a href="/support" class="btn btn-gold">Sponsor a Student</a>
+    <a href="/partners" class="btn btn-ghost">Partner With Us</a>
   </div>
 </section>
 
@@ -474,26 +479,26 @@
   <div class="maa-footer-inner">
     <!-- SOCIAL LINKS -->
     <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem;">
-      <a href="https://www.facebook.com/infinityaeroclub" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.75rem;font-weight:bold;background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);padding:.3rem .7rem;text-decoration:none;">Facebook</a>
-      <a href="https://www.linkedin.com/in/infinity-aero-club-tampa-bay-inc-founder-ricardo-foster-lcdr-usn-ret-9706a1221/" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.75rem;font-weight:bold;background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);padding:.3rem .7rem;text-decoration:none;">LinkedIn</a>
-      <a href="https://www.instagram.com/missionaviationacademy" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.75rem;font-weight:bold;background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);padding:.3rem .7rem;text-decoration:none;">Instagram</a>
-      <a href="https://infinityaeroclub.org" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.75rem;font-weight:bold;background:rgba(201,162,39,.15);color:var(--gold);padding:.3rem .7rem;text-decoration:none;border:1px solid rgba(201,162,39,.3);">infinityaeroclub.org</a>
-      <a href="/stories" style="font-family:Arial,sans-serif;font-size:.75rem;font-weight:bold;background:rgba(201,162,39,.15);color:var(--gold);padding:.3rem .7rem;text-decoration:none;border:1px solid rgba(201,162,39,.3);">Student Stories</a>
+      <a href="https://www.facebook.com/infinityaeroclub" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);padding:.3rem .7rem;text-decoration:none;">Facebook</a>
+      <a href="https://www.linkedin.com/in/infinity-aero-club-tampa-bay-inc-founder-ricardo-foster-lcdr-usn-ret-9706a1221/" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);padding:.3rem .7rem;text-decoration:none;">LinkedIn</a>
+      <a href="https://www.instagram.com/missionaviationacademy" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);padding:.3rem .7rem;text-decoration:none;">Instagram</a>
+      <a href="https://infinityaeroclub.org" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;background:rgba(201,162,39,.15);color:var(--gold);padding:.3rem .7rem;text-decoration:none;border:1px solid rgba(201,162,39,.3);">infinityaeroclub.org</a>
+      <a href="/stories" style="font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold;background:rgba(201,162,39,.15);color:var(--gold);padding:.3rem .7rem;text-decoration:none;border:1px solid rgba(201,162,39,.3);">Student Stories</a>
     </div>
     <!-- PRESS ROW -->
     <div style="margin-bottom:1.2rem;">
-      <p style="font-family:Arial,sans-serif;font-size:.7rem;color:rgba(255,255,255,.3);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em;">As Seen In</p>
+      <p style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em;">As Seen In</p>
       <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-        <a href="https://www.wfla.com/daytime/flying-school-takes-stem-learning-to-new-heights/" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.7rem;color:rgba(255,255,255,.4);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">WFLA</a>
-        <a href="https://baynews9.com/fl/tampa/news/2024/03/12/flight-club-teaching-underrepresented-kids-to-fly" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.7rem;color:rgba(255,255,255,.4);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">Bay News 9</a>
-        <a href="https://www.abcactionnews.com/news/anchors-report/infinity-aero-club-hopes-to-inspire-next-generation-of-aviation-workers" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.7rem;color:rgba(255,255,255,.4);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">ABC Action News</a>
-        <a href="https://www.fox13news.com/news/bay-area-stem-program-helps-disadvantaged-teens-take-dreams-to-new-heights" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.7rem;color:rgba(255,255,255,.4);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">FOX 13</a>
-        <a href="https://generalaviationnews.com/2024/02/14/not-your-average-teenager/" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.7rem;color:rgba(255,255,255,.4);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">General Aviation News</a>
-        <a href="https://www.tampabay28.com/news/region-hillsborough/tuskegee-airmen-legacy-inspires-young-aviators-at-tampa-bay-fly-in-event" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.7rem;color:rgba(255,255,255,.4);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">Tampa Bay 28</a>
+        <a href="https://www.wfla.com/daytime/flying-school-takes-stem-learning-to-new-heights/" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">WFLA</a>
+        <a href="https://baynews9.com/fl/tampa/news/2024/03/12/flight-club-teaching-underrepresented-kids-to-fly" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">Bay News 9</a>
+        <a href="https://www.abcactionnews.com/news/anchors-report/infinity-aero-club-hopes-to-inspire-next-generation-of-aviation-workers" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">ABC Action News</a>
+        <a href="https://www.fox13news.com/news/bay-area-stem-program-helps-disadvantaged-teens-take-dreams-to-new-heights" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">FOX 13</a>
+        <a href="https://generalaviationnews.com/2024/02/14/not-your-average-teenager/" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">General Aviation News</a>
+        <a href="https://www.tampabay28.com/news/region-hillsborough/tuskegee-airmen-legacy-inspires-young-aviators-at-tampa-bay-fly-in-event" target="_blank" rel="noopener" style="font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.8);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.2rem .6rem;">Tampa Bay 28</a>
       </div>
     </div>
     <div class="maa-footer-legal">
-      <p>© 2026 Infinity Aero Club Tampa Bay, Inc. (iACT) DBA Mission Aviation Academy · EIN 85-1110607 · Florida 501(c)(3) · SAM.gov Active · SUFS Approved Provider · <a href="https://infinityaeroclub.org" target="_blank" rel="noopener" style="color:var(--gold);">infinityaeroclub.org</a> · 813-445-8889 · <a href="mailto:admissions@missionaviationacademy.org" style="color:var(--gold);">admissions@missionaviationacademy.org</a></p>
+      <p>© 2026 Infinity Aero Club Tampa Bay, Inc. (iACT) DBA Mission Aviation Academy · EIN 85-1110607 · Florida 501(c)(3) · SAM.gov Active · SUFS Approved Provider · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate · <a href="https://infinityaeroclub.org" target="_blank" rel="noopener" style="color:var(--gold);">infinityaeroclub.org</a> · 813-445-8889 · <a href="mailto:admissions@missionaviationacademy.org" style="color:var(--gold);">admissions@missionaviationacademy.org</a></p>
     </div>
   </div>
 </footer>
