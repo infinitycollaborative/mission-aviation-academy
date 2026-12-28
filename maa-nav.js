@@ -39,7 +39,7 @@
 }
 .maa-nav-item { position: relative; }
 .maa-nav-link {
-  color: rgba(255,255,255,0.65); font-size: 13px; font-weight: 600;
+  color: rgba(255,255,255,0.65); font-size: 13px !important; font-weight: 600;
   padding: 6px 11px; border-radius: 5px; text-decoration: none;
   cursor: pointer; display: flex; align-items: center; gap: 4px;
   background: transparent; border: none; font-family: inherit;
