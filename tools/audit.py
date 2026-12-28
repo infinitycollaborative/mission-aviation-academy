@@ -10,16 +10,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP_EIN = {"404.html", "admissions-thank-you.html", "co-op-thank-you.html",
             "family-enrollment-thank-you.html", "sponsor-thank-you.html",
             "thanks-aerospace.html", "thanks-arc.html", "thanks-guide.html",
-            "thanks-preorder.html", "thanks-tpa.html", "thanks-info-session.html",
-            "drone-mission-runner.html", "drone-pilot-challenge.html"}  # games load inside the home page
+            "thanks-preorder.html", "thanks-tpa.html", "thanks-info-session.html"}
 SKIP_NAV = {"404.html", "admissions-thank-you.html", "co-op-thank-you.html",
             "family-enrollment-thank-you.html", "sponsor-thank-you.html",
             "thanks-aerospace.html", "thanks-arc.html", "thanks-guide.html",
             "thanks-preorder.html", "thanks-tpa.html", "thanks-info-session.html",
             "takeflightwithus/index.html",  # standalone
             "bhm2027/index.html",           # standalone event page
-            "quiz/index.html", "quiz/day3.html",
-            "games/drone-mission-runner.html", "games/drone-pilot-challenge.html"}
+            "quiz/index.html", "quiz/day3.html"}
 REDIRECT_ONLY = {"donate.html"}  # pure meta-refresh redirects, skip all content checks
 
 findings = {"HIGH": [], "MEDIUM": [], "LOW": [], "INFO": []}
@@ -58,7 +56,6 @@ PUBLIC_SKIP_SITEMAP = {
     "takeflightwithus",  # standalone event page, not in main sitemap
     "donate",         # redirect-only
     "quiz/index", "quiz/day3",  # quiz pages
-    "games/drone-mission-runner", "games/drone-pilot-challenge",
 }
 
 for rel, content in html_files:

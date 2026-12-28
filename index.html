@@ -177,7 +177,7 @@ h2{font-size:clamp(1.5rem,3vw,2.2rem);color:var(--navy);line-height:1.2;margin-b
 .pillar{border-top:3px solid var(--gold);padding-top:1.2rem;}
 .pillar h3{font-family:Arial,sans-serif;font-size:.95rem;font-weight:bold;color:var(--gold);margin-bottom:.5rem;}
 .pillar p{font-family:Arial,sans-serif;font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.55;}
-.fp-stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.1);padding-top:2rem;}
+.fp-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.1);padding-top:2rem;}
 .fp-stat .num{font-family:Arial,sans-serif;font-size:2rem;font-weight:bold;color:var(--gold);}
 .fp-stat .lbl{font-family:Arial,sans-serif;font-size:.8rem;color:rgba(255,255,255,.55);margin-top:.2rem;}
 
@@ -289,116 +289,6 @@ footer a:hover{color:var(--gold);}
 .seen-in-label{font-size:.68rem;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;}
 .seen-in a{font-size:.88rem;font-weight:bold;color:var(--navy);text-decoration:none;}
 .seen-in a:hover{color:var(--gold);}
-/* STORIES, NEWS, PROOF */
-.hero{padding:4rem 2rem 0;}
-.hero-inner{max-width:1080px;grid-template-columns:1fr 1.05fr;gap:3.2rem;}
-.hero h1{font-size:clamp(2.3rem,5vw,3.6rem);}
-.hero-photo{margin:0;}
-.hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;}
-.count-row{position:relative;max-width:1080px;margin:3rem auto 0;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;padding:1.7rem 0 1.5rem;list-style:none;}
-.count-row strong{display:block;font-family:Arial,sans-serif;font-size:1.9rem;line-height:1.1;color:var(--gold);}
-.count-row span{font-family:Arial,sans-serif;font-size:.86rem;line-height:1.45;color:rgba(255,255,255,.8);display:block;margin-top:.35rem;}
-.count-src{position:relative;max-width:1080px;margin:0 auto;padding-bottom:1.4rem;font-family:Arial,sans-serif;font-size:.8rem;}
-.count-src a{color:rgba(255,255,255,.8);}
-.wide,.inner{max-width:1080px;margin:0 auto;}
-.tv .play{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);flex-direction:column;text-shadow:0 1px 8px rgba(8,20,40,.8);}
-.tv .play i{width:74px;height:74px;}
-.vid{position:relative;display:block;width:100%;background:#0a1830;overflow:hidden;text-decoration:none;}
-.vid img,.vid iframe{display:block;width:100%;height:100%;object-fit:cover;border:0;}
-.vid::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,20,40,.6),transparent 45%);pointer-events:none;}
-.vid.playing::after{display:none;}
-.play{position:absolute;left:1.1rem;bottom:1.1rem;z-index:1;display:inline-flex;align-items:center;gap:.7rem;font-family:Arial,sans-serif;font-weight:bold;font-size:.95rem;color:#fff;}
-.play i{width:52px;height:52px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:transform .2s;}
-.play i::before{content:'';border-left:16px solid var(--navy);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;}
-.vid:hover .play i{transform:scale(1.08);}
-.vid:focus-visible,.btn:focus-visible,.game button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
-.tv{display:grid;grid-template-columns:1.55fr 1fr;gap:2.6rem;align-items:center;}
-.tv .vid{aspect-ratio:16/9;}
-.tv h2{margin-bottom:.8rem;}
-.tv p{color:var(--mid);margin-bottom:1.1rem;}
-.also{font-family:Arial,sans-serif;font-size:.88rem;line-height:1.9;color:var(--mid);margin:0;}
-.also a{color:var(--navy);font-weight:bold;}
-.credit{display:block;font-family:Arial,sans-serif;font-size:.78rem;line-height:1.5;color:#5f6673;margin-top:.5rem;}
-.visit{background:var(--sky);color:#fff;padding:3rem 2rem;}
-.visit .wide{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
-.visit h2{color:#fff;font-size:1.45rem;margin-bottom:.5rem;}
-.visit p{font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:1.1rem;color:#fff;}
-.visit .btn{font-size:.88rem;padding:.75rem 1.2rem;margin:0 .5rem .5rem 0;}
-.drone-try{display:grid;grid-template-columns:1fr 1.15fr;gap:2.6rem;align-items:start;margin-top:3.6rem;}
-.drone-try figure img{display:block;width:100%;aspect-ratio:7/5;object-fit:cover;}
-.drone-try h3{font-size:1.5rem;color:var(--navy);line-height:1.2;margin-bottom:.6rem;}
-.drone-try>div>p{color:var(--mid);margin-bottom:1.2rem;}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.3rem;}
-.game{background:var(--navy);padding:1.2rem;display:flex;flex-direction:column;gap:.4rem;}
-.game b{font-family:Arial,sans-serif;color:var(--gold);font-size:1.02rem;}
-.game span{font-family:Arial,sans-serif;font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.85);margin-bottom:.7rem;}
-.game button{margin-top:auto;font-family:Arial,sans-serif;font-weight:bold;font-size:.92rem;min-height:44px;border:0;background:#fff;color:var(--navy);cursor:pointer;}
-.game button[aria-expanded=true]{background:var(--gold);}
-.game-stage{grid-column:1/-1;background:var(--navy);}
-.game-stage[hidden]{display:none;}
-.game-stage iframe{display:block;width:100%;height:640px;border:0;background:var(--navy);}
-.people-bg{background:var(--white);}
-.people{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1.6rem;align-items:stretch;}
-.person{display:flex;flex-direction:column;}
-.person .vid{aspect-ratio:4/5;}
-.person .vid.playing{aspect-ratio:9/16;background:#000;}
-.person>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;}
-.person h3{font-family:Arial,sans-serif;font-size:1.05rem;color:var(--navy);margin:.9rem 0 .2rem;}
-.person p{font-family:Arial,sans-serif;font-size:.92rem;color:var(--mid);line-height:1.55;}
-.person p a,.proof-list a,.press-card a{color:var(--navy);font-weight:bold;}
-.lead-story{background:var(--navy);display:grid;grid-template-columns:.8fr 1fr;margin-bottom:2.4rem;}
-.lead-story img{display:block;width:100%;height:100%;object-fit:cover;min-height:320px;}
-.lead-story div{padding:2.4rem;align-self:center;}
-.lead-story blockquote{color:#fff;font-size:1.28rem;line-height:1.5;margin-bottom:1.1rem;}
-.lead-story b{font-family:Arial,sans-serif;color:var(--gold);display:block;}
-.lead-story span{font-family:Arial,sans-serif;font-size:.88rem;color:rgba(255,255,255,.8);}
-.clips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.6rem;}
-.fam-bg{background:var(--light);}
-.fams{display:grid;grid-template-columns:1.25fr 1fr;gap:2.2rem 3rem;}
-.fams blockquote{font-size:1.02rem;line-height:1.65;color:var(--text);}
-.fams blockquote:first-child{grid-row:span 2;font-size:1.5rem;line-height:1.45;color:var(--navy);}
-.fams cite{display:block;font-family:Arial,sans-serif;font-style:normal;font-size:.86rem;color:var(--mid);margin-top:.7rem;}
-.press-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;}
-.press-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;}
-.press-card blockquote{font-size:1.06rem;line-height:1.5;color:var(--navy);margin:1rem 0 .7rem;}
-.press-card p{font-family:Arial,sans-serif;font-size:.86rem;line-height:1.6;color:var(--mid);}
-.proof-bg{background:var(--navy);}
-.proof-bg h2,.proof-bg h3{color:#fff;}
-.proof-bg .section-intro{color:rgba(255,255,255,.8);}
-.proof-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:3.2rem;}
-.proof-cols h3{font-family:Arial,sans-serif;font-size:1.05rem;margin-bottom:.8rem;}
-.proof-cols h3:not(:first-child){margin-top:2rem;}
-.proof-list{list-style:none;font-family:Arial,sans-serif;font-size:.92rem;line-height:1.55;color:rgba(255,255,255,.82);}
-.proof-list li{padding:.75rem 0;border-top:1px solid rgba(255,255,255,.16);}
-.proof-list b{color:var(--gold);}
-.proof-list a{color:#fff;}
-.tile{display:block;background:#fff;padding:.7rem 1rem;width:max-content;max-width:100%;}
-.tile img{display:block;height:64px;width:auto;}
-.js .pop{opacity:0;transform:translateY(26px);transition:opacity .6s ease-out,transform .6s ease-out;}
-.js .pop.on{opacity:1;transform:none;}
-.parent-line{background:var(--light);padding:1.6rem 2rem;text-align:center;font-family:Arial,sans-serif;font-size:.86rem;color:var(--mid);}
-.parent-line a{color:var(--navy);font-weight:bold;}
-@media(prefers-reduced-motion:reduce){.js .pop{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
-@media(max-width:900px){
-  .tv,.drone-try,.visit .wide,.proof-cols,.fams{grid-template-columns:minmax(0,1fr);gap:2rem;}
-  .press-grid{grid-template-columns:minmax(0,1fr);gap:2.4rem;}
-  .fams blockquote:first-child{font-size:1.28rem;}
-}
-@media(max-width:768px){
-  .hero{padding:2.2rem 1.2rem 0;}
-  .hero-inner{grid-template-columns:minmax(0,1fr);gap:1.8rem;}
-  .count-row{grid-template-columns:1fr 1fr;margin-top:1.8rem;gap:1.2rem 1rem;}
-  .visit{padding:2.6rem 1.2rem;}
-  .lead-story{grid-template-columns:minmax(0,1fr);}
-  .lead-story img{height:300px;min-height:0;object-position:50% 25%;}
-  .lead-story div{padding:1.6rem 1.3rem;}
-  .clips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-1.2rem;padding-right:1.2rem;}
-  .person{scroll-snap-align:start;min-width:0;}
-  .programs-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-1.2rem;padding:0 1.2rem .6rem 0;}
-  .program-card{scroll-snap-align:start;min-width:0;}
-  .game-stage iframe{height:600px;}
-}
-@media(max-width:480px){.games{grid-template-columns:minmax(0,1fr);}}
 </style>
   <script src="/maa-nav.js" defer></script>
 </head>
@@ -424,38 +314,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/programs" class="btn btn-ghost">Explore Programs</a>
       </div>
     </div>
-    <figure class="hero-photo">
-      <img src="/images/stories/story-cockpit.jpg" width="1100" height="825" alt="A student smiling in the pilot's seat, wearing a headset" fetchpriority="high">
-    </figure>
-  </div>
-  <ul class="count-row">
-    <li><strong>752</strong><span>FAA credentials earned since 2020</span></li>
-    <li><strong>12</strong><span>students who have flown their first solo</span></li>
-    <li><strong>22 of 23</strong><span>passed the FAA drone pilot test on the first try</span></li>
-    <li><strong>24</strong><span>courses approved for Step Up scholarships</span></li>
-  </ul>
-  <p class="count-src"><a href="#proof">See where these numbers come from</a></p>
-</div>
-
-<!-- ON TV -->
-<section id="on-tv">
-  <div class="wide tv">
-    <a class="vid pop" href="https://www.wfla.com/daytime/flying-school-takes-stem-learning-to-new-heights/" target="_blank" rel="noopener" aria-label="Watch our visit from WFLA's Daytime, on wfla.com">
-      <img src="/images/press/press-wfla-daytime.jpg" width="1280" height="718" alt="Ricardo Foster talking with WFLA's Daytime host in the academy workshop">
-      <span class="play"><i></i>Watch on WFLA</span>
-    </a>
-    <div>
-      <h2>WFLA came to see us.</h2>
-      <p>WFLA's Daytime sat down with our founder in the workshop, then took a turn in the simulator.</p>
-      <p class="also">Also seen on
-        <a href="https://www.tampabay28.com/news/region-hillsborough/tuskegee-airmen-legacy-inspires-young-aviators-at-tampa-bay-fly-in-event" target="_blank" rel="noopener">Tampa Bay 28</a>,
-        <a href="https://baynews9.com/fl/tampa/news/2024/03/12/flight-club-teaching-underrepresented-kids-to-fly" target="_blank" rel="noopener">Bay News 9</a>,
-        <a href="https://www.fox13news.com/news/bay-area-stem-program-helps-disadvantaged-teens-take-dreams-to-new-heights" target="_blank" rel="noopener">FOX 13</a> and in
-        <a href="https://generalaviationnews.com/2022/02/09/to-infinity-and-beyond-3/" target="_blank" rel="noopener">General Aviation News</a>.</p>
-      <span class="credit">Video and picture: WFLA News Channel 8, Daytime, July 20, 2026. 6 min 43 sec, with captions.</span>
+    <div class="hero-right">
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-num">752</div>
+          <div class="stat-label">FAA credentials issued since 2020</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1,380+</div>
+          <div class="stat-label">Students flown on actual aircraft</div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-num">300K+</div>
+          <div class="stat-label">Individuals impacted across 4 countries</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$0</div>
+          <div class="stat-label">Typical family cost via SUFS scholarship</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24</div>
+        <div class="stat-label">Live SUFS-approved course offerings today · 8 career lanes · 1,999+ drone flights logged</div>
+      </div>
     </div>
   </div>
-</section>
+</div>
 
 <!-- HAPPENING NOW -->
 <section class="now-bg" id="now">
@@ -496,20 +382,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- VISIT -->
-<div class="visit">
-  <div class="wide">
-    <div>
-      <h2>Come by on a Saturday. It's free.</h2>
-      <p>Open house every Saturday, 10am to 2pm, at Tampa North Aero Park (X39) in Lutz / Wesley Chapel. Drone, AI app building and simulator classes run the same day.</p>
-      <a href="/saturday" class="btn btn-gold">See the Saturday schedule</a>
+<!-- SATURDAY STRIP -->
+<div class="saturday-strip">
+  <div class="saturday-inner">
+    <p><strong>Free open house every Saturday · 10am–2pm · X39 Lutz / Wesley Chapel</strong> — Drone, AI app building and simulator classes run the same day.</p>
+    <div class="strip-ctas">
+      <a href="/saturday" class="strip-btn strip-btn-primary">See the Saturday schedule →</a>
     </div>
-    <div>
-      <h2>Or meet us online on Friday.</h2>
-      <p>We walk you through the Saturday schedule, answer your questions and help you enroll. Zoom sends your link right away.</p>
-      <a href="https://us06web.zoom.us/meeting/register/pLzr3iPzTxiekV6KzZLkvA" target="_blank" rel="noopener" class="btn btn-ghost">Friday at 11am</a>
-      <a href="https://us06web.zoom.us/meeting/register/zD8eLtixQ-KbYgROwrUcxQ" target="_blank" rel="noopener" class="btn btn-ghost">Friday at 4pm</a>
-    </div>
+  </div>
+</div>
+
+<!-- MISSION STRIPE -->
+<div class="mission-stripe">
+  <blockquote>
+    "To impact ONE MILLION LIVES by 2030 through aviation, STEM education, and entrepreneurship —
+    honoring the legacy of the Tuskegee Airmen."
+    <cite>— LCDR Ricardo "Tattoo" Foster, USN (Ret.) · Founder &amp; CEO, Mission Aviation Academy</cite>
+  </blockquote>
+</div>
+
+<!-- FRIDAY PREVIEW STRIP -->
+<div style="background:var(--sky);padding:1.2rem 2rem;text-align:center;">
+  <p style="font-family:Arial,sans-serif;font-size:.9rem;color:var(--white);max-width:820px;margin:0 auto .75rem;"><strong style="color:var(--gold);">Friday Preview Sessions:</strong> Join us online the day before Saturday — every Friday at <strong>11am</strong> or <strong>4pm</strong>. We cover the schedule, answer every question, and get you enrolled. Zoom sends your link instantly.</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;">
+    <a href="https://us06web.zoom.us/meeting/register/pLzr3iPzTxiekV6KzZLkvA" target="_blank" rel="noopener" style="background:var(--gold);color:var(--navy);font-family:Arial,sans-serif;font-weight:700;font-size:.85rem;padding:.5rem 1.25rem;text-decoration:none;">Register — Friday 11am</a>
+    <a href="https://us06web.zoom.us/meeting/register/zD8eLtixQ-KbYgROwrUcxQ" target="_blank" rel="noopener" style="background:var(--gold);color:var(--navy);font-family:Arial,sans-serif;font-weight:700;font-size:.85rem;padding:.5rem 1.25rem;text-decoration:none;">Register — Friday 4pm</a>
   </div>
 </div>
 
@@ -523,6 +420,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </p>
 </div>
 
+<!-- AS SEEN IN -->
+<div class="seen-in" aria-label="As seen in">
+  <div class="seen-in-inner">
+    <span class="seen-in-label">As Seen In</span>
+    <a href="https://www.wfla.com/daytime/flying-school-takes-stem-learning-to-new-heights/" target="_blank" rel="noopener">WFLA</a>
+    <a href="https://www.fox13news.com/news/bay-area-stem-program-helps-disadvantaged-teens-take-dreams-to-new-heights" target="_blank" rel="noopener">FOX 13</a>
+    <a href="https://baynews9.com/fl/tampa/news/2024/03/12/flight-club-teaching-underrepresented-kids-to-fly" target="_blank" rel="noopener">Bay News 9</a>
+    <a href="https://www.abcactionnews.com/news/anchors-report/infinity-aero-club-hopes-to-inspire-next-generation-of-aviation-workers" target="_blank" rel="noopener">ABC Action News</a>
+    <a href="https://generalaviationnews.com/2024/02/14/not-your-average-teenager/" target="_blank" rel="noopener">General Aviation News</a>
+    <a href="https://www.tampabay28.com/news/region-hillsborough/tuskegee-airmen-legacy-inspires-young-aviators-at-tampa-bay-fly-in-event" target="_blank" rel="noopener">Tampa Bay 28</a>
+  </div>
+</div>
+
 <!-- PROGRAMS -->
 <section class="programs-bg">
   <div class="inner">
@@ -532,7 +442,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       Every path below leads to a real, high-income career.
       None of them require a four-year degree. All of them are short of people right now.
     </p>
-    <div class="programs-grid" tabindex="0" role="group" aria-label="The 7 career families">
+    <div class="programs-grid">
       <div class="program-card">
         <span class="program-tag">Fastest entry</span>
         <h3>Drone / UAS Operations</h3>
@@ -579,141 +489,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="margin-top:2rem;text-align:center;">
       <a href="/programs" class="btn btn-gold">View All Programs &amp; Pathways</a>
     </div>
-
-    <div class="drone-try" id="try-a-drone-game">
-      <figure class="pop">
-        <img src="/images/stories/story-drone.jpg" width="900" height="643" loading="lazy" alt="A student and a mentor setting up a drone at an outdoor table by the runway">
-      </figure>
-      <div>
-        <h3>Try drone school before you sign up.</h3>
-        <p>Two free games built on the FAA drone rules. No sign-up, and they work on a phone.</p>
-        <div class="games">
-          <div class="game"><b>Drone Mission Runner</b><span>Fly the mission, dodge the trouble, answer to keep going.</span>
-            <button type="button" data-game="/games/drone-mission-runner" data-title="Drone Mission Runner" aria-expanded="false" aria-controls="gameStage">Play free</button></div>
-          <div class="game"><b>Drone Pilot Challenge</b><span>Pick a square, answer the question. Play alone or against a friend.</span>
-            <button type="button" data-game="/games/drone-pilot-challenge" data-title="Drone Pilot Challenge" aria-expanded="false" aria-controls="gameStage">Play free</button></div>
-        </div>
-        <a href="/drone" class="btn btn-gold">Enroll in drone training</a>
-      </div>
-      <div class="game-stage" id="gameStage" hidden></div>
-    </div>
-  </div>
-</section>
-
-<!-- STUDENT STORIES -->
-<section class="people-bg" id="stories">
-  <div class="wide">
-    <h2>Meet the people who fly with us.</h2>
-    <p class="section-intro">Tap a clip to hear them in their own words.</p>
-    <div class="lead-story pop">
-      <img src="/images/stories/story-tyson.jpg" width="640" height="640" loading="lazy" alt="Tyson Mickie in his airline pilot uniform">
-      <div>
-        <blockquote>"I would not be anywhere near where I am today without Infinity Aero Club. They showed me it could become a profession, a network, a business, and a way to inspire the next generation."</blockquote>
-        <b>Tyson Mickie</b><span>Started here as a student. Now a commercial airline pilot.</span>
-      </div>
-    </div>
-    <div class="clips" tabindex="0" role="group" aria-label="Student and volunteer clips">
-      <div class="person pop">
-        <a class="vid" href="https://drive.google.com/file/d/1GuwDq5v37AiX361mLpKlmg_d2C4X6Lpz/view" data-embed="https://drive.google.com/file/d/1GuwDq5v37AiX361mLpKlmg_d2C4X6Lpz/preview" data-title="Why Keoni joined Infinity Aero Club" target="_blank" rel="noopener">
-          <img src="/images/stories/clip-cadet.jpg" width="720" height="900" loading="lazy" alt="Keoni, a cadet, working a drone controller"><span class="play"><i></i>0:44</span></a>
-        <h3>"Why did you join?"</h3>
-        <p>Keoni, cadet. For ages 9 to 17, see <a href="/youth-aircraft-factory">the Youth Aircraft Factory</a>.</p>
-      </div>
-      <div class="person pop">
-        <a class="vid" href="https://drive.google.com/file/d/1HtDTc_LC5hp_B7nEswTKtceI2GE4L6vw/view" data-embed="https://drive.google.com/file/d/1HtDTc_LC5hp_B7nEswTKtceI2GE4L6vw/preview" data-title="What it means to volunteer with Infinity Aero Club" target="_blank" rel="noopener">
-          <img src="/images/stories/clip-volunteer.jpg" width="720" height="900" loading="lazy" alt="Marc, a volunteer, talking to the camera beside an airplane"><span class="play"><i></i>0:56</span></a>
-        <h3>"What does it mean to be part of this?"</h3>
-        <p>Marc, volunteer. Pilots, mechanics and mentors can <a href="/join">join the team</a>.</p>
-      </div>
-      <div class="person pop">
-        <img src="/images/stories/story-shop.jpg" width="800" height="911" loading="lazy" alt="Four students and a mechanic working on an aircraft engine part">
-        <h3>Hands on the real thing</h3>
-        <p>Students work on aircraft parts beside a mechanic. <a href="/stories">More student stories</a></p>
-      </div>
-    </div>
-    <span class="credit">Clips by Building Success Productions, 2025.</span>
-  </div>
-</section>
-
-<!-- FAMILIES -->
-<section class="fam-bg" id="families">
-  <div class="wide">
-    <h2>What parents say about us</h2>
-    <p class="section-intro">4.9 stars from 61 Google reviews.</p>
-    <div class="fams">
-      <blockquote>"They're investing in futures, one child and one dream at a time."<cite>Melissa M., parent, Google review</cite></blockquote>
-      <blockquote>"My son was surprised at the knowledge shared during the museum tour. He absolutely LOVED flying the drone and using the pilot simulation activity."<cite>T. Bullock, parent, Google review</cite></blockquote>
-      <blockquote>"What stood out most is that the program works not only with the child, but also parents, providing guidance on how to remain proactive and supportive."<cite>Lizmarie S., parent, Google review</cite></blockquote>
-    </div>
-  </div>
-</section>
-
-<!-- IN THE NEWS -->
-<section id="news">
-  <div class="wide">
-    <h2>In the news since 2021</h2>
-    <p class="section-intro">Local TV and aviation reporters have followed our students for years.</p>
-    <div class="press-grid">
-      <article class="press-card pop">
-        <img src="/images/press/press-tb28-2026.jpg" width="800" height="558" loading="lazy" alt="A volunteer in a yellow vest beside a visiting airplane at the February 2026 fly-in">
-        <span class="credit">Picture: Tampa Bay 28</span>
-        <blockquote>"We want kids to dream so when they took off in that plane they realize they have liftoff in the world."</blockquote>
-        <p>Ricardo Foster to Susan El Khoury, <a href="https://www.tampabay28.com/news/region-hillsborough/tuskegee-airmen-legacy-inspires-young-aviators-at-tampa-bay-fly-in-event" target="_blank" rel="noopener">Tampa Bay 28</a>, February 7, 2026</p>
-      </article>
-      <article class="press-card pop">
-        <img src="/images/press/press-gan-2022.jpg" width="800" height="602" loading="lazy" alt="A young club member smiling in the open cockpit of a vintage airplane">
-        <span class="credit">Picture: General Aviation News</span>
-        <blockquote>"When Ricardo reached out to us, we shared his vision and passion for education."</blockquote>
-        <p>Greg Sanderson, Jetline Systems, to Joni M. Fisher, <a href="https://generalaviationnews.com/2022/02/09/to-infinity-and-beyond-3/" target="_blank" rel="noopener">General Aviation News</a>, February 9, 2022</p>
-      </article>
-      <article class="press-card pop">
-        <img src="/images/press/press-fox13-2021.jpg" width="800" height="450" loading="lazy" alt="A red and white Cessna parked on the grass at the airfield">
-        <span class="credit">Picture: FOX 13 News</span>
-        <blockquote>"I want to expose them to aviation. Get them flying. Get them interested."</blockquote>
-        <p>Ricardo Foster to Tony Sadiku, <a href="https://www.fox13news.com/news/bay-area-stem-program-helps-disadvantaged-teens-take-dreams-to-new-heights" target="_blank" rel="noopener">FOX 13</a>, September 1, 2021</p>
-      </article>
-    </div>
-    <p style="margin-top:2.2rem;"><a href="/press" class="btn btn-navy">All our news coverage</a></p>
-  </div>
-</section>
-
-<!-- PROOF, PARTNERS, AWARDS -->
-<section class="proof-bg" id="proof">
-  <div class="wide">
-    <h2>Proof you can check</h2>
-    <p class="section-intro">The student numbers on this page come from our own records. Where someone else keeps the record, we link to it.</p>
-    <div class="proof-cols">
-      <div>
-        <h3>What our students have earned</h3>
-        <ul class="proof-list">
-          <li><b>752 FAA credentials since 2020.</b> About 725 drone safety (TRUST) certificates, 23 drone pilot certificates, 2 private pilot certificates and 2 aircraft repairman certificates.</li>
-          <li><b>12 first solos.</b> We count these apart from the credentials.</li>
-          <li><b>22 of 23 passed the drone pilot test on the first try.</b> It's the FAA Part 107 knowledge test.</li>
-          <li><b>136 young people at our February 2026 fly-in.</b> 36 of them went flying that day.</li>
-          <li><b>A registered drone pilot apprenticeship.</b> Registered with the State of Florida on October 9, 2026. <a href="/apprenticeship">See the program</a></li>
-          <li><b>A 501(c)(3) nonprofit, founded in 2020.</b> Look up EIN 85-1110607 on <a href="https://apps.irs.gov/app/eos/" target="_blank" rel="noopener">the IRS search</a>.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Awards</h3>
-        <ul class="proof-list">
-          <li><b>Ambassador of the Year, Community Service.</b> Hillsborough County Black Chamber of Commerce, 2023.</li>
-          <li><b>Finalist, 36th Annual Awards.</b> Pasco Economic Development Council, 2024. <a href="https://pascoedc.com/press-releases/article/finalists-named-for-pasco-edcs-36th-annual-awards" target="_blank" rel="noopener">Read the announcement</a></li>
-        </ul>
-        <h3>Who we work with</h3>
-        <ul class="proof-list">
-          <li><b>Step Up For Students.</b> We're an approved provider, so families can pay with their scholarship.<br><span class="tile" style="margin-top:.6rem;"><img src="/images/sufs-logo.png" alt="Step Up For Students" loading="lazy"></span></li>
-          <li><b>AviNation.</b> Our partner in getting young people into aviation.</li>
-        </ul>
-        <p style="margin-top:1.2rem;"><a href="/partners" class="btn btn-gold">Partner with us</a></p>
-      </div>
-    </div>
   </div>
 </section>
 
 <!-- BOOKS -->
 <section>
   <div class="inner">
+    <p class="section-label">From the Academy</p>
     <h2>Two books. One mission.</h2>
     <p class="section-intro">
       Written by the people who built this program —
@@ -762,14 +544,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- FLIGHT PLAN 2030 -->
 <section class="fp2030-bg">
   <div class="inner">
-    <h2>Flight Plan 2030: The sky belongs to everyone.</h2>
+    <p class="section-label">Flight Plan 2030</p>
+    <h2>One million lives. By 2030.</h2>
     <p class="section-intro">
-      By 2030, we will reach one million lives through aviation, STEM and entrepreneurship. We remove the barriers that keep young people, veterans and families out, and we carry forward the history of the Tuskegee Airmen and the pioneers who opened the sky for us all.
+      Everything at MAA — every Saturday class, every scholarship family, every book —
+      feeds one campaign: 1,000,000 youth impacted and $10,000,000 raised by 2030.
     </p>
     <div class="pillars">
       <div class="pillar">
         <h3>Outreach</h3>
-        <p>Hidden Treasures Tour, Red Tail Roost, books, discovery flights, school visits, museum partnerships.</p>
+        <p>Hidden Treasures Tour, Red Tail Roost, books, discovery flights, school visits, museum partnerships across 4 countries.</p>
       </div>
       <div class="pillar">
         <h3>Workforce Development</h3>
@@ -777,13 +561,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="pillar">
         <h3>Organizational Development</h3>
-        <p>Board, funding, corporate partnerships, grants, operations, HR, marketing — building the capacity to reach one million lives.</p>
+        <p>Board, funding, corporate partnerships, grants, operations, HR, marketing — building the capacity to serve 1M youth.</p>
       </div>
     </div>
     <div class="fp-stat-row">
       <div class="fp-stat">
         <div class="num">$790K+</div>
         <div class="lbl">Total support since 2020: donations, donated goods and volunteer time</div>
+      </div>
+      <div class="fp-stat">
+        <div class="num">4</div>
+        <div class="lbl">Countries reached</div>
       </div>
       <div class="fp-stat">
         <div class="num">2030</div>
@@ -806,6 +594,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="inner">
     <div class="tuskegee-inner">
       <div>
+        <p class="section-label">The Legacy</p>
         <h2>Before our story, theirs.</h2>
         <blockquote class="tuskegee-quote">
           "The 332nd Fighter Group proved that Black pilots could fly, fight,
@@ -836,7 +625,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             and proved that excellence has no color. Red Tail Roost exists so every generation
             after them gets to dream as big, fly as high, and do more."
           </p>
-          <p>The Red Tail Roost doesn't sit in a hangar. She flies — carrying the Tuskegee legacy into communities, schools, and airfields so every young person who sees her knows the sky was made for them too.</p>
+          <p>The Red Tail Roost doesn't sit in a hangar. She flies — carrying the Tuskegee legacy into communities, schools, and airfields so every young person who sees her knows the sky was made for them too. One of 50+ aircraft and 100+ volunteer pilots and CFIs contributing to 1,380+ students on their first flights.</p>
+          <div class="aircraft-stat">
+            50+
+            <span>aircraft · 100+ pilots &amp; CFIs · 1,380+ first flights</span>
+          </div>
           <div style="margin-top:1.2rem;display:flex;flex-direction:column;gap:.5rem;">
             <a href="https://calendly.com/admissions-missionaviationacademy/new-meeting" style="background:var(--gold);color:var(--navy);font-family:Arial,sans-serif;font-size:.85rem;font-weight:bold;padding:.65rem 1rem;text-decoration:none;text-align:center;display:block;" target="_blank" rel="noopener">Talk to Admissions</a>
             <a href="/partners#school" style="background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.4);font-family:Arial,sans-serif;font-size:.85rem;font-weight:bold;padding:.65rem 1rem;text-decoration:none;text-align:center;display:block;">Become a Co-Op Partner</a>
@@ -859,7 +652,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="dispatch-bg">
   <div class="inner">
     <div class="dispatch-inner">
-      <h2 style="color:var(--white);">Red Tail Dispatch: The Briefing, Ricardo's newsletter</h2>
+      <p class="section-label" style="color:var(--gold);">Red Tail Dispatch</p>
+      <h2 style="color:var(--white);">The Briefing — Ricardo's newsletter.</h2>
       <p>Specific students, specific partners, specific flights — never vague nonprofit language.
       First-person. Every week. The real story of what's happening at X39 and beyond.</p>
       <form class="dispatch-form" id="dispatchForm">
@@ -873,7 +667,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- OUR NETWORK -->
-<p class="parent-line">Mission Aviation Academy is the academic division of Infinity Aero Club Tampa Bay, Inc., a 501(c)(3) nonprofit. Visit the flying club at <a href="https://infinityaeroclub.org" target="_blank" rel="noopener">infinityaeroclub.org</a>.</p>
+<section class="network-bg">
+  <div class="inner">
+    <p class="section-label">The Ecosystem</p>
+    <h2>One legal entity. Four public brands.</h2>
+    <p class="section-intro">Every site serves a different audience. All of them advance one mission.</p>
+    <div class="network-grid">
+      <div class="network-card">
+        <div class="network-label">Legal Entity</div>
+        <h3>Infinity Aero Club Tampa Bay, Inc.</h3>
+        <p>The 501(c)(3) parent. Flying club, legal infrastructure, all financial and grant operations. EIN 85-1110607.</p>
+        <a href="https://infinityaeroclub.org" target="_blank" rel="noopener">infinityaeroclub.org →</a>
+      </div>
+      <div class="network-card">
+        <div class="network-label">You Are Here</div>
+        <h3>Mission Aviation Academy</h3>
+        <p>Academic division DBA of iACT. Programs, enrollment, catalog, scholarships. Not a certificated flight school.</p>
+        <a href="/">missionaviationacademy.org</a>
+      </div>
+      <div class="network-card">
+        <div class="network-label">Community Platform</div>
+        <h3>Hidden Treasures Network</h3>
+        <p>Partner schools, JROTC units, housing authorities. Publishes Red Tail Dispatch. Global reach.</p>
+      </div>
+      <div class="network-card">
+        <div class="network-label">The Campaign</div>
+        <h3>Flight Plan 2030</h3>
+        <p>The aircraft, the tour, the Tuskegee tribute, the one-million-lives campaign. Donors and sponsors.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- DONATE STRIP -->
 <section style="background:var(--gold);padding:2.5rem 2rem;text-align:center;">
@@ -991,47 +815,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.querySelectorAll('[data-until],[data-from]').forEach(function (el) {
     var until = el.getAttribute('data-until'), from = el.getAttribute('data-from');
     el.hidden = (until && now >= Date.parse(until)) || (from && now < Date.parse(from)) || false;
-  });
-})();
-</script>
-<script>
-// Stories slide in as you scroll. Videos and games load only when someone taps.
-(function () {
-  var d = document, pops = d.querySelectorAll('.pop');
-  if ('IntersectionObserver' in window) {
-    d.documentElement.classList.add('js');
-    var seen = new IntersectionObserver(function (list) {
-      list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    pops.forEach(function (el) { seen.observe(el); });
-  }
-  function frame(src, title) {
-    var f = d.createElement('iframe');
-    f.src = src; f.title = title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
-    return f;
-  }
-  d.querySelectorAll('.vid[data-embed]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (window.MAA_PREVIEW || e.metaKey || e.ctrlKey) return;
-      e.preventDefault();
-      var box = d.createElement('div');
-      box.className = 'vid playing';
-      box.appendChild(frame(a.dataset.embed, a.dataset.title));
-      a.replaceWith(box);
-      box.firstChild.focus();
-    });
-  });
-  var stage = d.getElementById('gameStage'), buttons = d.querySelectorAll('[data-game]');
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var open = b.getAttribute('aria-expanded') === 'true';
-      buttons.forEach(function (x) { x.setAttribute('aria-expanded', 'false'); x.textContent = 'Play free'; });
-      stage.textContent = ''; stage.hidden = open;
-      if (open) return;
-      b.setAttribute('aria-expanded', 'true'); b.textContent = 'Close game';
-      stage.appendChild(frame(b.dataset.game, b.dataset.title));
-      stage.scrollIntoView({ block: 'center' });
-    });
   });
 })();
 </script>
