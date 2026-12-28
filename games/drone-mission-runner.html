@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Mission Runner</title>
+<meta name="description" content="A free drone game from Mission Aviation Academy: fly the mission and answer FAA drone rule questions.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://missionaviationacademy.org/games/drone-mission-runner">
+<style>
+:root{--navy:#0D2240;--gold:#C9A227;--sky:#1A5276;--light:#F4F6F9;--ink:#0D2240;--soft:#3D4F66;--line:#C5CEDA;--good:#1B6237;--goodbg:#E6F3EA;--bad:#96201D;--badbg:#FBEBEA}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--light);color:var(--ink);font:16px/1.4 Calibri,Carlito,Arial,Helvetica,sans-serif}
+[hidden]{display:none!important}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.2;margin:0}
+p{margin:0}
+.wrap{max-width:900px;min-height:100vh;margin:0 auto;display:flex;flex-direction:column;background:#fff}
+header{background:var(--navy);color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;border-bottom:3px solid var(--gold)}
+header h1{font-size:18px}
+header p{font-size:13px;color:#DCE4EE}
+main{flex:1;display:flex;flex-direction:column}
+footer{padding:8px 14px;font-size:13px;line-height:1.35;color:var(--soft);background:var(--light);border-top:1px solid var(--line)}
+button,.link{font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,.link:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+h2:focus{outline:none}
+.primary{display:inline-block;min-height:48px;padding:11px 24px;border:2px solid var(--navy);border-radius:6px;background:var(--gold);color:var(--navy);font-weight:700;font-size:17px;line-height:22px;text-align:center;text-decoration:none}
+.primary:hover{background:#DDB73A}
+.second{display:inline-block;min-height:48px;padding:11px 20px;border:2px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font-weight:700;font-size:17px;line-height:22px;text-align:center;text-decoration:none}
+.second:hover{background:var(--light)}
+.screen{padding:22px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:620px}
+.screen h2{font-size:26px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.free{font-size:14px;color:var(--soft)}
+.ask{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.tag{font-size:14px;font-weight:700;color:var(--sky)}
+.q{font-size:19px;line-height:1.28}
+.choices{display:grid;gap:8px;grid-template-columns:1fr}
+.choice{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;text-align:left;font-size:16px;line-height:1.25;background:#fff;border:2px solid #6B7C93;border-radius:6px}
+.choice:hover:not(:disabled){border-color:var(--navy);background:var(--light)}
+.choice:disabled{cursor:default;color:var(--ink);opacity:1}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:700;line-height:24px;text-align:center}
+.choice.right{border-color:var(--good);background:var(--goodbg)}
+.choice.right .num{background:var(--good)}
+.choice.miss{border-color:var(--bad);background:var(--badbg)}
+.choice.miss .num{background:var(--bad)}
+.mark{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.right .mark{color:var(--good)}
+.miss .mark{color:var(--bad)}
+.result{font-size:16px}
+.result b{font-size:17px}
+.result .ok{color:var(--good)}
+.result .no{color:var(--bad)}
+.rule{font-weight:700;white-space:nowrap}
+@media(min-width:600px){header h1{font-size:21px}.choices{grid-template-columns:1fr 1fr}.q{font-size:21px}.ask{padding:16px 20px 20px;gap:12px}.screen{padding:32px 28px;gap:16px}.screen h2{font-size:32px}}
+.hud{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:5px 14px;font-size:14px;font-weight:700;background:var(--light)}
+.hud .lives{display:flex;align-items:center;gap:4px}
+.hud i{width:16px;height:9px;border:2px solid var(--navy);border-radius:2px;background:var(--gold)}
+.hud i.gone{background:#fff}
+.hud button{margin-left:auto;min-height:32px;padding:3px 12px;font-size:14px;font-weight:700;background:#fff;border:2px solid var(--navy);border-radius:5px}
+/* The playfield is the only element that clips its content. Page scroll and zoom stay on. */
+#field{position:relative;overflow:hidden;height:clamp(124px,27vh,240px);background:var(--sky)}
+#sky{display:block;width:100%;height:100%;touch-action:manipulation}
+.fly{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+.fly .primary{min-width:160px}
+@media(min-width:600px){#field{height:clamp(180px,36vh,260px)}.fly{padding:18px 20px}.hud{padding:6px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Drone Mission Runner</h1><p>Mission Aviation Academy</p></header>
+<main>
+  <div class="hud" id="hud" hidden>
+    <span id="leg"></span>
+    <span class="lives"><span id="livesText"></span><i></i><i></i><i></i></span>
+    <span id="rings"></span>
+    <button type="button" id="pause" aria-pressed="false">Pause</button>
+  </div>
+  <div id="field"><canvas id="sky" role="img" aria-label="A drone flying along a runway toward the next obstacle"></canvas></div>
+
+  <section class="screen" id="start">
+    <h2>Can you finish the mission?</h2>
+    <p>Eight obstacles stand between you and a safe landing. Answer each FAA Part 107 question to clear one. You can miss two. The third miss ends the flight.</p>
+    <p>Between obstacles, tap Climb to pick up gold rings.</p>
+    <button type="button" class="primary" id="go">Start flying</button>
+    <p class="free">Free sample. Nothing you do here is saved or sent.</p>
+  </section>
+
+  <section class="fly" id="fly" hidden>
+    <p class="tag" id="ahead"></p>
+    <button type="button" class="primary" id="climb">Climb</button>
+  </section>
+
+  <section class="ask" id="ask" hidden>
+    <p class="tag" id="tag"></p>
+    <h2 class="q" id="q" tabindex="-1"></h2>
+    <div class="choices" id="choices" role="group" aria-labelledby="q"></div>
+    <p class="result" id="result" role="status" aria-live="polite"></p>
+    <div><button type="button" class="primary" id="next" aria-describedby="result" hidden>Keep flying</button></div>
+  </section>
+
+  <section class="screen" id="end" hidden>
+    <h2 id="endTitle" tabindex="-1"></h2>
+    <p id="endScore"></p>
+    <p id="endNote"></p>
+    <div class="row">
+      <button type="button" class="primary" id="again">Fly again</button>
+      <a class="second link" href="https://www.missionaviationacademy.org/drone" target="_top">Enroll in drone training</a>
+    </div>
+    <p class="free">Free sample. Nothing you do here is saved or sent.</p>
+  </section>
+</main>
+<footer>For practice only. Study the current FAA rules before your test.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+// a = the one right answer, w = the three wrong ones. Order is shuffled on screen.
+var QUESTIONS=[
+ {kind:"gate",name:"Speed gate",q:"What is the top groundspeed allowed for a small drone under Part 107?",a:"87 knots (100 mph)",w:["55 knots (63 mph)","100 knots (115 mph)","120 knots (138 mph)"],why:"The limit is 87 knots, which the rule also gives as 100 miles per hour.",rule:"14 CFR 107.51(a)"},
+ {kind:"trees",name:"Tree line",q:"You are over an open field with no structures nearby. How high may you fly without a waiver?",a:"400 feet above the ground",w:["200 feet above the ground","400 feet above sea level","500 feet above the ground"],why:"The limit is 400 feet above ground level, not sea level.",rule:"14 CFR 107.51(b)"},
+ {kind:"fog",name:"Fog bank",q:"Fog is moving in. How far must you be able to see from your control station?",a:"At least 3 statute miles",w:["At least half a statute mile","At least 1 statute mile","At least 2 statute miles"],why:"Flight visibility must be at least 3 statute miles from the control station.",rule:"14 CFR 107.51(c)"},
+ {kind:"cloud",name:"Cloud bank",q:"How far must your drone stay from clouds?",a:"500 feet below, 2,000 feet to the side",w:["No set distance in Class B","100 feet below, 500 feet to the side","Just clear of the cloud"],why:"It is 500 feet below and 2,000 feet horizontally, in every class of airspace.",rule:"14 CFR 107.51(d)"},
+ {kind:"night",name:"Night hangar",q:"The sun is down and it is night. What does Part 107 ask for?",a:"Night training or test, and anti-collision lights",w:["Nothing extra","A waiver for every night flight","Only a flashlight for the crew"],why:"You need the updated test or training, and lights visible for 3 statute miles.",rule:"14 CFR 107.29(a)"},
+ {kind:"balloon",name:"Hot air balloon",q:"A hot air balloon drifts toward your drone. Who gives way?",a:"Your drone, always",w:["The balloon","Whoever is lower","Whoever arrived last"],why:"A small drone must yield the right of way to all other aircraft.",rule:"14 CFR 107.37(a)"},
+ {kind:"tower",name:"Control tower",q:"Your route enters Class D airspace. What do you need before you go in?",a:"Authorization from air traffic control",w:["Only a visual observer","A phone call after you land","Nothing if you stay under 400 feet"],why:"Class B, C and D, and Class E surface areas at airports, need prior authorization.",rule:"14 CFR 107.41"},
+ {kind:"crowd",name:"Bleachers",q:"The people below have no part in your flight and no cover. May you fly over them?",a:"No, unless the flight meets a subpart D category or has a waiver",w:["Yes, if they say it is fine","Yes, above 100 feet","Yes, for less than a minute"],why:"A verbal OK does not make someone part of the operation.",rule:"14 CFR 107.39"}
+];
+var LIVES=3, H=240, GROUND=204, SPEED=200, LEG=900, STOP=104, LOW=158, HIGH=34;
+var $=function(id){return document.getElementById(id)};
+var hud=$("hud"),field=$("field"),cv=$("sky"),cx=cv.getContext("2d"),W=480,scale=1;
+var pips=hud.querySelectorAll("i");
+var calmQuery=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+var s=fresh(), raf=0, last=0;
+
+function fresh(){return {phase:"start",order:[],i:0,lives:LIVES,right:0,rings:0,ringTotal:0,answered:false,paused:false,
+  y:120,vy:0,scroll:0,gap:LEG,ringList:[],hit:0,clearing:false,sink:0,dark:0,spin:0,options:[]}}
+function shuffle(list){var a=list.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function calm(){return !!calmQuery.matches}
+function show(id){["start","fly","ask","end"].forEach(function(n){$(n).hidden=n!==id});hud.hidden=(id==="start"||id==="end")}
+function focusOn(el){if(el&&el.focus)el.focus({preventScroll:true})}
+function toTop(){var e=document.scrollingElement||document.documentElement;e.scrollTop=0}
+function current(){return QUESTIONS[s.order[s.i]]}
+
+function updateHud(){
+  $("leg").textContent="Obstacle "+(s.i+1)+" of "+s.order.length;
+  $("livesText").textContent="Lives: "+s.lives;
+  for(var k=0;k<pips.length;k++)pips[k].className=k<s.lives?"":"gone";
+  $("rings").textContent=calm()?"":"Rings: "+s.rings;
+  $("pause").hidden=s.phase!=="fly";
+  $("pause").textContent=s.paused?"Resume":"Pause";
+  $("pause").setAttribute("aria-pressed",s.paused?"true":"false");
+}
+
+function startGame(){
+  s=fresh();
+  s.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  startLeg();
+}
+function startLeg(){
+  s.phase="fly";s.answered=false;s.clearing=false;s.hit=0;s.sink=0;s.gap=LEG;s.vy=0;s.y=Math.min(s.y,LOW);
+  s.ringList=[];
+  if(calm()){s.y=120;s.gap=0;ask();return}
+  [250,440,630].forEach(function(at){s.ringList.push({at:at,y:58+Math.random()*92,got:false})});
+  s.ringTotal+=3;
+  $("ahead").textContent="Coming up: "+current().name.toLowerCase();
+  show("fly");updateHud();toTop();focusOn($("climb"));run();
+}
+function climb(){if(s.phase==="fly"&&!s.paused)s.vy=-150}
+function togglePause(){if(s.phase!=="fly")return;s.paused=!s.paused;updateHud();if(!s.paused)run()}
+
+function ask(){
+  var item=current();
+  s.phase="ask";s.gap=0;
+  s.options=shuffle([{t:item.a,ok:true}].concat(item.w.map(function(t){return {t:t,ok:false}})));
+  $("tag").textContent=item.name;
+  $("q").textContent=item.q;
+  $("result").textContent="";
+  $("next").hidden=true;
+  var box=$("choices");box.textContent="";
+  s.options.forEach(function(o,n){
+    var b=document.createElement("button");b.type="button";b.className="choice";
+    var num=document.createElement("span");num.className="num";num.textContent=String(n+1);
+    var t=document.createElement("span");t.textContent=o.t;
+    b.appendChild(num);b.appendChild(t);
+    b.addEventListener("click",function(){answer(n)});
+    box.appendChild(b);
+  });
+  show("ask");updateHud();toTop();focusOn($("q"));draw();
+}
+function answer(n){
+  if(s.phase!=="ask"||s.answered||!s.options[n])return;
+  s.answered=true;
+  var ok=s.options[n].ok,item=current(),btns=$("choices").children;
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled=true;
+    var isRight=s.options[k].ok,picked=k===n;
+    if(!isRight&&!picked){btns[k].hidden=true;continue}
+    btns[k].className="choice "+(isRight?"right":"miss");
+    var m=document.createElement("span");m.className="mark";
+    m.textContent=isRight?(picked?"Right":"Right answer"):"Your pick";
+    btns[k].appendChild(m);
+  }
+  if(ok)s.right++;else s.lives--;
+  var r=$("result");r.textContent="";
+  var b=document.createElement("b");b.className=ok?"ok":"no";b.textContent=ok?"Cleared. ":"Not quite. ";
+  var rule=document.createElement("span");rule.className="rule";rule.textContent=item.rule;
+  r.appendChild(b);r.appendChild(document.createTextNode(item.why+" "));r.appendChild(rule);
+  updateHud();
+  var over=s.lives<=0||s.i===s.order.length-1;
+  $("next").textContent=over?"See your score":"Keep flying";
+  $("next").hidden=false;
+  focusOn($("next"));
+  if(ok)s.clearing=true;else s.hit=1;
+  if(calm()){if(ok)s.y=HIGH;else s.sink=1;draw()}else run();
+}
+function next(){
+  if(s.phase!=="ask"||!s.answered)return;
+  if(s.lives<=0||s.i===s.order.length-1){finish();return}
+  s.i++;startLeg();
+}
+function finish(){
+  var landed=s.lives>0,total=s.order.length;
+  s.phase="end";s.clearing=false;s.hit=0;s.sink=0;s.gap=-9999;s.ringList=[];s.y=120;s.dark=0;
+  $("endTitle").textContent=landed?"Mission complete":"Flight over";
+  $("endScore").textContent="You cleared "+s.right+" of "+total+" obstacles"+(s.ringTotal?" and picked up "+s.rings+" gold "+(s.rings===1?"ring":"rings"):"")+".";
+  $("endNote").textContent=s.right===total?"A perfect run. Ready for the real thing?":(landed?"Good flying. Our instructors can help with the rest.":"Every pilot starts here. Read the reasons and try again.");
+  show("end");toTop();focusOn($("endTitle"));draw();
+}
+
+function run(){if(!raf){last=0;raf=window.requestAnimationFrame(tick)}}
+function tick(now){
+  raf=0;
+  var dt=last?Math.min((now-last)/1000,.05):.016;last=now;
+  if(step(dt)){draw();raf=window.requestAnimationFrame(tick)}else draw();
+}
+// Moves the scene on. Returns true while something still needs to move.
+function step(dt){
+  s.spin+=dt;
+  var want=(s.phase!=="end"&&s.order.length&&current().kind==="night")?1:0;
+  s.dark+=(want-s.dark)*Math.min(1,dt*2);
+  if(s.phase==="fly"){
+    if(s.paused)return false;
+    s.scroll+=SPEED*dt;s.gap-=SPEED*dt;
+    s.vy+=250*dt;s.y+=s.vy*dt;
+    if(s.y>LOW){s.y=LOW;s.vy=0}
+    if(s.y<HIGH){s.y=HIGH;s.vy=0}
+    s.ringList.forEach(function(r){
+      var dx=r.at-(LEG-s.gap);
+      if(!r.got&&Math.abs(dx)<24&&Math.abs(r.y-s.y)<27){r.got=true;s.rings++;updateHud()}
+    });
+    if(s.gap<=0){ask();return false}
+    return true;
+  }
+  if(s.phase==="ask"&&s.clearing){
+    s.y+=(HIGH-s.y)*Math.min(1,dt*7);
+    if(s.y<HIGH+22){s.gap-=SPEED*1.5*dt;s.scroll+=SPEED*1.5*dt}
+    if(s.gap<-(STOP+150)){s.clearing=false;return false}
+    return true;
+  }
+  if(s.phase==="ask"&&s.hit>0){
+    s.hit=Math.max(0,s.hit-dt*1.4);s.sink=1-s.hit;s.y+=(LOW-s.y)*Math.min(1,dt*4);
+    return s.hit>0;
+  }
+  return false;
+}
+
+/* Drawing. The scene is always 240 units tall and as wide as the playfield needs. */
+function size(){
+  var w=field.clientWidth||480,h=field.clientHeight||200,d=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+  scale=h*d/H;W=w/h*H;draw();
+}
+function mix(a,b,t){var o=[];for(var i=0;i<3;i++)o.push(Math.round(a[i]+(b[i]-a[i])*t));return "rgb("+o.join(",")+")"}
+function box(x,y,w,h,c){cx.fillStyle=c;cx.fillRect(x,y,w,h)}
+function oval(x,y,a,b,c){cx.fillStyle=c;cx.beginPath();cx.ellipse(x,y,a,b,0,0,Math.PI*2);cx.fill()}
+function poly(pts,c){cx.fillStyle=c;cx.beginPath();cx.moveTo(pts[0],pts[1]);for(var i=2;i<pts.length;i+=2)cx.lineTo(pts[i],pts[i+1]);cx.closePath();cx.fill()}
+function wrapX(x,span){return ((x%span)+span)%span}
+
+function draw(){
+  if(!cx)return;
+  cx.setTransform(scale,0,0,scale,0,0);
+  var d=s.dark;
+  var g=cx.createLinearGradient(0,0,0,GROUND);
+  g.addColorStop(0,mix([26,82,118],[6,16,34],d));
+  g.addColorStop(1,mix([196,219,233],[30,58,92],d));
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  var i,x;
+  if(d>.05){
+    cx.globalAlpha=d;
+    oval(W*.78,40,14,14,"#F6E7B0");
+    for(i=0;i<26;i++)box(wrapX(i*97.3,W),12+(i*37)%110,1.8,1.8,"#fff");
+    cx.globalAlpha=1;
+  }
+  cx.globalAlpha=.75-.55*d;
+  for(i=0;i<4;i++){x=wrapX(i*330-s.scroll*.18,1320)-120;oval(x,42+i%2*26,46,9,"#fff");oval(x+16,35+i%2*26,24,10,"#fff")}
+  cx.globalAlpha=1;
+  var far=mix([92,136,164],[20,42,70],d);
+  for(i=0;i<7;i++){
+    x=wrapX(i*230-s.scroll*.45,1610)-150;
+    if(i%3===0){box(x,176,92,30,far);cx.fillStyle=far;cx.beginPath();cx.arc(x+46,178,46,Math.PI,0);cx.fill()}
+    else{for(var k=0;k<5;k++)oval(x+k*24,200-(k%2)*5,17,15+(k%3)*4,far)}
+  }
+  box(0,GROUND,W,H-GROUND,"#0D2240");box(0,GROUND,W,3,"#C9A227");
+  for(i=0;i<Math.ceil(W/70)+2;i++)box(i*70-wrapX(s.scroll,70),GROUND+17,36,4,"#F4F6F9");
+
+  var px=Math.max(60,W*.2);
+  s.ringList.forEach(function(r){
+    if(r.got)return;
+    var rx=px+r.at-(LEG-s.gap);
+    if(rx<-30||rx>W+30)return;
+    cx.lineWidth=7;cx.strokeStyle="#0D2240";cx.beginPath();cx.ellipse(rx,r.y,12,18,0,0,Math.PI*2);cx.stroke();
+    cx.lineWidth=4;cx.strokeStyle="#F0C94A";cx.stroke();
+  });
+  if(s.order.length&&s.phase!=="end")obstacle(current().kind,px+STOP+s.gap);
+  var shake=s.hit>0?Math.sin(s.hit*50)*5*s.hit:0;
+  drone(px+shake,s.y,s.sink?.16:(s.clearing?-.1:0));
+}
+function person(x,y,c){oval(x,y,4,4.5,"#E9EEF4");cx.fillStyle=c;cx.beginPath();cx.arc(x,y+12,7,Math.PI,0);cx.fill()}
+function obstacle(kind,x){
+  if(x<-120||x>W+140)return;
+  var G=GROUND,i;
+  cx.save();cx.translate(x,0);
+  if(kind==="gate"){
+    box(-4,84,8,G-84,"#0D2240");box(62,84,8,G-84,"#0D2240");
+    box(-10,78,86,34,"#0D2240");box(-7,81,80,28,"#F4F6F9");
+    for(i=0;i<16;i++)if((i+(i>7?1:0))%2===0)box(-7+(i%8)*10,81+(i>7?14:0),10,14,"#1A5276");
+  }else if(kind==="trees"){
+    [[0,92],[34,78],[68,100]].forEach(function(t){
+      box(t[0]-3,G-22,6,22,"#4A3A22");
+      poly([t[0],t[1],t[0]-25,t[1]+58,t[0]+25,t[1]+58],"#1F5C43");
+      poly([t[0],t[1]+30,t[0]-30,G-14,t[0]+30,G-14],"#174834");
+    });
+  }else if(kind==="fog"){
+    cx.globalAlpha=.86;
+    [[10,186,64],[40,164,58],[4,144,50],[44,122,46],[22,100,36]].forEach(function(f){oval(f[0],f[1],f[2],15,"#EEF2F6")});
+    cx.globalAlpha=.6;
+    [[30,175,70],[14,154,56],[36,132,48],[20,110,40]].forEach(function(f){oval(f[0],f[1],f[2],6,"#B4C2D0")});
+    cx.globalAlpha=1;
+  }else if(kind==="cloud"){
+    cx.beginPath();cx.rect(-60,60,190,112);cx.clip();
+    [[0,150,30],[32,120,36],[66,146,32],[34,158,36]].forEach(function(f){oval(f[0],f[1]+4,f[2]+2,f[2]*.9,"#8FA5BA")});
+    [[0,146,29],[32,115,35],[66,142,31],[34,146,34]].forEach(function(f){oval(f[0],f[1],f[2],f[2]*.86-4,"#FFFFFF")});
+  }else if(kind==="night"){
+    box(-14,124,100,G-124,"#0A1A31");
+    cx.fillStyle="#0A1A31";cx.beginPath();cx.ellipse(36,126,50,38,0,Math.PI,0);cx.fill();
+    cx.lineWidth=2;cx.strokeStyle="#C9A227";cx.beginPath();cx.ellipse(36,126,50,38,0,Math.PI,0);cx.stroke();
+    box(6,150,60,G-150,"#F0C94A");box(34,150,3,G-150,"#0A1A31");
+    for(i=0;i<4;i++)box(2+i*19,132,11,8,"#F0C94A");
+  }else if(kind==="balloon"){
+    oval(30,112,38,40,"#C9A227");oval(30,112,24,40,"#F4F6F9");oval(30,112,10,40,"#1A5276");
+    poly([4,140,56,140,40,164,20,164],"#0D2240");
+    cx.lineWidth=1.5;cx.strokeStyle="#0D2240";cx.beginPath();cx.moveTo(21,164);cx.lineTo(23,178);cx.moveTo(39,164);cx.lineTo(37,178);cx.stroke();
+    box(20,177,20,14,"#6B4A1E");
+  }else if(kind==="tower"){
+    poly([18,118,46,118,52,G,12,G],"#DCE4EE");poly([32,118,46,118,52,G,32,G],"#B9C6D4");
+    poly([-2,86,66,86,56,114,8,114],"#0D2240");poly([4,90,60,90,53,108,11,108],"#8FC3E0");
+    box(20,89,2,20,"#0D2240");box(41,89,2,20,"#0D2240");
+    box(-5,112,74,7,"#C9A227");box(6,79,52,8,"#F4F6F9");box(31,62,2.5,18,"#0D2240");oval(32,62,3.5,3.5,"#C9382F");
+  }else if(kind==="crowd"){
+    for(i=0;i<4;i++)box(-16+i*12,G-24-i*24,112-i*12,24+i*24,i%2?"#5E7C98":"#7A96AF");
+    var cols=["#1A5276","#C9A227","#0D2240","#F4F6F9"];
+    for(i=0;i<4;i++)for(var k=0;k<6-i;k++)person(-4+i*12+k*17,G-39-i*24,cols[(i+k)%4]);
+  }
+  cx.restore();
+}
+function drone(x,y,tilt){
+  cx.save();cx.translate(x,y+(s.phase==="fly"?Math.sin(s.spin*5)*2:0));cx.rotate(tilt);
+  cx.lineCap="round";
+  cx.lineWidth=7;cx.strokeStyle="#fff";cx.beginPath();cx.moveTo(-30,-7);cx.lineTo(30,-7);cx.stroke();
+  cx.lineWidth=4;cx.strokeStyle="#0D2240";cx.stroke();
+  [-30,30].forEach(function(a){
+    box(a-3,-15,6,10,"#0D2240");
+    cx.globalAlpha=.55;oval(a,-16,19,3.2,"#fff");cx.globalAlpha=1;
+    var r=s.phase==="fly"||s.clearing?Math.cos(s.spin*38)*18:18;
+    cx.lineWidth=2.5;cx.strokeStyle="#0D2240";cx.beginPath();cx.moveTo(a-r,-16);cx.lineTo(a+r,-16);cx.stroke();
+  });
+  cx.lineWidth=3;cx.beginPath();cx.moveTo(-10,6);cx.lineTo(-17,17);cx.moveTo(10,6);cx.lineTo(17,17);cx.moveTo(-22,17);cx.lineTo(-11,17);cx.moveTo(11,17);cx.lineTo(22,17);cx.stroke();
+  oval(0,-2,19,11.5,"#fff");oval(0,-2,17,9.5,"#C9A227");
+  oval(0,7,6,6,"#0D2240");oval(1.5,7,2.6,2.6,"#8FC3E0");
+  oval(-12,-3,2.4,2.4,s.sink?"#96201D":"#1B6237");
+  if(s.dark>.4){cx.globalAlpha=.35;oval(0,-14,10,10,"#fff");cx.globalAlpha=1;oval(0,-14,3.5,3.5,"#fff")}
+  cx.restore();
+}
+
+$("go").addEventListener("click",startGame);
+$("again").addEventListener("click",startGame);
+$("next").addEventListener("click",next);
+$("climb").addEventListener("click",climb);
+$("pause").addEventListener("click",togglePause);
+cv.addEventListener("pointerdown",climb);
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  if(s.phase==="ask"&&!s.answered&&e.key>="1"&&e.key<="4"&&e.key.length===1)answer(Number(e.key)-1);
+});
+window.addEventListener("resize",size);
+size();
+})();
+</script>
+</body>
+</html>

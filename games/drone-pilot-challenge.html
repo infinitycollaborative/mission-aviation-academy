@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Pilot Challenge</title>
+<meta name="description" content="A free drone quiz board from Mission Aviation Academy, built on the FAA drone rules. Play alone or with a friend.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://missionaviationacademy.org/games/drone-pilot-challenge">
+<style>
+:root{--navy:#0D2240;--gold:#C9A227;--sky:#1A5276;--light:#F4F6F9;--ink:#0D2240;--soft:#3D4F66;--line:#C5CEDA;--good:#1B6237;--goodbg:#E6F3EA;--bad:#96201D;--badbg:#FBEBEA}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--light);color:var(--ink);font:16px/1.4 Calibri,Carlito,Arial,Helvetica,sans-serif}
+[hidden]{display:none!important}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.2;margin:0}
+p{margin:0}
+.wrap{max-width:900px;min-height:100vh;margin:0 auto;display:flex;flex-direction:column;background:#fff}
+header{background:var(--navy);color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;border-bottom:3px solid var(--gold)}
+header h1{font-size:18px}
+header p{font-size:13px;color:#DCE4EE}
+main{flex:1;display:flex;flex-direction:column}
+footer{padding:8px 14px;font-size:13px;line-height:1.35;color:var(--soft);background:var(--light);border-top:1px solid var(--line)}
+button,.link{font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,.link:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+h2:focus{outline:none}
+.primary{display:inline-block;min-height:48px;padding:11px 24px;border:2px solid var(--navy);border-radius:6px;background:var(--gold);color:var(--navy);font-weight:700;font-size:17px;line-height:22px;text-align:center;text-decoration:none}
+.primary:hover{background:#DDB73A}
+.second{display:inline-block;min-height:48px;padding:11px 20px;border:2px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font-weight:700;font-size:17px;line-height:22px;text-align:center;text-decoration:none}
+.second:hover{background:var(--light)}
+.screen{padding:22px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:620px}
+.screen h2{font-size:26px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.free{font-size:14px;color:var(--soft)}
+.ask{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.tag{font-size:14px;font-weight:700;color:var(--sky)}
+.q{font-size:19px;line-height:1.28}
+.choices{display:grid;gap:8px;grid-template-columns:1fr}
+.choice{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;text-align:left;font-size:16px;line-height:1.25;background:#fff;border:2px solid #6B7C93;border-radius:6px}
+.choice:hover:not(:disabled){border-color:var(--navy);background:var(--light)}
+.choice:disabled{cursor:default;color:var(--ink);opacity:1}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:700;line-height:24px;text-align:center}
+.choice.right{border-color:var(--good);background:var(--goodbg)}
+.choice.right .num{background:var(--good)}
+.choice.miss{border-color:var(--bad);background:var(--badbg)}
+.choice.miss .num{background:var(--bad)}
+.mark{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.right .mark{color:var(--good)}
+.miss .mark{color:var(--bad)}
+.result{font-size:16px}
+.result b{font-size:17px}
+.result .ok{color:var(--good)}
+.result .no{color:var(--bad)}
+.rule{font-weight:700;white-space:nowrap}
+@media(min-width:600px){header h1{font-size:21px}.choices{grid-template-columns:1fr 1fr}.q{font-size:21px}.ask{padding:16px 20px 20px;gap:12px}.screen{padding:32px 28px;gap:16px}.screen h2{font-size:32px}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px;background:var(--light);border-bottom:1px solid var(--line)}
+.who{flex:1 1 120px;padding:4px 10px;border:2px solid transparent;border-radius:6px;font-size:15px;display:flex;justify-content:space-between;gap:8px;background:#fff}
+.who b{font-size:17px}
+.who.on{border-color:var(--navy);background:#FBF5E1}
+.board{padding:12px 14px 16px;display:flex;flex-direction:column;gap:12px}
+.turn{font-size:16px;font-weight:700}
+.route h3{margin:0 0 6px;font:700 17px/1.2 Georgia,"Times New Roman",serif}
+.stops{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stops:before{content:"";position:absolute;left:8%;right:8%;top:50%;border-top:3px dashed var(--sky)}
+.stop{position:relative;min-height:58px;padding:6px;border:2px solid var(--sky);border-radius:30px;background:#fff;color:var(--sky);font-weight:700;font-size:18px;line-height:1.15}
+.stop small{display:block;font-size:13px;font-weight:400}
+.stop:hover:not(:disabled){background:var(--sky);color:#fff}
+.stop:disabled{cursor:default;border-color:#8292A6;background:#E8EDF3;color:var(--soft);font-size:15px}
+.scores{list-style:none;margin:0;padding:0;font-size:18px}
+@media(min-width:600px){.bar{padding:10px 20px}.board{padding:18px 20px 22px;gap:18px}.stop{min-height:70px;font-size:21px}.stops{gap:24px}.route h3{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Drone Pilot Challenge</h1><p>Mission Aviation Academy</p></header>
+<main>
+  <section class="screen" id="start">
+    <h2>Fly three routes. Clear nine stops.</h2>
+    <p>Each stop is one FAA Part 107 question, and farther stops are worth more points. Fly solo or pass the screen to a friend.</p>
+    <div class="row">
+      <button type="button" class="primary" id="solo">Fly solo</button>
+      <button type="button" class="second" id="duo">Two players</button>
+    </div>
+    <p>With two players, a miss gives the other player one try at the same points.</p>
+    <p class="free">Free sample. Nothing you do here is saved or sent.</p>
+  </section>
+
+  <div class="bar" id="bar" hidden></div>
+
+  <section class="board" id="board" hidden>
+    <h2 class="turn" id="turn" tabindex="-1"></h2>
+    <div id="routes" class="board" style="padding:0"></div>
+  </section>
+
+  <section class="ask" id="ask" hidden>
+    <p class="tag" id="tag"></p>
+    <h2 class="q" id="q" tabindex="-1"></h2>
+    <div class="choices" id="choices" role="group" aria-labelledby="q"></div>
+    <p class="result" id="result" role="status" aria-live="polite"></p>
+    <div><button type="button" class="primary" id="next" aria-describedby="result" hidden>Back to the routes</button></div>
+  </section>
+
+  <section class="screen" id="end" hidden>
+    <h2 id="endTitle" tabindex="-1"></h2>
+    <ul class="scores" id="scores"></ul>
+    <p id="endNote"></p>
+    <div class="row">
+      <button type="button" class="primary" id="again">Fly again</button>
+      <a class="second link" href="https://www.missionaviationacademy.org/drone" target="_top">Enroll in drone training</a>
+    </div>
+    <p class="free">Free sample. Nothing you do here is saved or sent.</p>
+  </section>
+</main>
+<footer>For practice only. Study the current FAA rules before your test.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+// a = the one right answer, w = the three wrong ones. Order is shuffled on screen.
+var ROUTES=[
+ {name:"Pilot in command",stops:[
+  {pts:100,q:"Who has the final say on a Part 107 drone flight?",a:"The remote pilot in command",w:["The client paying for the flight","The visual observer","The owner of the drone"],why:"The remote pilot in command is directly responsible and is the final authority.",rule:"14 CFR 107.19"},
+  {pts:200,q:"How old must you be to get a remote pilot certificate?",a:"16",w:["14","18","21"],why:"You must be at least 16 years old.",rule:"14 CFR 107.61(a)"},
+  {pts:300,q:"The FAA publishes a list of Part 107 rules it can waive. Which one is not on it?",a:"The ban on carrying hazardous material",w:["The 400-foot altitude limit","Keeping the drone in your line of sight","Flying one drone at a time"],why:"Altitude, line of sight and one drone at a time are on the list. Hazardous material is not.",rule:"14 CFR 107.205"}
+ ]},
+ {name:"Airspace and altitude",stops:[
+  {pts:100,q:"In which airspace can you fly under Part 107 without asking air traffic control first?",a:"Class G",w:["Class B","Class C","Class D"],why:"Class B, C and D need prior authorization. Still check for flight restrictions.",rule:"14 CFR 107.41"},
+  {pts:200,q:"A dashed blue circle on a sectional chart marks which airspace?",a:"Class D",w:["Class B","Class C","Class G"],why:"Dashed blue is Class D, and you need authorization to fly there.",rule:"AIM 3-2-5, 14 CFR 107.41"},
+  {pts:300,q:"You are inspecting a 300-foot tower and stay within 400 feet of it. How high may you fly?",a:"700 feet above the ground",w:["300 feet above the ground","400 feet above the ground","1,000 feet above the ground"],why:"Near a structure you may go up to 400 feet above its top. 300 plus 400 is 700.",rule:"14 CFR 107.51(b)"}
+ ]},
+ {name:"Safe operations",stops:[
+  {pts:100,q:"Without a waiver, how many drones may one pilot fly at the same time?",a:"One",w:["Two","Three","As many as they can see"],why:"One person may not fly more than one drone at the same time.",rule:"14 CFR 107.35"},
+  {pts:200,q:"What is the shortest wait between a drink of alcohol and flying?",a:"8 hours",w:["2 hours","4 hours","6 hours"],why:"Wait at least 8 hours, stay under 0.04, and never fly while under the influence.",rule:"14 CFR 107.27, 91.17"},
+  {pts:300,q:"You crash and total your own $900 drone. No one is hurt and nothing else is damaged. Must you report it to the FAA?",a:"No, damage to your own drone does not count",w:["Yes, within 10 calendar days","Yes, within 24 hours","Yes, because it is over $500"],why:"The $500 trigger covers property other than the drone. Injuries have their own trigger.",rule:"14 CFR 107.9"}
+ ]}
+];
+var $=function(id){return document.getElementById(id)};
+var s=fresh(1);
+function fresh(n){return {phase:"start",players:n,score:n===2?[0,0]:[0],right:n===2?[0,0]:[0],turn:0,up:0,done:{},count:0,cur:null,options:[],tried:0,answered:false}}
+function shuffle(list){var a=list.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["start","board","ask","end"].forEach(function(n){$(n).hidden=n!==id});$("bar").hidden=(id==="start"||id==="end")}
+function focusOn(el){if(el&&el.focus)el.focus({preventScroll:true})}
+function toTop(){var e=document.scrollingElement||document.documentElement;e.scrollTop=0}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function label(p){return s.players===2?"Player "+(p+1):"Your score"}
+
+function drawBar(){
+  var bar=$("bar");bar.textContent="";
+  s.score.forEach(function(v,p){
+    var d=el("div","who"+(s.players===2&&p===s.up?" on":""));
+    d.appendChild(el("span","",label(p)));d.appendChild(el("b","",v.toLocaleString("en-US")));bar.appendChild(d);
+  });
+}
+function begin(n){s=fresh(n);board()}
+function board(){
+  s.phase="board";s.cur=null;s.up=s.turn;
+  $("turn").textContent=s.players===2?"Player "+(s.turn+1)+", pick a stop":"Pick a stop";
+  var box=$("routes");box.textContent="";
+  ROUTES.forEach(function(r,ri){
+    var sec=el("div","route"),stops=el("div","stops");
+    sec.appendChild(el("h3","",r.name));
+    r.stops.forEach(function(st,si){
+      var key=ri+"-"+si,b=el("button","stop");b.type="button";
+      if(s.done[key]){b.disabled=true;b.textContent=s.done[key];b.setAttribute("aria-label",r.name+", "+st.pts+" points, "+s.done[key].toLowerCase())}
+      else{b.textContent=String(st.pts);b.appendChild(el("small","","points"));b.setAttribute("aria-label",r.name+", "+st.pts+" points");b.addEventListener("click",function(){open(ri,si)})}
+      stops.appendChild(b);
+    });
+    sec.appendChild(stops);box.appendChild(sec);
+  });
+  drawBar();show("board");toTop();focusOn($("turn"));
+}
+function open(ri,si){
+  if(s.phase!=="board"||s.done[ri+"-"+si])return;
+  var st=ROUTES[ri].stops[si];
+  s.phase="ask";s.cur={r:ri,i:si};s.answered=false;s.tried=0;
+  s.options=shuffle([{t:st.a,ok:true}].concat(st.w.map(function(t){return {t:t,ok:false}})));
+  $("tag").textContent=ROUTES[ri].name+", "+st.pts+" points";
+  $("q").textContent=st.q;$("result").textContent="";$("next").hidden=true;
+  var box=$("choices");box.textContent="";
+  s.options.forEach(function(o,n){
+    var b=el("button","choice");b.type="button";
+    b.appendChild(el("span","num",String(n+1)));b.appendChild(el("span","",o.t));
+    b.addEventListener("click",function(){answer(n)});box.appendChild(b);
+  });
+  drawBar();show("ask");toTop();focusOn($("q"));
+}
+function answer(n){
+  if(s.phase!=="ask"||s.answered||!s.options[n]||s.options[n].used)return;
+  var st=ROUTES[s.cur.r].stops[s.cur.i],o=s.options[n],btns=$("choices").children,r=$("result"),who=s.up;
+  s.tried++;
+  if(!o.ok){
+    o.used=true;btns[n].disabled=true;btns[n].className="choice miss";
+    btns[n].appendChild(el("span","mark",s.players===2?"Player "+(who+1):"Your pick"));
+    if(s.players===2&&s.tried===1){
+      s.up=1-who;r.textContent="";
+      r.appendChild(el("b","no","Not quite. "));
+      r.appendChild(document.createTextNode("Player "+(s.up+1)+", you get one try."));
+      drawBar();
+      for(var f=0;f<btns.length;f++)if(!btns[f].disabled){focusOn(btns[f]);break}
+      return;
+    }
+  }
+  s.answered=true;
+  if(o.ok){s.score[who]+=st.pts;s.right[who]++}
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled=true;
+    if(s.options[k].ok){btns[k].className="choice right";btns[k].appendChild(el("span","mark",o.ok?"Right":"Right answer"))}
+    else if(!s.options[k].used)btns[k].hidden=true;
+  }
+  r.textContent="";
+  r.appendChild(el("b",o.ok?"ok":"no",o.ok?(s.players===2?"Player "+(who+1)+" is right. ":"That is right. "):"Not quite. "));
+  r.appendChild(document.createTextNode(st.why+" "));r.appendChild(el("span","rule",st.rule));
+  s.done[s.cur.r+"-"+s.cur.i]=o.ok?(s.players===2?"Player "+(who+1):"Cleared"):"Missed";
+  s.count++;
+  if(s.players===2)s.turn=1-s.turn;
+  drawBar();
+  $("next").textContent=s.count===9?"See the score":"Back to the routes";
+  $("next").hidden=false;focusOn($("next"));
+}
+function next(){if(s.phase!=="ask"||!s.answered)return;if(s.count===9)finish();else board()}
+function finish(){
+  s.phase="end";
+  var list=$("scores");list.textContent="";
+  if(s.players===2){
+    var a=s.score[0],b=s.score[1];
+    $("endTitle").textContent=a===b?"It is a tie":"Player "+(a>b?1:2)+" wins";
+    s.score.forEach(function(v,p){list.appendChild(el("li","","Player "+(p+1)+": "+v.toLocaleString("en-US")+" points, "+s.right[p]+" correct"))});
+    $("endNote").textContent="Good flying, both of you.";
+  }else{
+    $("endTitle").textContent=s.right[0]===9?"All nine stops cleared":"Challenge complete";
+    list.appendChild(el("li","","Your score: "+s.score[0].toLocaleString("en-US")+" of 1,800 points, "+s.right[0]+" of 9 correct"));
+    $("endNote").textContent=s.right[0]===9?"A perfect run. Ready for the real thing?":"Our instructors can help you with the rest.";
+  }
+  show("end");toTop();focusOn($("endTitle"));
+}
+$("solo").addEventListener("click",function(){begin(1)});
+$("duo").addEventListener("click",function(){begin(2)});
+$("again").addEventListener("click",function(){begin(s.players)});
+$("next").addEventListener("click",next);
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  if(s.phase==="ask"&&!s.answered&&e.key.length===1&&e.key>="1"&&e.key<="4")answer(Number(e.key)-1);
+});
+})();
+</script>
+</body>
+</html>
