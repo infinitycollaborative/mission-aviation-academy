@@ -73,7 +73,9 @@
 .partner-group ul li{font-family:Arial,sans-serif;font-size:.82rem;color:var(--mid);padding:.25rem 0;border-bottom:1px solid #eee;line-height:1.4;}
 @media(max-width:768px){
   .founder-grid{grid-template-columns:1fr;}
-  .org-children{grid-template-columns:1fr 1fr;}
+  .org-chart{padding:1.5rem 1rem;}
+  .org-children{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .org-child{overflow-wrap:anywhere;}
   .partners-grid{grid-template-columns:1fr;}
 }
 </style>
