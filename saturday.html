@@ -690,13 +690,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 
-<!-- OPEN HOUSE FLYER: hidden by default, shown until Jan 2, 2027, 2 PM Eastern. Safe to delete after that. -->
-<section id="open-house-flyer" hidden style="padding:3rem 2rem;text-align:center;">
-  <h2>Open House, Saturday, January 2</h2>
-  <a href="#rsvp" style="display:inline-block;max-width:460px;width:100%;"><img src="/images/open-house-jan-2-2027.jpg" alt="Open house flyer: Saturday, January 2, 2027, 10 AM to 2 PM, free guest orientation 10 AM to 12 PM, Tampa North Aero Park, 4639 Birdsong Blvd, Lutz. Parking at 4661 Birdsong Blvd. RSVP required, 813-445-8889." width="1000" height="1294" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #ddd;"></a>
-  <p style="margin-top:1rem;"><a href="#rsvp" class="btn-primary">RSVP for January 2</a></p>
+<!-- OPEN HOUSE FLYER: the script writes the next Saturday onto the flyer. It moves to the next week at 2 PM Eastern each Saturday, so there is nothing to upload. -->
+<section id="open-house-flyer" style="padding:3rem 2rem;text-align:center;">
+  <h2>Open House, <span id="oh-day">Every Saturday</span></h2>
+  <a href="#rsvp" style="display:inline-block;max-width:460px;width:100%;"><img id="oh-img" src="/images/open-house-flyer.jpg" alt="Open house flyer: every Saturday, 10 AM to 2 PM, free guest orientation 10 AM to 12 PM, Tampa North Aero Park, 4639 Birdsong Blvd, Lutz. Parking at 4661 Birdsong Blvd. RSVP required, 813-445-8889." width="1000" height="1294" style="display:block;width:100%;height:auto;border:1px solid #ddd;"></a>
+  <p style="margin-top:1rem;"><a href="#rsvp" class="btn-primary">RSVP for <span id="oh-rsvp">Saturday</span></a></p>
 </section>
-<script>if (Date.now() < Date.parse('2027-01-02T14:00:00-05:00')) document.getElementById('open-house-flyer').hidden = false;</script>
+<script>
+(function () {
+  // Next open house Saturday, by the clock in Lutz (Eastern time).
+  var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  var add = (6 - d.getDay() + 7) % 7;
+  if (add === 0 && d.getHours() >= 14) add = 7;
+  d.setDate(d.getDate() + add);
+  var day = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  var full = 'Saturday, ' + day + ', ' + d.getFullYear();
+  document.getElementById('oh-day').textContent = 'Saturday, ' + day;
+  document.getElementById('oh-rsvp').textContent = day;
+  var img = document.getElementById('oh-img');
+  img.alt = img.alt.replace('every Saturday', full);
+
+  // Draw the date over "Every Saturday". If anything fails, the flyer still reads "Every Saturday".
+  if (!window.FontFace || !document.fonts) return;
+  var src = new Image();
+  src.onload = function () {
+    new FontFace('FlyerDate', 'url(/fonts/carlito-bold.woff2)').load().then(function (f) {
+      document.fonts.add(f);
+      var c = document.createElement('canvas');
+      c.width = src.naturalWidth; c.height = src.naturalHeight;
+      var x = c.getContext('2d');
+      x.drawImage(src, 0, 0);
+      x.fillStyle = '#0d2241'; x.fillRect(60, 698, 900, 62);
+      x.fillStyle = '#c9a227'; x.font = '47px FlyerDate'; x.fillText(full, 74, 741);
+      img.src = c.toDataURL('image/jpeg', 0.92);
+    }).catch(function () {});
+  };
+  src.src = '/images/open-house-flyer.jpg';
+})();
+</script>
 
 <!-- FULL DAY SCHEDULE -->
 <section class="schedule-bg" id="classes">
