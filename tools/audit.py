@@ -10,11 +10,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP_EIN = {"404.html", "admissions-thank-you.html", "co-op-thank-you.html",
             "family-enrollment-thank-you.html", "sponsor-thank-you.html",
             "thanks-aerospace.html", "thanks-arc.html", "thanks-guide.html",
-            "thanks-preorder.html", "thanks-tpa.html", "thanks-info-session.html"}
+            "thanks-preorder.html", "thanks-tpa.html", "thanks-info-session.html", "thanks-yaf-waitlist.html"}
 SKIP_NAV = {"404.html", "admissions-thank-you.html", "co-op-thank-you.html",
             "family-enrollment-thank-you.html", "sponsor-thank-you.html",
             "thanks-aerospace.html", "thanks-arc.html", "thanks-guide.html",
-            "thanks-preorder.html", "thanks-tpa.html", "thanks-info-session.html",
+            "thanks-preorder.html", "thanks-tpa.html", "thanks-info-session.html", "thanks-yaf-waitlist.html",
             "takeflightwithus/index.html",  # standalone
             "bhm2027/index.html",           # standalone event page
             "quiz/index.html", "quiz/day3.html"}
@@ -50,7 +50,7 @@ sitemap_paths = set(loc.rstrip("/") for loc in sitemap_locs)
 PUBLIC_SKIP_SITEMAP = {
     "404", "admissions-thank-you", "co-op-thank-you",
     "family-enrollment-thank-you", "sponsor-thank-you",
-    "thanks-aerospace", "thanks-arc", "thanks-guide", "thanks-preorder", "thanks-tpa", "thanks-info-session", "thanks-mentoring", "thanks-drone-downloads",
+    "thanks-aerospace", "thanks-arc", "thanks-guide", "thanks-preorder", "thanks-tpa", "thanks-info-session", "thanks-yaf-waitlist", "thanks-mentoring", "thanks-drone-downloads",
     "partner-intake", "sponsor-intake",
     "index",          # homepage is in sitemap as bare /
     "takeflightwithus",  # standalone event page, not in main sitemap
