@@ -73,6 +73,14 @@
     .section-light .phase-detail{color:var(--muted);}
     .phase-incl{margin-top:14px;font-size:12px;color:var(--gold);font-style:italic;}
 
+    .phase-card{display:flex;flex-direction:column;}
+    .pay-btn{display:block;margin-top:auto;padding:14px 16px;background:var(--gold);color:var(--navy);font-size:15px;font-weight:bold;text-align:center;text-decoration:none;}
+    .phase-card .phase-incl{margin-bottom:20px;}
+    .pay-btn-navy{background:var(--navy);color:#fff;margin-top:12px;}
+    .pay-btn:hover,.pay-btn:focus-visible{opacity:.88;}
+    .pay-note{font-size:14px;color:rgba(255,255,255,.8);margin:0 0 20px;}
+    .pay-note a{color:var(--gold);}
+
     /* BUNDLE */
     .bundle{background:var(--gold);padding:24px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:20px;}
     .bundle-label{font-size:12px;font-weight:bold;color:var(--navy);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
@@ -237,7 +245,7 @@ body table td.ph1 { color: #806718 !important; }
 </div>
 
 <!-- PHASES -->
-<section class="section section-dark">
+<section class="section section-dark" id="enroll" style="scroll-margin-top:80px;">
   <div class="container">
     <p class="section-label">Program Pathway</p>
     <h2 class="section-title">Three Phases. One Clear Path.</h2>
@@ -250,6 +258,7 @@ body table td.ph1 { color: #806718 !important; }
         <div class="phase-price">$800</div>
         <div class="phase-detail">Zoom or in-person &middot; Wesley Chapel, X39 Airpark<br>Prepares you for the FAA Aeronautical Knowledge Test</div>
         <div class="phase-incl">&#128230; Part 107 Kit + Loaner Drone Included</div>
+        <a href="https://www.flightcircle.com/shop/f2ef4eacb717/4000038502" class="pay-btn" target="_blank" rel="noopener" aria-label="Enroll in Phase 1 for $800 on Flight Circle, opens in a new tab">Enroll in Phase 1: $800</a>
       </div>
       <div class="phase-card">
         <div class="phase-tag">Phase 2</div>
@@ -258,6 +267,7 @@ body table td.ph1 { color: #806718 !important; }
         <div class="phase-price">$450</div>
         <div class="phase-detail">Zoom or in-person<br>Deep exam preparation to sharpen knowledge before the FAA test</div>
         <div class="phase-incl">&#128218; Focused FAA Exam Preparation</div>
+        <a href="https://www.flightcircle.com/shop/f2ef4eacb717/4000039658" class="pay-btn" target="_blank" rel="noopener" aria-label="Enroll in Phase 2 for $450 on Flight Circle, opens in a new tab">Enroll in Phase 2: $450</a>
       </div>
       <div class="phase-card">
         <div class="phase-tag">Phase 3</div>
@@ -266,6 +276,7 @@ body table td.ph1 { color: #806718 !important; }
         <div class="phase-price">$1,650</div>
         <div class="phase-detail">Hands-on flight training, business planning &amp; commercial career prep<br>Total program = 5 weeks</div>
         <div class="phase-incl">&#x1F681; Loaner Drone Provided &middot; Career Ready</div>
+        <a href="https://www.flightcircle.com/shop/f2ef4eacb717/4000039659" class="pay-btn" target="_blank" rel="noopener" aria-label="Enroll in Phase 3 for $1,650 on Flight Circle, opens in a new tab">Enroll in Phase 3: $1,650</a>
       </div>
     </div>
     <div class="bundle">
@@ -276,8 +287,10 @@ body table td.ph1 { color: #806718 !important; }
       <div>
         <div class="bundle-price">$2,500</div>
         <div class="bundle-save">Save $400 vs. &agrave; la carte ($2,900)</div>
+        <a href="https://www.flightcircle.com/shop/f2ef4eacb717/4000039660" class="pay-btn pay-btn-navy" target="_blank" rel="noopener" aria-label="Enroll in all three phases for $2,500 on Flight Circle, opens in a new tab">Enroll in all 3 phases: $2,500</a>
       </div>
     </div>
+    <p class="pay-note">You book and pay on Flight Circle, our scheduling and payment site. Questions first? Call or text <a href="tel:8134458889">813-445-8889</a>.</p>
     <div class="extras-grid">
       <div class="extra-card">
         <div class="extra-name">Individual Drone Training &mdash; $100 / hour</div>
