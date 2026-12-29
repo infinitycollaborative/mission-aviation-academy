@@ -87,6 +87,27 @@
   @media (max-width: 700px) { .book-row { grid-template-columns: 1fr; gap: 1.5rem; } .book-row img { max-width: 300px; margin: 0 auto; } }
   .preorder .box { border: 1px solid #E2DCD0; padding: 2rem 1.8rem; background: var(--light); }
   @media (max-width: 480px) { .preorder .box { padding: 1.5rem 1.2rem; } }
+  .sky { position: relative; background: #9fdcf5; overflow: hidden; }
+  .sky > svg { display: block; width: 100%; height: clamp(240px, 35vw, 420px); }
+  .plane { offset-path: path("M -120 300 C 200 330 520 300 700 230 C 860 160 880 40 780 40 C 680 40 680 200 800 230 C 960 270 1120 180 1340 60"); offset-rotate: auto; animation: fly 11s linear infinite; }
+  @keyframes fly { to { offset-distance: 100%; } }
+  .ricky { transform-origin: 460px 420px; animation: bob 4s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: rotate(-1.2deg); } to { transform: rotate(1.6deg); } }
+  .lids { opacity: 0; animation: blink 4.6s linear infinite; }
+  @keyframes blink { 0%, 94% { opacity: 0; } 95%, 98% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  .cloud { animation: drift 18s ease-in-out infinite alternate; }
+  .c2 { animation-direction: alternate-reverse; }
+  @keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
+  .sky.paused * { animation-play-state: paused; }
+  .sky button { position: absolute; right: 12px; bottom: 12px; font: bold 14px Arial, sans-serif; background: var(--navy); color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .sky * { animation: none !important; } .plane { offset-distance: 42%; } .sky button { display: none; } }
+  .visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+  .visit-card { border-top: 3px solid var(--gold); background: var(--light); padding: 1.3rem; }
+  .visit-card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: .4rem; }
+  .visit-card p { font-family: Arial, sans-serif; font-size: .92rem; }
+  .sample-row { display: grid; grid-template-columns: 1fr 240px; gap: 2.5rem; align-items: center; }
+  .sample-row img { display: block; width: 100%; height: auto; border: 1px solid #ddd; background: #fff; }
+  @media (max-width: 700px) { .sample-row { grid-template-columns: 1fr; } .sample-row img { max-width: 240px; } }
 </style>
   <script src="/maa-nav.js" defer></script>
 </head>
@@ -103,6 +124,30 @@
     <a class="cta cta-outline" href="tel:8134458889">(813) 445-8889</a>
   </div>
 </div>
+
+<!-- ANIMATED SCENE: Ricky blinks while the airplane loops past. Stays still for visitors who turn motion off. -->
+<div class="sky" id="sky">
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ricky the Explorer holds his cap and watches a little red airplane fly a loop across the sky">
+    <defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcf5"/><stop offset="1" stop-color="#f7f4d9"/></linearGradient></defs>
+    <rect width="1200" height="420" fill="url(#skyg)"/>
+    <g class="cloud c1" fill="#fff"><ellipse cx="180" cy="90" rx="70" ry="24"/><ellipse cx="150" cy="74" rx="34" ry="24"/><ellipse cx="200" cy="66" rx="40" ry="30"/></g>
+    <g class="cloud c2" fill="#fff" opacity=".85"><ellipse cx="860" cy="330" rx="80" ry="24"/><ellipse cx="830" cy="314" rx="36" ry="24"/><ellipse cx="886" cy="308" rx="42" ry="28"/></g>
+    <g class="cloud c1" fill="#fff" opacity=".7"><ellipse cx="1040" cy="80" rx="60" ry="18"/><ellipse cx="1050" cy="66" rx="32" ry="22"/></g>
+    <g class="plane"><image href="/images/ricky-airplane.png" x="-85" y="-28" width="170" height="54"/></g>
+    <g class="ricky"><svg x="285" y="70" width="350" height="350" viewBox="0 0 770 770">
+      <image href="/images/ricky-character.png" width="770" height="770"/>
+      <g class="lids" fill="#CF9B4D" stroke="#000" stroke-width="5"><ellipse cx="358" cy="379" rx="43" ry="51"/><ellipse cx="493" cy="361" rx="34" ry="48"/></g>
+    </svg></g>
+  </svg>
+  <button type="button" id="sky-btn" aria-pressed="false">Pause</button>
+</div>
+<script>
+document.getElementById('sky-btn').addEventListener('click', function () {
+  var off = document.getElementById('sky').classList.toggle('paused');
+  this.textContent = off ? 'Play' : 'Pause';
+  this.setAttribute('aria-pressed', off);
+});
+</script>
 
 <!-- STORY -->
 <section class="story">
@@ -133,6 +178,36 @@
   </div>
 </div>
 
+
+<!-- INVITE RICARDO -->
+<section id="invite">
+  <div class="inner">
+    <h2>Invite Ricardo to your school or group</h2>
+    <p style="margin-bottom:1.6rem;">Schools, libraries, churches, clubs and community groups can host the author, a retired Navy officer who leads Mission Aviation Academy.</p>
+    <div class="visit-grid">
+      <div class="visit-card"><h3>Author visit</h3><p>35 minutes, ages 6&ndash;11. Ricardo reads the opening, then students figure out how a pilot can see past a blocked window.</p></div>
+      <div class="visit-card"><h3>Guest speaker</h3><p>A talk for students, families or staff about aviation, service and the mentors who help us take off.</p></div>
+      <div class="visit-card"><h3>Book signing</h3><p>Host a signing at your school, library or event. We&rsquo;ll plan the books with you ahead of time.</p></div>
+    </div>
+    <p style="margin:1.4rem 0;"><strong>Every child takes part.</strong> Families never have to buy a book.</p>
+    <div class="cta-row" style="justify-content:flex-start;">
+      <a class="cta cta-gold" href="mailto:admissions@missionaviationacademy.org?subject=Invite%20Ricardo%20-%20Ricky%20the%20Explorer&amp;body=School%20or%20organization%3A%0AVisit%2C%20talk%20or%20book%20signing%3A%0AGrade%20or%20ages%3A%0AHow%20many%20people%3A%0ATwo%20dates%20that%20work%3A%0AYour%20name%20and%20phone%3A">Ask for a Date</a>
+      <a class="cta" style="border:2px solid var(--navy);color:var(--navy);" href="tel:8134458889">Call (813) 445-8889</a>
+    </div>
+  </div>
+</section>
+
+<!-- FREE CLASSROOM SAMPLE -->
+<section id="classroom" style="background:var(--light);">
+  <div class="inner sample-row">
+    <div>
+      <h2>Try a free classroom lesson</h2>
+      <p style="margin-bottom:1.4rem;">Three pages to print: a one-page guide for the adult, an activity sheet for ages 6&ndash;8 and one for ages 9&ndash;11. You need a box, a picture card and pencils. No sign-up.</p>
+      <a class="cta cta-gold" href="/guide/ricky-classroom-sample.pdf" download>Download the Sample (PDF)</a>
+    </div>
+    <img src="/images/ricky-classroom-sample.jpg" alt="First page of the free Ricky the Explorer classroom sample" width="600" height="776" loading="lazy">
+  </div>
+</section>
 
 <!-- BUY / ORDER -->
 <section class="preorder" id="buy">
