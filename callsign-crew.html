@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callsign Crew: Part 107 study group</title>
+<meta name="description" content="Callsign Crew is a free Part 107 study group game with three scripted AI players. 20 to 50 drone test practice questions a round, each one explained. Mission Aviation Academy, Wesley Chapel, FL.">
+<link rel="canonical" href="https://missionaviationacademy.org/callsign-crew">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/maa-nav.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#0b2341;--deep:#071830;--line:#2b4a73;--gold:#d2a72c;--ink:#10203a;--paper:#fff;--soft:#eef2f8;--ok:#0f6b3c;--okbg:#d9f2e3;--no:#a3221b;--nobg:#fbe0dc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--navy);color:#fff;font:17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Arial,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,50px)}h2{font-size:clamp(23px,4.4vw,31px)}h3{font-size:20px}
+p{margin:0 0 10px}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+button,input,select{font:inherit}
+button{min-height:48px;border-radius:10px;border:2px solid #b9c6da;background:#fff;color:var(--ink);padding:10px 16px;font-weight:600;cursor:pointer;text-align:start}
+button.go{background:var(--gold);border-color:var(--gold);color:#1a1503;text-align:center;font-weight:700}
+button.ghost{background:transparent;border-color:#6f8bb3;color:#fff;text-align:center}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #6fb6ff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+button:disabled{cursor:default}
+a{color:#ffdf85}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px}
+.card a{color:#0b4f9e}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>button{flex:1 1 64px;text-align:center}
+.small{font-size:14.5px}.dim{color:#4a5b76}.lite{color:#c6d5ea}
+label{font-weight:600;display:block;margin:16px 0 6px}
+input[type=text],select{width:100%;min-height:48px;font-size:17px;padding:8px 12px;border:2px solid #b9c6da;border-radius:10px;background:#fff;color:var(--ink)}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.set{display:grid;gap:22px;align-items:start}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mate{text-align:center}.mate svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
+.mate b{font-size:18px}.mate span{display:block;font-size:14px;line-height:1.3;color:#c6d5ea}
+.mate.on svg{animation:hov 1.6s ease-in-out infinite}@keyframes hov{50%{transform:translateY(-6px)}}
+.ai{display:inline-block!important;font-size:13px!important;font-weight:700;color:#1a1503!important;background:var(--gold);border-radius:5px;padding:0 6px;margin-inline-start:5px}
+.play{display:grid;gap:16px}
+.bar{height:8px;background:var(--deep);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.who{font-weight:700;margin-bottom:6px;color:#33507d}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{width:100%;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:18px}.opts button>span:first-child{flex:1 1 60%}
+.opts .right{background:var(--okbg);border-color:var(--ok);color:#073c20;opacity:1}.opts .wrong{background:var(--nobg);border-color:var(--no);color:#5d0f0a}
+.votes{display:flex;gap:4px;flex:none}.votes i{font-style:normal;font-size:13px;font-weight:700;color:#fff;border-radius:12px;padding:2px 8px}
+.say{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;margin-top:12px}.say svg{width:52px;height:auto}
+.say div{background:var(--soft);border-radius:12px;padding:10px 14px}
+.res{font-weight:700;font-size:20px;margin-top:16px}.res.y{color:var(--ok)}.res.n{color:var(--no)}
+.claim{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:19px;font-weight:600}
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.board li{background:var(--deep);border-radius:10px;padding:8px 12px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.board li.me{background:#fff;color:var(--ink)}
+.board b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig{background:#f4efe0;border-radius:12px;margin:14px 0 0;padding:8px;text-align:center}.fig svg{max-width:300px;width:100%;height:auto;display:block;margin:0 auto}.fig small{display:block;font-size:13px;color:#5b5340}
+.tl{height:6px;border-radius:3px;background:#dfe6f1;overflow:hidden;margin-top:12px}.tl i{display:block;height:100%;background:#33507d}
+.meter{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 66px;gap:10px;align-items:center;margin:8px 0;font-size:15.5px}.meter div{height:14px;background:#dfe6f1;border-radius:7px;overflow:hidden;position:relative}.meter div i{display:block;height:100%;background:#1f5fa8}.meter div i.good{background:var(--ok)}.meter b{text-align:end;font-variant-numeric:tabular-nums}
+.miss{border-top:1px solid #d5deeb;padding:12px 0}.miss p{margin:4px 0 0}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:14.5px;color:#c6d5ea}
+@media(min-width:860px){.set{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.play{grid-template-columns:210px minmax(0,1fr)}.play .crew{grid-template-columns:1fr;gap:18px}.card{padding:28px}}
+@media(max-width:859px){.play .mate svg{max-width:82px}.play .mate span.t{display:none}}
+@media(prefers-reduced-motion:reduce){.mate.on svg{animation:none}}
+:where(#maa-nav-global) button{min-height:0;border:0;border-radius:0;box-shadow:none;background:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main id="app"></main>
+<footer>
+<p><a href="/drone" style="color:#fff">Back to drone training</a></p>
+<p>The three AI players are scripted. They don't think, look things up or learn from you. Each question and explanation was written ahead of time and checked against FAA rules and handbooks. These are practice questions, not the real test questions.</p>
+<p>Nothing you enter leaves this device. Chart symbols here are drawings for practice. Always use the current FAA chart and rules before you fly.</p>
+<p>Infinity Aero Club Tampa Bay, Inc. · 501(c)(3) Nonprofit · EIN 85-1110607 · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</p>
+</footer>
+</div>
+<script>
+{
+const ED={"key": "site", "intro": "This free sample has 50 questions.", "more": "This was the free 50-question sample. <a href=\"/drone\">See the drone training program<\/a>."};
+const BANK=[
+{"id": "b0", "u": 1, "q": "Who has final authority over a Part 107 flight?", "a": ["The remote pilot in command", "The client who hired you", "The visual observer"], "s": "14 CFR 107.19", "w": "The RPIC owns the go or no-go call and everything that happens in flight. Clients pay the bill, observers help you see, but neither can overrule you."},
+{"id": "b1", "u": 1, "q": "What is the top groundspeed for a small drone?", "a": ["87 knots", "100 knots", "75 knots"], "s": "14 CFR 107.51(a)", "w": "87 knots is the number, and it equals 100 mph. The test swaps knots and mph, so read the unit before the digits."},
+{"id": "b2", "u": 1, "q": "Normal highest altitude without a waiver?", "a": ["400 ft above ground level", "400 ft above sea level", "500 ft above ground level"], "s": "14 CFR 107.51(b)", "w": "The limit is 400 ft above ground level. Swap in \"sea level\" and the answer is wrong, even though the number looks right."},
+{"id": "b3", "u": 1, "q": "A tower is 300 ft tall and you stay within 400 ft of it. How high may you fly?", "a": ["700 ft above ground", "400 ft above ground", "300 ft above ground"], "s": "14 CFR 107.51(b)", "w": "Near a structure you may fly 400 ft above its top: 300 plus 400 is 700. You only get that if you stay within 400 ft of it."},
+{"id": "b4", "u": 1, "q": "Lowest flight visibility from the control station?", "a": ["3 statute miles", "1 statute mile", "5 statute miles"], "s": "14 CFR 107.51(c)", "w": "You need 3 statute miles as seen from the control station. One and five are numbers from manned flying, put there to tempt you."},
+{"id": "b5", "u": 1, "q": "Required distance from clouds?", "a": ["500 ft below and 2,000 ft horizontally", "1,000 ft below and 2,000 ft horizontally", "500 ft below and 1,000 ft horizontally"], "s": "14 CFR 107.51(d)", "w": "Stay 500 ft below and 2,000 ft to the side. The 1,000 ft figure comes from manned aircraft rules."},
+{"id": "b6", "u": 1, "q": "Reportable accidents go to the FAA within…", "a": ["10 calendar days", "10 business days", "30 days"], "s": "14 CFR 107.9", "w": "It is 10 calendar days, so weekends count. \"Business days\" is the trap."},
+{"id": "b7", "u": 1, "q": "Which event must be reported to the FAA?", "a": ["$600 of damage to a parked car", "$600 of damage to your own drone", "A small scrape treated with a bandage"], "s": "14 CFR 107.9", "w": "Damage counts when it is over $500 to property other than the drone. Your own drone never counts, and a bandage is not a serious injury."},
+{"id": "b8", "u": 1, "q": "The alcohol rule is…", "a": ["None within 8 hours and below 0.04%", "None within 12 hours and below 0.08%", "None within 8 hours and below 0.08%"], "s": "14 CFR 107.27", "w": "Eight hours AND under 0.04%, and you still can't fly if you feel the effects. 0.08% is the driving number in most states, not the flying one."},
+{"id": "b9", "u": 1, "q": "A 0.4 lb drone used for a paid job. Registration?", "a": ["Required", "Not required under 0.55 lb", "Required only over people"], "s": "AIM 11-2-2: every Part 107 drone is registered", "w": "Under Part 107 every drone is registered, at any weight. The 0.55 lb exception is only for recreational flyers."},
+{"id": "b10", "u": 1, "q": "How often is recurrent training due?", "a": ["Every 24 calendar months", "Every 12 calendar months", "Never; the certificate is for life"], "s": "14 CFR 107.65", "w": "Recurrent training is due every 24 calendar months. The certificate itself doesn't expire, but your privilege to use it lapses."},
+{"id": "b11", "u": 1, "q": "Minimum age to hold a remote pilot certificate?", "a": ["16", "14", "18"], "s": "14 CFR 107.61", "w": "You must be 16 to hold the certificate. Fourteen is the age to sit the knowledge test."},
+{"id": "b20", "u": 2, "q": "Which of these needs FAA airspace authorization?", "a": ["Class D", "Class G", "Below a Class E floor that starts at 700 ft"], "s": "14 CFR 107.41", "w": "Class D is controlled from the surface up, so you ask first. Below a 700 ft Class E floor you are still in Class G."},
+{"id": "b24", "u": 2, "q": "Soft magenta shading means Class E begins at…", "a": ["700 ft above ground", "1,200 ft above ground", "The surface"], "s": "FAA Chart Users' Guide", "w": "Inside the soft magenta edge, Class E starts at 700 ft above ground. Below that is normally Class G."},
+{"id": "b27", "u": 2, "q": "Where do you find temporary flight restrictions?", "a": ["In NOTAMs", "On the sectional chart", "In the METAR"], "s": "14 CFR 107.47", "w": "TFRs pop up quickly, so they live in NOTAMs. A printed chart can't show them."},
+{"id": "b28", "u": 2, "q": "A typical stadium flight restriction reaches…", "a": ["3 NM out from the stadium and up to 3,000 ft above ground", "5 NM out from the stadium and up to 5,000 ft above ground", "1 NM out from the stadium and up to 1,000 ft above ground"], "s": "FAA stadium TFR guidance", "w": "The usual stadium restriction reaches 3 NM out from the stadium and up to 3,000 ft above ground. Three and three."},
+{"id": "b30", "u": 2, "q": "Does a phone call or radio call to the tower authorize a Class D drone flight?", "a": ["No", "Yes", "Yes, below 200 ft"], "s": "14 CFR 107.41", "w": "Talking to the tower isn't authorization. You need FAA approval through LAANC or DroneZone."},
+{"id": "b31", "u": 3, "q": "A ceiling is the lowest layer reported as…", "a": ["Broken or overcast", "Scattered or broken", "Few or scattered"], "s": "FAA Aviation Weather Handbook", "w": "Only broken or overcast layers make a ceiling. Few and scattered leave too much open sky."},
+{"id": "b32", "u": 3, "q": "METAR wind is reported as…", "a": ["The direction it blows from, in degrees true", "The direction it blows toward, magnetic", "The direction it blows toward, true"], "s": "FAA Aviation Weather Handbook", "w": "METAR wind is where it comes FROM, in degrees true. If you read it in print, it's true north."},
+{"id": "b33", "u": 3, "q": "A TAF forecast covers…", "a": ["A 5 statute mile radius around the airport", "A 25 nautical mile radius around the airport", "The whole county around the airport"], "s": "FAA Aviation Weather Handbook", "w": "A TAF covers a 5 statute mile circle around the airport. If your job is 20 miles away, it isn't about you."},
+{"id": "b34", "u": 3, "q": "Which briefing gives the full weather picture?", "a": ["Standard", "Abbreviated", "Outlook"], "s": "AIM 7-1", "w": "Ask for a standard briefing when you are starting fresh. Abbreviated is an update and outlook is for 6 or more hours ahead."},
+{"id": "b36", "u": 4, "q": "What raises density altitude?", "a": ["Higher temperature", "Lower temperature", "Drier air"], "s": "FAA Pilot's Handbook, ch. 11", "w": "Hot air is thin air, so the drone performs as if it were higher. Cooler, drier air does the opposite."},
+{"id": "b37", "u": 4, "q": "The most dangerous thunderstorm stage is…", "a": ["Mature", "Cumulus", "Dissipating"], "s": "FAA Pilot's Handbook, ch. 12", "w": "In the mature stage updrafts and downdrafts run side by side, with rain, hail and lightning. Rain reaching the ground tells you it has started."},
+{"id": "b38", "u": 4, "q": "A thunderstorm needs…", "a": ["Moisture, lifting and unstable air", "Moisture, stable air and wind", "Cold, dry air and lifting"], "s": "FAA Pilot's Handbook, ch. 12", "w": "It takes all three: moisture, a lifting force and unstable air. Take away one and there's no storm."},
+{"id": "b39", "u": 4, "q": "Radiation fog forms on…", "a": ["Clear, calm nights", "Windy afternoons", "Warm water during the day"], "s": "FAA Pilot's Handbook, ch. 12", "w": "The ground cools fast under a clear, calm night sky and chills the damp air above it. Wind would stir it away."},
+{"id": "b41", "u": 5, "q": "In a 60° banked turn, the load factor is about…", "a": ["2 G", "1.41 G", "3 G"], "s": "FAA Pilot's Handbook, ch. 5", "w": "At 60° of bank the load doubles: 2 G. 1.41 G belongs to 45°."},
+{"id": "b42", "u": 5, "q": "A wing stalls when…", "a": ["Its critical angle of attack is exceeded", "Its airspeed drops below a set number", "Its motor or propeller stops turning"], "s": "FAA Pilot's Handbook, ch. 5", "w": "A wing quits when its angle to the air gets too steep, at any speed. Speed is the usual wrong answer."},
+{"id": "b43", "u": 6, "q": "Transponder code 7600 means…", "a": ["Radio failure", "Hijacking", "General emergency"], "s": "AIM 6-2", "w": "7600 is radio failure. 7500 is hijack and 7700 is an emergency. \"75 taken alive, 76 can't hear, 77 going to heaven.\""},
+{"id": "b44", "u": 7, "q": "The standard traffic pattern uses…", "a": ["Left turns", "Right turns", "Either, pilot's choice"], "s": "AIM 4-3", "w": "Left turns are standard. A chart shows RP when a runway uses right traffic."},
+{"id": "b45", "u": 7, "q": "A yellow X on a runway means…", "a": ["The runway is closed", "It is a taxiway", "A displaced threshold"], "s": "AIM 2-3", "w": "A yellow X means closed. Chevrons mark pavement you can't use, and that's a different marking."},
+{"id": "b46", "u": 8, "q": "Medicine label says every 4–6 hours. FAA guidance is to wait…", "a": ["30 hours", "8 hours", "12 hours"], "s": "FAA OTC medication guide", "w": "Five times the longest interval: 5 times 6 is 30 hours. Don't use the short end of the range."},
+{"id": "b47", "u": 8, "q": "Showing off risky moves for friends is which attitude?", "a": ["Macho", "Resignation", "Anti-authority"], "s": "FAA Pilot's Handbook, ch. 2", "w": "\"Watch this\" is macho. The antidote is \"Taking chances is foolish.\""},
+{"id": "b48", "u": 9, "q": "When must the RPIC inspect the drone?", "a": ["Before each flight", "Once a week", "Every 10 flight hours"], "s": "14 CFR 107.49", "w": "Every flight, not every day. Conditions and equipment can change between two flights."},
+{"id": "b51", "u": 5, "q": "A 23 lb fixed-wing drone in a 60° bank must support about…", "a": ["46 lb", "23 lb", "33 lb"], "s": "FAA Pilot's Handbook, ch. 5", "w": "At 60° the load factor is 2, so 23 times 2 is 46 lb. Know the factor and the rest is multiplication."},
+{"id": "b52", "u": 5, "q": "Adding payload usually…", "a": ["Shortens flight time", "Lengthens flight time", "Has no effect"], "s": "FAA Pilot's Handbook, ch. 10", "w": "More weight takes more power to hold up, so the battery drains sooner."},
+{"id": "b55", "u": 6, "q": "Where do pilots self-announce at a non-towered airport?", "a": ["CTAF", "ATIS", "Ground control"], "s": "AIM 4-1", "w": "At a field with no working tower, pilots announce on the CTAF. ATIS is a recording and nobody hears you there."},
+{"id": "b56", "u": 6, "q": "How is the frequency 122.8 spoken?", "a": ["One two two point eight", "Twelve two eight", "One twenty-two eight"], "s": "AIM 4-2", "w": "Say each digit alone and say \"point\". Grouped numbers get misheard on a noisy radio."},
+{"id": "b57", "u": 6, "q": "Is a radio required for Part 107 flight?", "a": ["No", "Yes, always", "Yes, in Class G"], "s": "AC 107-2A", "w": "Part 107 doesn't require a radio. Listening to CTAF near an airport is still smart."},
+{"id": "b60", "u": 7, "q": "Runway 27 points about…", "a": ["270° magnetic", "027° magnetic", "270° true"], "s": "AIM 2-3", "w": "Add a zero: 27 is about 270°. Runways are numbered by magnetic heading, while printed winds are true."},
+{"id": "b61", "u": 7, "q": "Manned aircraft normally join the pattern…", "a": ["At 45° to the downwind leg", "Straight onto base", "Directly overhead at pattern altitude"], "s": "AIM 4-3", "w": "They join at 45° to the downwind leg. Look there when you're scanning near a small airport."},
+{"id": "b65", "u": 8, "q": "PAVE stands for…", "a": ["Pilot, Aircraft, enVironment, External pressures", "Plan, Aircraft, Visibility, Equipment", "Pilot, Airspace, Visibility, Equipment"], "s": "FAA Pilot's Handbook, ch. 2", "w": "Pilot, Aircraft, enVironment, External pressures. The V hides inside \"environment\"."},
+{"id": "b67", "u": 8, "q": "The antidote for invulnerability is…", "a": ["It could happen to me", "Taking chances is foolish", "I'm not helpless"], "s": "FAA Pilot's Handbook, ch. 2", "w": "Invulnerability says \"it won't happen to me\". The cure is \"It could happen to me.\""},
+{"id": "b71", "u": 9, "q": "Lost link. What first?", "a": ["Let the failsafe run, keep the drone in sight and clear the area", "Turn off the controller so the drone lands where it is", "Climb to 400 ft and wait there for the signal to come back"], "s": "AC 107-2A", "w": "The failsafe is what you set up before the flight. Watch the drone, clear the area and don't fight it."},
+{"id": "b72", "u": 9, "q": "A propeller is chipped before flight. You…", "a": ["Replace it", "Tape it", "Fly slowly"], "s": "AC 107-2A", "w": "A chip can grow and let go in flight. Props are cheap, so replace it."},
+{"id": "b75", "u": 3, "q": "OVC008 means…", "a": ["Overcast at 800 ft", "Overcast at 8,000 ft", "Eight miles visibility"], "s": "FAA Aviation Weather Handbook", "w": "Add two zeros: 008 is 800 ft above the ground. Overcast counts as a ceiling."},
+{"id": "b78", "u": 4, "q": "Standard sea-level temperature is…", "a": ["15°C", "0°C", "25°C"], "s": "FAA Pilot's Handbook, ch. 4", "w": "15°C and 29.92 inches at sea level is the standard day. 59°F is the same temperature."},
+{"id": "b148", "u": 9, "q": "Before flight, the RPIC must confirm enough power for…", "a": ["The whole intended operation", "Half the flight", "Nothing; return-to-home handles it"], "s": "14 CFR 107.49", "w": "You need enough for the whole flight. Return-to-home uses power too, so it can't be your plan."},
+{"id": "n38", "u": 2, "q": "On the chart, this line marks…", "a": ["Class E that starts at the surface", "Class C that starts at the surface", "Class D with a part-time tower"], "s": "FAA Chart Users' Guide", "w": "Dashed magenta is surface Class E. Solid magenta is Class C and dashed blue is Class D.", "v": "line:dash-mag"},
+{"id": "n39", "u": 2, "q": "On the chart, this line marks…", "a": ["Class D", "Class B", "Class E at the surface"], "s": "FAA Chart Users' Guide", "w": "Dashed blue is Class D. Solid blue would be Class B.", "v": "line:dash-blue"},
+{"id": "n41", "u": 2, "q": "On the chart, this line marks…", "a": ["Class C", "Class E at the surface", "Class B"], "s": "FAA Chart Users' Guide", "w": "Solid magenta is Class C. Break it into dashes and it's surface Class E.", "v": "line:solid-mag"}
+];
+const UN=["","Regulations","Airspace and charts","Weather reports","Weather effects","Loading and performance","Radio","Airport operations","Decisions and people","Emergencies and maintenance"];
+const AREAS=[["Regulations",[1],48],["Airspace and charts",[2],20],["Weather",[3,4],5],["Loading and performance",[5],2],["Operations",[6,7,8,9],25]];
+const MATES=[
+ {n:"Maverick",c:"#c2542d",t:"Answers fast, falls for traps",s:()=>.58,oops:["I jumped on “%”. It sounded right.","“%” got me. I didn't finish reading the question."]},
+ {n:"Goose",c:"#1e9a72",t:"Reads charts and weather",s:u=>u>1&&u<5?.92:.74,oops:["I went with “%”. Good thing we're practicing.","My answer was “%”. I see the difference now."]},
+ {n:"Iceman",c:"#2f7fd1",t:"Knows the rules cold",s:u=>u===1?.92:.74,oops:["I picked “%”. That's not my best page.","I said “%”. I'd better reread that one."]}];
+const MIN=20,MAX=50;
+const app=document.getElementById("app");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("maaSG."+ED.key+"."+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("maaSG."+ED.key+"."+k,JSON.stringify(v))}catch(e){}}};
+const byId=Object.fromEntries(BANK.map(q=>[q.id,q]));
+let stats=store.get("stats",{}),cfg=Object.assign({names:["Pilot 1"],n:20,area:-1,hide:false,time:false},store.get("cfg",{})),S=null,tick=0;
+
+/* pictures */
+const face=(m,mood)=>`<svg viewBox="0 0 120 96" aria-hidden="true"><g stroke="#cfdcf0" stroke-width="4" stroke-linecap="round"><path d="M34 44 16 26M86 44l18-18"/></g><ellipse cx="16" cy="22" rx="16" ry="4" fill="#e9f0fb"/><ellipse cx="104" cy="22" rx="16" ry="4" fill="#e9f0fb"/><circle cx="16" cy="26" r="4" fill="${m.c}"/><circle cx="104" cy="26" r="4" fill="${m.c}"/><rect x="26" y="30" width="68" height="50" rx="20" fill="${m.c}"/><rect x="34" y="38" width="52" height="28" rx="13" fill="#0a1830"/><circle cx="49" cy="51" r="5" fill="#fff"/><circle cx="71" cy="51" r="5" fill="#fff"/>${mood==="oops"?'<path d="M52 62q8-5 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>':'<path d="M52 59q8 6 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'}<path d="M42 82v6M78 82v6M34 90h16M70 90h16" stroke="#cfdcf0" stroke-width="4" stroke-linecap="round"/></svg>`;
+function fig(v){
+ if(!v)return"";const[k,x]=v.split(/:(.*)/s),B="#1f5fa8",M="#a3226e";let g="";
+ const T=(x,y,s,f,t,w=700)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" font-family="Arial,sans-serif" font-weight="${w}" text-anchor="middle">${esc(t)}</text>`;
+ if(k==="frac"){const[a,b]=x.split("/");g=T(120,48,34,B,a)+`<path d="M92 58h56" stroke="${B}" stroke-width="4"/>`+T(120,92,34,B,b)}
+ if(k==="box")g=`<rect x="86" y="30" width="68" height="50" fill="none" stroke="${B}" stroke-width="3" stroke-dasharray="9 5"/>`+T(120,66,32,B,x);
+ if(k==="obst"){const[a,b]=x.split("/");g=`<path d="M58 88 76 26l18 62" fill="none" stroke="${B}" stroke-width="4"/><circle cx="76" cy="84" r="3.5" fill="${B}"/>`+T(152,54,28,B,a)+T(152,86,24,B,b,400)}
+ if(k==="mef"){const[a,b]=x.split("/");g=T(110,86,72,B,a)+T(146,56,38,B,b)}
+ if(k==="text")g=T(120,68,34,x.includes("Ⓒ")||x.includes("L")?M:/VR|IR/.test(x)?"#6b6f78":B,x);
+ if(k==="grid")g=`<path d="M70 12v88M170 12v88M40 26h160M40 86h160" stroke="#7a8aa5" stroke-width="2"/><rect x="70" y="26" width="100" height="60" fill="#dfeccb"/>`+T(120,68,34,"#2c3b57",x);
+ if(k==="lat"){const[a,b]=x.split("/");g=`<path d="M20 26h200M20 90h200" stroke="#333" stroke-width="2"/><path d="M120 26v64" stroke="#333" stroke-width="2"/>`+[1,2,3,4,5].map(i=>`<path d="M113 ${90-i*64/6}h14" stroke="#333" stroke-width="2"/>`).join("")+`<circle cx="70" cy="58" r="6" fill="#c0392b"/>`+T(196,20,17,"#333",a)+T(196,84,17,"#333",b)}
+ if(k==="line"){const c=x.endsWith("mag")?M:B;g=`<circle cx="120" cy="56" r="42" fill="none" stroke="${c}" stroke-width="5" ${x.startsWith("dash")?'stroke-dasharray="11 7"':""}/><circle cx="120" cy="56" r="9" fill="none" stroke="${x==="dash-mag"?M:B}" stroke-width="3"/><path d="M115 61l10-10" stroke="${x==="dash-mag"?M:B}" stroke-width="3"/>`}
+ if(k==="vig")g=`<defs><radialGradient id="vg"><stop offset=".72" stop-color="${M}" stop-opacity="0"/><stop offset=".98" stop-color="${M}" stop-opacity=".6"/><stop offset="1" stop-color="${M}" stop-opacity=".6"/></radialGradient></defs><circle cx="120" cy="56" r="50" fill="url(#vg)"/><circle cx="120" cy="56" r="8" fill="none" stroke="${M}" stroke-width="3"/><circle cx="96" cy="72" r="5" fill="#c0392b"/><text x="94" y="92" font-size="13" text-anchor="middle" font-family="Arial" fill="#333">job</text>`;
+ return`<div class="fig"><svg viewBox="0 0 240 112" role="img" aria-label="${esc(k==="line"?"Chart line: "+x.replace("dash","dashed").replace("-"," ").replace("mag","magenta"):k==="vig"?"Soft magenta shaded edge around an airport, with your job inside it":k==="frac"?"Label "+x.replace("/"," over "):k==="mef"?"Large "+x.replace("/"," with small "):"Chart label "+x)}">${g}</svg><small>MAA drawing, not an FAA chart</small></div>`}
+
+/* choosing questions: ones never seen first, then missed, then the rest */
+function rank(q){const s=stats[q.id];return !s?0:s[1]<s[0]&&!s[2]?1:2}
+function draw(pool,k){return mix(pool).sort((a,b)=>rank(a)-rank(b)).slice(0,k)}
+function choose(n,area){
+ if(area===-2)return draw(BANK.filter(q=>rank(q)===1),n);
+ if(area>=0)return draw(BANK.filter(q=>AREAS[area][1].includes(q.u)),n);
+ const out=[],left=[];
+ for(const[,us,w]of AREAS){const p=draw(BANK.filter(q=>us.includes(q.u)),BANK.length),k=Math.max(1,Math.round(n*w/100));out.push(...p.slice(0,k));left.push(...p.slice(k))}
+ return mix(out.length>=n?mix(out).slice(0,n):out.concat(mix(left).sort((a,b)=>rank(a)-rank(b)).slice(0,n-out.length)))}
+const missed=()=>BANK.filter(q=>rank(q)===1).length;
+
+function home(){
+ clearInterval(tick);S=null;const saved=store.get("round",null),seen=BANK.filter(q=>stats[q.id]).length,mi=missed();
+ const big=AREAS.map((a,i)=>[i,BANK.filter(q=>a[1].includes(q.u)).length]).filter(a=>a[1]>=MIN);
+ app.innerHTML=`<div class="set"><section><h1>Callsign Crew</h1><p class="lite" style="margin:12px 0 22px">A Part 107 study group. You and three AI players ask each other questions, catch each other's mistakes and talk through why. ${esc(ED.intro)}</p><div class="crew">${MATES.map(m=>`<div class="mate on">${face(m)}<b>${m.n}</b><span class="ai">AI</span><span>${m.t}</span></div>`).join("")}</div></section>
+ <section class="card">${saved?`<button class="go" id="resume" style="width:100%">Pick up where you left off, question ${saved.i+1} of ${saved.list.length}</button><hr style="border:0;border-top:1px solid #d5deeb;margin:18px 0">`:""}
+ <h2>Who's studying?</h2><p class="small dim" style="margin:6px 0 10px">Up to four people can share this device and take turns.</p>
+ <div class="names" id="names"></div><div class="row" style="margin-top:10px"><button id="add">Add a person</button><button id="del">Remove one</button></div>
+ <label id="ln">Questions this round</label><div class="row" role="group" aria-labelledby="ln">${[20,30,40,50].map(n=>`<button data-n="${n}" aria-pressed="${cfg.n===n}">${n}</button>`).join("")}</div>
+ ${big.length>1||mi>=5?`<label for="area">What to practice</label><select id="area"><option value="-1">A mix, weighted like the FAA test</option>${mi>=5?`<option value="-2">Questions I missed (${mi})</option>`:""}${big.map(([i,c])=>`<option value="${i}">${AREAS[i][0]} (${c})</option>`).join("")}</select>`:""}
+ <label id="lh">How to answer</label><div class="row" role="group" aria-labelledby="lh"><button data-h="0" aria-pressed="${!cfg.hide}">See the choices</button><button data-h="1" aria-pressed="${cfg.hide}">Answer first, then see them</button></div>
+ <label id="lt">Timer</label><div class="row" role="group" aria-labelledby="lt"><button data-t="0" aria-pressed="${!cfg.time}">Off</button><button data-t="1" aria-pressed="${cfg.time}">80 seconds a question</button></div>
+ <button class="go" id="start" style="width:100%;margin-top:22px;font-size:20px">Start the round</button>
+ ${seen?`<p class="small dim" style="margin:14px 0 0">You've met ${seen} of ${BANK.length} questions on this device. <button id="wipe" style="min-height:0;padding:0;border:0;background:none;color:#0b4f9e;text-decoration:underline;font-weight:500">Start over</button></p>`:""}</section></div>`;
+ const names=()=>{app.querySelector("#names").innerHTML=cfg.names.map((n,i)=>`<input type="text" id="p${i}" maxlength="14" autocomplete="off" aria-label="Name of person ${i+1}" value="${esc(n)}">`).join("");cfg.names.forEach((_,i)=>app.querySelector("#p"+i).oninput=e=>{cfg.names[i]=e.target.value;store.set("cfg",cfg)})};names();
+ app.querySelector("#add").onclick=()=>{if(cfg.names.length<4){cfg.names.push("Pilot "+(cfg.names.length+1));names()}};
+ app.querySelector("#del").onclick=()=>{if(cfg.names.length>1){cfg.names.pop();names()}};
+ const press=(k,f)=>app.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{f(+b.dataset[k]);app.querySelectorAll(`[data-${k}]`).forEach(x=>x.setAttribute("aria-pressed",x===b));store.set("cfg",cfg)});
+ press("n",v=>cfg.n=v);press("h",v=>cfg.hide=!!v);press("t",v=>cfg.time=!!v);
+ app.querySelector("#start").onclick=()=>{const a=app.querySelector("#area");begin(cfg.n,a?+a.value:-1)};
+ const r=app.querySelector("#resume");if(r)r.onclick=()=>{S=saved;turn()};
+ const w=app.querySelector("#wipe");if(w)w.onclick=()=>{if(w.textContent==="Start over"){w.textContent="Tap again to erase your progress";return}stats={};store.set("stats",stats);store.set("round",null);home()}}
+
+/* a round: they ask you, you ask them, or you catch a mistake */
+const WAYS=["ask","ask","catch","ask","pick","ask","catch"];
+function begin(n,area){
+ n=Math.min(MAX,Math.max(MIN,n|0));const qs=choose(n,area),names=cfg.names.map((x,i)=>x.trim()||"Pilot "+(i+1));
+ S={i:0,area,people:names.map(x=>({n:x,r:0,a:0})),bots:MATES.map(()=>({r:0,a:0})),log:[],
+ list:qs.map((q,i)=>({id:q.id,way:WAYS[Math.floor(i/names.length)%WAYS.length],who:i%names.length}))};
+ S.list.forEach((t,i)=>{const others=MATES.map((m,k)=>["b",k]).concat(names.map((_,k)=>["p",k]).filter(p=>p[1]!==t.who));t.asker=others[i%others.length];t.mate=(i+1+rnd(2))%3;if(t.asker[0]==="b"&&t.asker[1]===t.mate)t.mate=(t.mate+1)%3});
+ store.set("cfg",cfg);turn()}
+const nm=a=>a[0]==="b"?MATES[a[1]].n:S.people[a[1]].n;
+function save(){store.set("round",S&&S.i<S.list.length?S:null)}
+function frame(card,on){
+ const all=S.people.map(p=>({...p,me:1})).concat(S.bots.map((b,i)=>({...b,n:MATES[i].n})));
+ app.innerHTML=`<div class="top"><b>Question ${Math.min(S.i+1,S.list.length)} of ${S.list.length}</b><button class="ghost small" id="quit" style="min-height:40px;padding:4px 14px">Save and leave</button></div><div class="bar"><i style="width:${S.i/S.list.length*100}%"></i></div>
+ <div class="play" style="margin-top:16px"><div class="crew">${MATES.map((m,i)=>`<div class="mate ${on===i?"on":""}">${face(m)}<b>${m.n}</b><span class="ai">AI</span><span class="t">${m.t}</span></div>`).join("")}</div><section class="card" id="card">${card}</section></div>
+ <ul class="board" style="margin-top:16px" aria-label="Right answers so far">${all.map(p=>`<li class="${p.me?"me":""}"><span>${esc(p.n)}</span><b>${p.r} of ${p.a}</b></li>`).join("")}</ul>`;
+ app.querySelector("#quit").onclick=()=>{save();home()}}
+const head=()=>{const h=app.querySelector("#card h2");if(h){h.tabIndex=-1;h.style.outline="none";h.focus({preventScroll:true})}scrollTo(0,0)};
+function turn(){
+ clearInterval(tick);if(S.i>=S.list.length)return finish();save();
+ const t=S.list[S.i],me=S.people[t.who].n;
+ if(t.way==="pick"&&!t.chosen){const j=S.list.findIndex((x,k)=>k>S.i&&x.way!=="pick"&&byId[x.id].u!==byId[t.id].u);
+  if(j>0){const a=byId[t.id],b=byId[S.list[j].id];
+   frame(`<p class="who">${esc(me)}, it's your turn to ask</p><h2>Pick a question for the group</h2><div class="opts"><button data-k="0"><span><span class="small dim">${UN[a.u]}</span><br>${esc(a.q)}</span></button><button data-k="1"><span><span class="small dim">${UN[b.u]}</span><br>${esc(b.q)}</span></button></div>`);
+   app.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{if(x.dataset.k==="1"){S.list[j].id=t.id;t.id=b.id}t.chosen=1;turn()});head();return}
+  t.chosen=1}
+ const q=byId[t.id],ord=mix([0,1,2]);
+ const bots=MATES.map(m=>Math.random()<m.s(q.u)?0:1+rnd(2));
+ if(t.way==="catch"){
+  const m=t.mate,claim=Math.random()<.5?0:1+rnd(2);bots[m]=claim;const ask=t.asker[0]==="b"?t.asker:["b",(m+1)%3];
+  frame(`<p class="who">${esc(nm(ask))} asks ${MATES[m].n}. ${esc(me)}, listen for a mistake.</p><h2>${esc(q.q)}</h2>${fig(q.v)}<div class="claim">${MATES[m].n}: “${esc(q.a[claim])}”</div><div class="opts" id="o"><button data-c="1">Agree</button><button data-c="0">Challenge it</button></div>${timer()}<div id="r" aria-live="polite"></div>`,m);
+  const O=app.querySelector("#o");
+  O.querySelectorAll("button").forEach(b=>b.onclick=()=>{const agree=b.dataset.c==="1";
+   if(agree){O.querySelectorAll("button").forEach(x=>x.disabled=true);b.classList.add(claim===0?"right":"wrong");return done(q,claim===0,bots,claim,m)}
+   if(claim===0){O.querySelectorAll("button").forEach(x=>x.disabled=true);b.classList.add("wrong");return done(q,false,bots,null,m,"It was right the first time.")}
+   O.innerHTML=`<b>Good catch. What's the right answer?</b>`+ord.filter(k=>k!==claim).map(k=>`<button data-i="${k}">${esc(q.a[k])}</button>`).join("");
+   wire(O,q,bots,m);O.querySelector("button").focus()});
+  clock(()=>{O.querySelectorAll("button").forEach(x=>x.disabled=true);done(q,false,bots,null,m,"Time ran out.")});head();return}
+ const pick=t.way==="pick";
+ const line=pick?`${esc(me)} asks the group. Who has it right?`:t.asker[0]==="p"?`${esc(nm(t.asker))} reads this one to ${esc(me)}`:`${esc(nm(t.asker))} asks ${esc(me)}`;
+ const tag=k=>pick?`<span class="votes">${bots.map((b,i)=>b===k?`<i style="background:${MATES[i].c}">${MATES[i].n}</i>`:"").join("")}</span>`:"";
+ const hid=cfg.hide&&!pick;
+ frame(`<p class="who">${line}</p><h2>${esc(q.q)}</h2>${fig(q.v)}${hid?`<p style="margin-top:14px">Say your answer out loud first.</p><button class="go" id="show" style="width:100%">Show the choices</button>`:""}<div class="opts" id="o" ${hid?"hidden":""}>${ord.map(k=>`<button data-i="${k}"><span>${esc(q.a[k])}</span>${tag(k)}</button>`).join("")}</div>${timer()}<div id="r" aria-live="polite"></div>`,t.asker[0]==="b"&&!pick?t.asker[1]:-1);
+ const O=app.querySelector("#o");wire(O,q,bots,t.asker[0]==="b"?t.asker[1]:-1);
+ const sh=app.querySelector("#show");if(sh)sh.onclick=()=>{O.hidden=false;sh.previousElementSibling.remove();sh.remove();O.querySelector("button").focus()};
+ clock(()=>{O.hidden=false;if(sh&&sh.isConnected)sh.remove();O.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.i==="0")x.classList.add("right")});done(q,false,bots,null,-1,"Time ran out.")});head()}
+function wire(O,q,bots,on){O.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const k=+b.dataset.i;O.querySelectorAll("[data-i]").forEach(x=>{x.disabled=true;if(x.dataset.i==="0")x.classList.add("right")});if(k)b.classList.add("wrong");done(q,k===0,bots,k,on)})}
+const timer=()=>cfg.time?`<div class="tl" role="timer" aria-label="Time left"><i style="width:100%"></i></div>`:"";
+function clock(out){clearInterval(tick);if(!cfg.time)return;const end=Date.now()+80000;tick=setInterval(()=>{const l=end-Date.now(),e=app.querySelector(".tl i");if(!e)return clearInterval(tick);e.style.width=Math.max(0,l/800)+"%";if(l<=0){clearInterval(tick);out()}},250)}
+function done(q,ok,bots,k,on,note){
+ clearInterval(tick);const t=S.list[S.i],p=S.people[t.who];if(t.done)return;t.done=1;p.a++;if(ok)p.r++;
+ bots.forEach((b,i)=>{if(t.way==="catch"&&i===t.mate)return;S.bots[i].a++;if(b===0)S.bots[i].r++});
+ const s=stats[q.id]||[0,0,0];s[0]++;if(ok)s[1]++;s[2]=ok?1:0;stats[q.id]=s;store.set("stats",stats);
+ S.log.push({id:q.id,who:t.who,ok});S.i++;save();S.i--;
+ const R=app.querySelector("#r");
+ R.innerHTML=`<p class="res ${ok?"y":"n"}">${ok?"Right.":(note?esc(note)+" ":"")+"Not this time."}</p><p>Before you look, say why out loud, as if you were teaching it.</p><button class="go" id="why" style="width:100%">Hear the group talk it through</button>`;
+ app.querySelectorAll(".board li").forEach((li,i)=>{const a=S.people.concat(S.bots)[i];li.querySelector("b").textContent=`${a.r} of ${a.a}`});
+ const W=app.querySelector("#why");W.focus({preventScroll:true});R.scrollIntoView({block:"nearest"});
+ W.onclick=()=>{const bad=bots.findIndex(b=>b>0);let good=bots.findIndex(b=>b===0);const spk=good<0?0:good;
+  R.innerHTML=`<p class="res ${ok?"y":"n"}">The answer: ${esc(q.a[0])}</p>${bad>=0?`<div class="say">${face(MATES[bad],"oops")}<div><b>${MATES[bad].n}:</b> ${esc(MATES[bad].oops[rnd(2)].replace("%",q.a[bots[bad]]))}</div></div>`:""}<div class="say">${face(MATES[spk])}<div><b>${MATES[spk].n}:</b> ${good<0?"We all missed it, so here's the rule. ":""}${esc(q.w)}</div></div><p class="small dim" style="margin:12px 0 0">Source: ${esc(q.s)}</p><div class="row" style="margin-top:16px"><button class="go" id="next">${S.i+1>=S.list.length?"See how the group did":"I can explain it, next"}</button>${ok?`<button id="again">Bring this one back later</button>`:""}</div>`;
+  const go=()=>{S.i++;turn()};app.querySelector("#next").onclick=go;const ag=app.querySelector("#again");if(ag)ag.onclick=()=>{stats[q.id]=[s[0],Math.max(0,s[1]-1),0];store.set("stats",stats);go()};
+  app.querySelector("#next").focus({preventScroll:true});R.scrollIntoView({block:"nearest"})}}
+
+function finish(){
+ store.set("round",null);const P=S.people,L=S.log,pct=(r,a)=>a?Math.round(r/a*100):0;
+ const all=P.map(p=>({...p,me:1})).concat(S.bots.map((b,i)=>({...b,n:MATES[i].n}))).sort((a,b)=>pct(b.r,b.a)-pct(a.r,a.a));
+ const miss=[...new Map(L.filter(l=>!l.ok).map(l=>[l.id,l])).values()],solo=P.length===1,sc=pct(P[0].r,P[0].a);
+ app.innerHTML=`<div class="set"><section><h1>${solo?`${sc}% this round`:`Round finished`}</h1><p class="lite" style="margin:12px 0 18px">${solo?(sc>=90?"That's at the 90% study goal. Do it again on different questions.":sc>=70?"Over the FAA's 70% passing line. Keep going until you reach 90%.":"Below the FAA's 70% passing line. Review the ones you missed, then play again."):"The FAA passing line is 70%. Study until you reach 90%."}</p>
+ <ul class="board" style="grid-template-columns:1fr">${all.map(p=>`<li class="${p.me?"me":""}"><span>${esc(p.n)}${p.me?"":" (AI)"}</span><b>${p.r} of ${p.a}, ${pct(p.r,p.a)}%</b></li>`).join("")}</ul>
+ <div class="row" style="margin-top:18px"><button class="go" id="re">Play another round</button></div>${ED.more?`<p style="margin-top:18px">${ED.more}</p>`:""}</section>
+ <section class="card"><h2>By topic</h2><div style="margin:12px 0 22px">${AREAS.map(([n,us])=>{const l=L.filter(x=>us.includes(byId[x.id].u)),r=l.filter(x=>x.ok).length;return l.length?`<div class="meter"><span>${n}</span><div><i class="${pct(r,l.length)>=90?"good":""}" style="width:${pct(r,l.length)}%"></i></div><b>${r} of ${l.length}</b></div>`:""}).join("")}</div>
+ <h2>${miss.length?"Talk these through again":"No misses this round"}</h2>${miss.map(l=>{const q=byId[l.id];return`<div class="miss"><b>${esc(q.q)}</b><p>${esc(q.a[0])}</p><p class="small dim">${esc(q.w)} ${esc(q.s)}${solo?"":". Missed by "+esc(P[l.who].n)}</p></div>`}).join("")}</section></div>`;
+ app.querySelector("#re").onclick=home;scrollTo(0,0)}
+home();
+if(/^#test$/.test(location.hash))window.__sg={BANK,choose,get S(){return S},begin,get stats(){return stats},cfg};
+}
+</script>
+</body>
+</html>
