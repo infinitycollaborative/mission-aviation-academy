@@ -180,7 +180,9 @@
     .get-news input{width:20px;height:20px;flex:none;margin-top:1px;}
     .get-pack a{color:var(--navy);}
     .get-pack .hp{position:absolute;left:-9999px;}
-    .file-slot{border:1.5px dashed var(--muted);color:var(--muted);font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:13px 20px;}
+    .dl-grid .game-card p{margin-bottom:0;}
+    .get-pack .form-status{min-height:1.2em;}
+    .get-pack .form-status.is-error{color:#B22222;font-weight:bold;}
 
     /* RESPONSIVE */
     @media(max-width:600px){
@@ -449,7 +451,7 @@
   </div>
 </section>
 
-<!-- FREE DOWNLOADS: DRAFT, NOT PUBLISHED. Replace each .file-slot with a download link when its file is approved. -->
+<!-- FREE DOWNLOADS: the four files are linked on /thanks-drone-downloads -->
 <section class="section section-dark" id="free-downloads">
   <div class="container">
     <p class="section-label">Free Downloads and Practice</p>
@@ -466,22 +468,18 @@
       <div class="game-card">
         <h3>Get Paid to Fly Drones</h3>
         <p>A free beginner's guide to Part 107, the FAA rules for flying a drone for work.</p>
-        <span class="file-slot">File goes here</span>
       </div>
       <div class="game-card">
         <h3>Part 107 Study Sheet</h3>
         <p>A one-page sample from our Part 107 study materials.</p>
-        <span class="file-slot">File goes here</span>
       </div>
       <div class="game-card">
         <h3>Drone Drills Sample</h3>
         <p>A sample of the flying drills we use in training.</p>
-        <span class="file-slot">File goes here</span>
       </div>
       <div class="game-card">
         <h3>Drone Activity Sheet</h3>
         <p>A printable drone activity to do at home or in class.</p>
-        <span class="file-slot">File goes here</span>
       </div>
     </div>
     <form class="get-pack" data-signup action="/api/lead" method="POST">
@@ -560,5 +558,6 @@
 })();
 </script>
 
+<script src="/signup.js" defer></script>
 </body>
 </html>

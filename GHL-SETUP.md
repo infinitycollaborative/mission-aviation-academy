@@ -74,7 +74,9 @@ itself on launch day without anyone remembering to do it.
 
 | Tag | Meaning |
 | --- | --- |
-| `website-signup` | Came from this website (on every contact) |
+| `website-signup` | Came from this website (on every contact except drone downloads without the news box) |
+| `drone-free-downloads` | Got the four free drone downloads. Not a yes to other emails |
+| `drone-class-news` | Ticked the box for drone class and event emails |
 | `yab-guide-fall2026` | Requested the career guide (before Dec 24, 2026) |
 | `yab-guide-list` | Got the free sample; waiting for the paid edition |
 | `rte-preorder-waitlist` | Wants pre-order notification |

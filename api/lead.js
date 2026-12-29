@@ -25,6 +25,15 @@ const GHL_API_VERSION = "2021-07-28";
 // visitor lands afterwards. Adding a form = adding an entry here.
 // redirect: null means the form handles its own UI (no page navigation).
 const FORMS = {
+  // Four free drone downloads for one email. The class and event emails are a
+  // separate, unticked box, so "website-signup" (which a general GHL workflow
+  // may use) is added only for people who tick it.
+  "drone-downloads": {
+    tags: ["drone-free-downloads"],
+    newsTags: ["drone-class-news", "website-signup"],
+    source: "Website — Free drone downloads",
+    redirect: "/thanks-drone-downloads",
+  },
   // The full guide is no longer a free download. This form gives the free
   // sample and lists people for the paid edition, so it must not carry the old
   // yab-guide-fall2026 tag, whose GHL email links to the removed PDF.
@@ -160,6 +169,7 @@ module.exports = async (req, res) => {
   // Extra fields arrive as tags so this works against any GHL sub-account
   // without requiring custom field IDs to be configured first.
   const tags = [...form.tags];
+  if (form.newsTags && body.news === "yes") tags.push(...form.newsTags);
   if (body.role)    tags.push(`role-${slug(body.role)}`);
   if (body.ageBand) tags.push(`age-${slug(body.ageBand)}`);
   if (body.grade)   tags.push(`grade-${slug(body.grade)}`);
@@ -189,8 +199,9 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         locationId,
         email: email || undefined,
-        firstName,
-        lastName,
+        // Left out when blank, so an email-only form can't clear a saved name.
+        firstName: firstName || undefined,
+        lastName: lastName || undefined,
         name: [firstName, lastName].filter(Boolean).join(" ") || undefined,
         phone,
         address1: clean(body.address1, 200),
