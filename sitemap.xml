@@ -94,6 +94,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.missionaviationacademy.org/thank-you-wall</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.missionaviationacademy.org/support</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
