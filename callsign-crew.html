@@ -240,7 +240,7 @@ function turn(){
  const q=byId[t.id],ord=mix([0,1,2]);
  const bots=MATES.map(m=>Math.random()<m.s(q.u)?0:1+rnd(2));
  if(t.way==="catch"){
-  let m=t.mate;if(MATES[m].h)m=MATES.findIndex(x=>!x.h);t.mate=m;const claim=Math.random()<.5?0:1+rnd(2);if(m>=0)bots[m]=claim;const ask=t.asker[0]==="b"&&t.asker[1]!==m?t.asker:["b",(m+1)%3];
+  let m=t.mate;if(m<0||MATES[m].h)m=MATES.findIndex(x=>!x.h);t.mate=m;const claim=Math.random()<.5?0:1+rnd(2);if(m>=0)bots[m]=claim;const ask=t.asker[0]==="b"&&t.asker[1]!==m?t.asker:["b",(m+1)%3];
   frame(`<p class="who">${m<0?`${esc(nm(ask))} reads a sample answer. ${esc(me)}, is it right?`:`${esc(nm(ask))} asks ${MATES[m].n}. ${esc(me)}, listen for a mistake.`}</p><h2>${esc(q.q)}</h2>${fig(q.v)}<div class="claim">${m<0?"Sample answer":MATES[m].n}: “${esc(q.a[claim])}”</div><div class="opts" id="o"><button data-c="1">Agree</button><button data-c="0">Challenge it</button></div>${timer()}<div id="r" aria-live="polite"></div>`,m);
   const O=app.querySelector("#o");
   O.querySelectorAll("button").forEach(b=>b.onclick=()=>{const agree=b.dataset.c==="1";
