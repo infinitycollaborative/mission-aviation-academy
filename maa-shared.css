@@ -143,7 +143,7 @@ h3 { font-size: 1.1rem; color: var(--navy); }
 .maa-footer-legal {
   font-family: Arial, sans-serif;
   font-size: .75rem;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.72);
   line-height: 1.7;
   border-top: 1px solid rgba(255,255,255,.1);
   padding-top: 1.5rem;
@@ -247,4 +247,4 @@ h3 { font-size: 1.1rem; color: var(--navy); }
 .site-footer .footer-link:hover { color: var(--white); }
 .site-footer .footer-link-gold { color: var(--gold); font-weight: bold; }
 .site-footer .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.1); margin: 1.2rem 0; }
-.site-footer .footer-legal, .site-footer .footer-copyright, .site-footer .footer-salary-note { font-size: .72rem; color: rgba(255,255,255,.35); line-height: 1.6; margin-bottom: .5rem; }
+.site-footer .footer-legal, .site-footer .footer-copyright, .site-footer .footer-salary-note { font-size: .72rem; color: rgba(255,255,255,.72); line-height: 1.6; margin-bottom: .5rem; }

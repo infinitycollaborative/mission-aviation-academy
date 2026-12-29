@@ -9,7 +9,10 @@
   body>.page .body,body>.page .body>*{overflow:visible;}
 }
 @media screen and (min-width:1100px){
-  body>.page{zoom:1.25;}
+  body>.page{zoom:1.4;}
+}
+@media screen and (min-width:1100px) and (max-width:1180px){
+  body>.page{zoom:1.3;}
 }
 @media screen and (max-width:860px){
   body{background:#fff!important;padding:0!important;}
@@ -22,4 +25,13 @@
   .page .hr-block{text-align:left;}
   .page .hc>*,.page .header-content>*,.page .footer>*{min-width:0;max-width:100%;}
   .page table{table-layout:auto;}
+}
+/* The smallest labels: never under about 12px once the sheet is enlarged. */
+@media screen{
+  .page .sl,.page .sec-label,.page th,.page .tlsub,.page .bold,.page .sl2,.page .slabel,.page .ptag,.page .ptag2,.page .media-tag,.page .tpill,.page .lt td:first-child,
+  .page .status-active,.page .status-ready,.page .status-pending,.page .al,.page .alabel,.page .et,.page .ein-tag,.page .ql,.page .qr-label,
+  .page .fc,.page .fr,.page .footer-contact,.page .footer-right,.page .sub{font-size:9.5px;}
+  .page .et,.page .ein-tag,.page .ql,.page .qr-label,.page .fr,.page .footer-right{color:rgba(255,255,255,.85);}
+  .page .tlsub{color:#444;}
+  .page .cmd-strip,.page .rstrip,.page .cs{gap:14px;}
 }
