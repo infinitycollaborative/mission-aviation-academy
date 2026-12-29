@@ -80,7 +80,11 @@
   /* --- END SIGNUP FORM --- */
 
   .preorder { background: var(--white); }
-  .preorder .inner { max-width: 520px; }
+  .preorder .inner { max-width: 860px; }
+  .book-row { display: grid; grid-template-columns: 300px 1fr; gap: 2.5rem; align-items: center; }
+  .book-row > div { min-width: 0; overflow-wrap: anywhere; }
+  .book-row img { display: block; width: 100%; height: auto; }
+  @media (max-width: 700px) { .book-row { grid-template-columns: 1fr; gap: 1.5rem; } .book-row img { max-width: 300px; margin: 0 auto; } }
   .preorder .box { border: 1px solid #E2DCD0; padding: 2rem 1.8rem; background: var(--light); }
   @media (max-width: 480px) { .preorder .box { padding: 1.5rem 1.2rem; } }
 </style>
@@ -132,7 +136,9 @@
 
 <!-- BUY / ORDER -->
 <section class="preorder" id="buy">
-  <div class="inner">
+  <div class="inner book-row">
+    <img src="/images/ricky-on-amazon.jpg" alt="Front cover of Ricky the Explorer: Takes a Magic Flight, Book 1, by Ricardo Foster, for ages 6 to 11. Now available on Amazon for $19.99." width="800" height="1000" loading="lazy">
+    <div>
     <h2>Get your copy</h2>
     <p style="margin-bottom:1.6rem;">Order a single copy on Amazon or contact us for bulk, school, JROTC, and library orders.</p>
     <div class="box">
@@ -146,12 +152,15 @@
         &nbsp;·&nbsp; <a href="tel:8134458889" style="color:var(--sky);">(813) 445-8889</a>
       </p>
     </div>
+    </div>
   </div>
 </section>
 
 <!-- DETAILS -->
 <section class="details">
-  <div class="inner">
+  <div class="inner book-row">
+    <img src="/images/ricky-back-cover.jpg" alt="Back cover of Ricky the Explorer: Takes a Magic Flight, with the story summary, a note about the author and ISBN 979-8-9967339-0-3" width="1000" height="1294" loading="lazy">
+    <div>
     <h2>Book details</h2>
     <div class="details-grid">
       <div class="detail"><div class="detail-label">Ages</div><div class="detail-val">6–11</div></div>
@@ -162,6 +171,7 @@
       <div class="detail"><div class="detail-label">Publisher</div><div class="detail-val">Mission Aviation Academy</div></div>
     </div>
     <p style="margin-top:2rem;font-family:Arial,sans-serif;font-size:.88rem;">For bulk orders, school purchases, JROTC and library inquiries: <a href="mailto:admissions@missionaviationacademy.org" style="color:var(--sky);">admissions@missionaviationacademy.org</a></p>
+    </div>
   </div>
 </section>
 
