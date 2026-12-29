@@ -587,6 +587,20 @@ h2 {
   opacity: .7;
 }
 
+.rsvp-bg { scroll-margin-top: 60px; }
+.oh-form { background: var(--white); max-width: 480px; margin: 0 auto 1.6rem; padding: 1.4rem 1.5rem 1.7rem; text-align: left; position: relative; font-family: Arial, sans-serif; }
+.oh-form label { display: block; font-size: .85rem; font-weight: bold; color: var(--navy); margin: .9rem 0 .25rem; }
+.oh-form input, .oh-form select { width: 100%; font: inherit; font-size: 16px; color: var(--text); padding: .7rem .75rem; border: 1px solid #8b919b; border-radius: 4px; background: var(--white); }
+.oh-form .hint { display: block; font-size: .8rem; color: var(--mid); margin-top: .3rem; }
+.oh-form button { width: 100%; margin-top: 1.4rem; padding: 1rem; border: 0; background: var(--navy); color: var(--white); font: bold 1rem Arial, sans-serif; cursor: pointer; }
+.oh-form button:hover { background: #0a1a32; }
+.oh-form button:disabled { opacity: .6; cursor: default; }
+.oh-form .hp { position: absolute; left: -9999px; }
+.rsvp-inner .oh-form .form-status { margin: .7rem 0 0; font-size: .9rem; font-weight: bold; opacity: 1; }
+.rsvp-inner .oh-form .form-status.is-error { color: #a11515; }
+.rsvp-inner .rsvp-detail { font-size: .88rem; opacity: 1; margin-bottom: .6rem; }
+.rsvp-detail a { color: var(--navy); font-weight: bold; }
+
 /* ── PRICING NOTE ── */
 .pricing-note {
   background: var(--light);
@@ -710,6 +724,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var full = 'Saturday, ' + day + ', ' + d.getFullYear();
   document.getElementById('oh-day').textContent = 'Saturday, ' + day;
   document.getElementById('oh-rsvp').textContent = day;
+  // The RSVP form lists this Saturday and the next three.
+  document.addEventListener('DOMContentLoaded', function () {
+    var pick = document.getElementById('o-date');
+    pick.innerHTML = '';
+    for (var i = 0; i < 4; i++) {
+      var s = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7 * i);
+      pick.add(new Option('Saturday, ' + s.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })));
+    }
+  });
+  // Tell search engines about the next open house as a dated, free event.
+  var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var off = d.toLocaleString('en-US', { timeZoneName: 'short', timeZone: 'America/New_York' }).indexOf('EDT') > 0 ? '-04:00' : '-05:00';
+  var ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Event', name: 'Free Saturday aviation open house',
+    description: 'Meet the team, tour the hangar and the Tuskegee Airmen exhibit, and see drones, flight simulators and airplane building. Ages 6 and up. RSVP required.',
+    startDate: iso + 'T10:00:00' + off, endDate: iso + 'T14:00:00' + off,
+    eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    isAccessibleForFree: true, image: 'https://www.missionaviationacademy.org/images/open-house-flyer.jpg',
+    location: { '@type': 'Place', name: 'Tampa North Aero Park (X39)', address: { '@type': 'PostalAddress', streetAddress: '4639 Birdsong Blvd', addressLocality: 'Lutz', addressRegion: 'FL', postalCode: '33559', addressCountry: 'US' } },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://www.missionaviationacademy.org/saturday#rsvp' },
+    organizer: { '@type': 'Organization', name: 'Mission Aviation Academy', url: 'https://www.missionaviationacademy.org' }
+  });
+  document.head.appendChild(ld);
   var img = document.getElementById('oh-img');
   img.alt = img.alt.replace('every Saturday', full);
 
@@ -1015,18 +1054,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- RSVP -->
 <section class="rsvp-bg" id="rsvp">
   <div class="rsvp-inner">
-    <h2>Reserve Your Spot</h2>
+    <h2>Save your spot</h2>
     <p>
-      The open house is free, for up to 12 guests. Classes are $99 each. Most SUFS-eligible families pay $0.
+      The Saturday open house is free, 10am–2pm. Come by 10am for the guided tour. Room for 12 guests, all ages from 6.
     </p>
-    <div class="rsvp-options">
-      <a href="/enroll" class="rsvp-btn">Start Your Flight Path</a>
-      <a href="https://calendly.com/admissions-missionaviationacademy/new-meeting" class="rsvp-btn secondary" target="_blank" rel="noopener">Talk to Admissions</a>
-    </div>
-    <p class="rsvp-detail">Or call <strong>(833) FLY-STEM</strong> · 813-445-8889 · admissions@missionaviationacademy.org</p>
-    <p class="rsvp-detail" style="margin-top:1rem;">Want to help a student start? <a href="/support" style="color:var(--navy);font-weight:bold;">Sponsor a student</a></p>
+    <form class="oh-form" data-signup action="/api/lead" method="POST" data-done="/thanks-open-house"
+          data-alert="https://formspree.io/f/maeqejkp" data-alert-subject="Open house RSVP from the website">
+      <input type="hidden" name="form" value="open-house">
+      <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+      <label for="o-date">Which Saturday?</label>
+      <select id="o-date" name="visitDate" required><option>Next Saturday</option></select>
+      <label for="o-name">Your name</label>
+      <input id="o-name" name="name" type="text" autocomplete="name" required>
+      <span class="hint">For a visitor under 18, a parent or guardian fills this in.</span>
+      <label for="o-email">Email</label>
+      <input id="o-email" name="email" type="email" autocomplete="email" required>
+      <label for="o-phone">Phone</label>
+      <input id="o-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="o-party">How many people are coming?</label>
+      <select id="o-party" name="partySize" required>
+        <option value="">Select one</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option>
+      </select>
+      <label for="o-interest">What would you like to see?</label>
+      <select id="o-interest" name="interest">
+        <option>Not sure yet</option>
+        <option value="Youth Aircraft Factory">Building an airplane, ages 9 to 17</option>
+        <option>Drones</option>
+        <option>Learning to fly</option>
+        <option>AI and app building</option>
+        <option>Scholarships</option>
+      </select>
+      <button type="submit">Save my spot</button>
+      <p class="form-status" data-status role="status" aria-live="polite"></p>
+    </form>
+    <p class="rsvp-detail">Rather talk first? Call or text <a href="tel:8134458889">813-445-8889</a>, or <a href="https://calendly.com/admissions-missionaviationacademy/new-meeting" target="_blank" rel="noopener">book a call with Admissions</a>.</p>
+    <p class="rsvp-detail">Classes are $99 each, with <a href="/saturday#classes">times and sign-up here</a>. See our <a href="/privacy">privacy policy</a>.</p>
+    <p class="rsvp-detail">Want to help a student start? <a href="/support">Sponsor a student</a></p>
   </div>
 </section>
+<script>
+document.querySelector('.oh-form').addEventListener('submit', function () {
+  try { sessionStorage.setItem('open-house-day', document.getElementById('o-date').value); } catch (e) {}
+});
+</script>
+<script src="/signup.js" defer></script>
 
 <!-- FOOTER -->
 <footer>

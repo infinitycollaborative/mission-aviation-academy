@@ -62,7 +62,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "jobTitle": "Founder & CEO"
       },
       "areaServed": "Tampa Bay, FL",
-      "sameAs": ["https://infinityaeroclub.org"]
+      "sameAs": ["https://infinityaeroclub.org", "https://www.facebook.com/infinityaeroclub", "https://www.instagram.com/missionaviationacademy"]
     },
     {
       "@type": "WebSite",
@@ -296,6 +296,15 @@ footer a:hover{color:var(--gold);}
 .h-hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);color:var(--white);line-height:1.1;margin-bottom:1rem;}
 .h-hero h1 strong{color:var(--gold);font-weight:inherit;}
 .h-hero p{font-family:Arial,sans-serif;font-size:1rem;color:rgba(255,255,255,.85);max-width:44ch;margin-bottom:1.8rem;}
+.h-hero .h-next{border-left:4px solid var(--gold);padding-left:.9rem;font-size:.92rem;margin-bottom:1.4rem;}
+.h-next b{display:block;color:var(--gold);font-size:1.1rem;}
+.h-people{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin:1.6rem 0 1.4rem;}
+.h-people div{border-top:3px solid var(--gold);background:var(--light);padding:1.3rem 1.2rem;font-family:Arial,sans-serif;}
+.h-people b{display:block;color:var(--navy);font-size:1.1rem;line-height:1.3;}
+.h-people span{display:block;color:#11606d;font-weight:bold;font-size:.88rem;margin:.2rem 0 .6rem;}
+.h-people p{font-size:.9rem;color:var(--mid);line-height:1.5;}
+.h-asks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.2rem 2rem;font-family:Arial,sans-serif;}
+.h-asks a{display:block;padding:.75rem 0;border-bottom:1px solid #ddd6c6;color:#11606d;font-weight:bold;font-size:.95rem;}
 .h-hero img{width:100%;height:100%;min-height:440px;object-fit:cover;display:block;}
 .h-stats{background:var(--gold);}
 .h-stats ul{max-width:1080px;margin:0 auto;padding:1.3rem 1.5rem;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;font-family:Arial,sans-serif;color:var(--navy);}
@@ -328,6 +337,7 @@ footer a:hover{color:var(--gold);}
  .h-hero img{min-height:0;height:auto;order:-1;aspect-ratio:4/3;}
  .h-hero-in img{order:-1;}
  .h-stats ul{grid-template-columns:1fr 1fr;}
+ .h-people,.h-asks{grid-template-columns:minmax(0,1fr);}
  .h-split{gap:1.6rem;}
  .h-book{grid-template-columns:96px 1fr;gap:1rem;padding:1.2rem;}
  .h-book img{width:96px;}
@@ -353,9 +363,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="h-hero-text">
       <h1>It's ALL About<br><strong>The Kids.</strong></h1>
       <p>Hands-on aviation, drones and STEM for youth, veterans and families in Tampa Bay. Real aircraft, FAA credentials, and scholarships that help pay for it.</p>
+      <p class="h-next"><b id="next-oh">Free open house every Saturday</b>10am–2pm, Tampa North Aero Park. Save a spot in one minute.</p>
       <div class="hero-ctas">
-        <a href="/youth-aircraft-factory#save-a-seat" class="btn btn-gold" data-until="2027-01-09T12:00:00-05:00">Start Your Flight Path</a>
-        <a href="/saturday#rsvp" class="btn btn-gold" data-from="2027-01-09T12:00:00-05:00" hidden>Start Your Flight Path</a>
+        <a href="/saturday#rsvp" class="btn btn-gold">Start Your Flight Path</a>
         <a href="/support" class="btn btn-ghost">Sponsor a Student</a>
       </div>
     </div>
@@ -428,6 +438,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- STUDENT PROOF: people and words already published on /join, /career and /stories -->
+<section style="padding-bottom:3rem;">
+  <div class="inner">
+    <h2>They started here.</h2>
+    <div class="h-people">
+      <div><b>Tyson Mickie</b><span>Airline pilot</span><p>"I would not be anywhere near where I am today without Infinity Aero Club."</p></div>
+      <div><b>Earl Johnson</b><span>Aerospace engineer and drone instructor</span><p>Came as a volunteer, earned his FAA drone certificate and started a drone company. He still teaches here.</p></div>
+      <div><b>Tevin Brown</b><span>First solo flight</span><p>"Even when the approach is messy, you can always go around."</p></div>
+    </div>
+    <p class="h-note" style="margin-bottom:1.3rem;"><strong>22 of 23</strong> of our Part 107 students passed the FAA drone test on the first try. <a href="/stories#numbers">What's behind our numbers</a></p>
+    <a href="/stories" class="btn btn-navy">Read their stories</a>
+  </div>
+</section>
+
 <!-- RED TAIL -->
 <section class="h-dark">
   <div class="inner h-split">
@@ -477,6 +501,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/support" class="btn btn-navy">Sponsor a Student</a>
       <a href="/partners" class="btn btn-line">Partner with us</a>
     </div>
+  </div>
+</section>
+
+<!-- COMMON SEARCHES -->
+<section style="padding-top:3rem;padding-bottom:3rem;">
+  <div class="inner">
+    <h2>What families ask us</h2>
+    <ul class="h-asks">
+      <li><a href="/build-an-airplane-teens-tampa">Can my teen help build a real airplane?</a></li>
+      <li><a href="/step-up-for-students-aviation">Can Step Up For Students pay for aviation classes?</a></li>
+      <li><a href="/part-107-class-tampa">Where can I take a Part 107 drone class in Tampa?</a></li>
+      <li><a href="/aviation-scholarships-tampa-bay">What aviation scholarships are there in Tampa Bay?</a></li>
+    </ul>
   </div>
 </section>
 
@@ -606,6 +643,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>
+// Name the next open house Saturday; it moves to the next week at 2 PM Eastern, like /saturday.
+(function () {
+  var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  var add = (6 - d.getDay() + 7) % 7;
+  if (add === 0 && d.getHours() >= 14) add = 7;
+  d.setDate(d.getDate() + add);
+  document.getElementById('next-oh').textContent = 'Free open house Saturday, ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+})();
 // Dated content, Eastern time: data-until hides after that moment, data-from shows from it.
 (function () {
   var now = Date.now();

@@ -90,6 +90,20 @@ const FORMS = {
     closesAt: "2027-02-01T00:00:00-05:00",
     closedMessage: "Sign-ups for this class have closed. Please join the waitlist on the Youth Aircraft Factory page or call 813-445-8889.",
   },
+  // A visit to the free Saturday open house, any week. The adult is the contact.
+  // Someone coming for the Youth Aircraft Factory on an info session date also
+  // gets that session's tag, so its confirmation email and staff alert still run.
+  "open-house": {
+    tags: ["open-house-rsvp", "website-signup"],
+    source: "Website — Saturday Open House",
+    redirect: "/thanks-open-house",
+    note: "Free Saturday open house RSVP",
+    noteFields: { "Saturday": "visitDate", "People coming": "partySize", "Interested in": "interest" },
+    sessionFor: {
+      "Saturday, January 2, 2027": "yaf-info-session",
+      "Saturday, January 9, 2027": "yaf-info-session-jan-9",
+    },
+  },
   // Used once the class is full or sign-ups close. No payment is taken.
   "yaf-waitlist": {
     tags: ["yaf-waitlist", "website-signup"],
@@ -190,6 +204,8 @@ module.exports = async (req, res) => {
   // without requiring custom field IDs to be configured first.
   const tags = [...form.tags];
   if (form.newsTags && body.news === "yes") tags.push(...form.newsTags);
+  const session = body.interest === "Youth Aircraft Factory" && FORMS[form.sessionFor?.[body.visitDate]];
+  if (session && Date.now() <= Date.parse(session.closesAt)) tags.push(session.tags[0]);
   if (body.role)    tags.push(`role-${slug(body.role)}`);
   if (body.ageBand) tags.push(`age-${slug(body.ageBand)}`);
   if (body.grade)   tags.push(`grade-${slug(body.grade)}`);

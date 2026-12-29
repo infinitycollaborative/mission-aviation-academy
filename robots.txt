@@ -10,6 +10,7 @@ Disallow: /thanks-aerospace
 Disallow: /thanks-tpa
 Disallow: /thanks-yaf-waitlist
 Disallow: /thanks-info-session
+Disallow: /thanks-open-house
 Disallow: /remember
 Disallow: /catalog
 
