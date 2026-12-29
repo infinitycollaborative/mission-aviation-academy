@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Teens Build an Airplane in Wesley Chapel, Tampa | Ages 9–17</title>
-<meta name="description" content="Youth Aircraft Factory at Mission Aviation Academy, Wesley Chapel, FL. Ages 9–17. Build a drone, build an airplane, learn from aviation history’s greatest designers. Free info session Jan 2 · Class starts Jan 16, 2027, with orientation Jan 16 and 23.">
+<meta name="description" content="Youth Aircraft Factory at Mission Aviation Academy, Wesley Chapel, FL. Ages 9–17. Build a drone, build an airplane, learn from aviation history’s greatest designers. Free info sessions Jan 2 and 9 · Class starts Jan 16, 2027, with orientation Jan 16, 23 and 30.">
 
 <link rel="canonical" href="https://www.missionaviationacademy.org/youth-aircraft-factory">
 
@@ -13,11 +13,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.missionaviationacademy.org/youth-aircraft-factory">
 <meta property="og:title" content="Youth Aircraft Factory — Build a Plane | Mission Aviation Academy">
-<meta property="og:description" content="Ages 9–17 build a drone and an airplane at Tampa North Aero Park (X39). 12 Saturdays · 48 hours hands-on · 16 students max. Free info session Jan 2. Class starts Jan 16, 2027.">
+<meta property="og:description" content="Ages 9–17 build a drone and an airplane at Tampa North Aero Park (X39). 12 Saturdays · 48 hours hands-on · 16 students max. Free info sessions Jan 2 and 9. Class starts Jan 16, 2027.">
 <meta property="og:image" content="https://www.missionaviationacademy.org/images/yaf-riveting.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Youth Aircraft Factory — Build a Plane">
-<meta name="twitter:description" content="Ages 9–17 build a drone and an airplane at X39 · 12 Saturdays · Free info session Jan 2 · Class starts Jan 16, 2027">
+<meta name="twitter:description" content="Ages 9–17 build a drone and an airplane at X39 · 12 Saturdays · Free info sessions Jan 2 and 9 · Class starts Jan 16, 2027">
 <meta name="twitter:image" content="https://www.missionaviationacademy.org/images/yaf-riveting.jpg">
 
 <!-- Schema.org structured data -->
@@ -113,7 +113,9 @@ h1 span{color:var(--gold);display:block;}
 .sessions-inner .section-label{color:var(--gold);}
 .sessions-inner .section-title{color:#fff;}
 .sessions-inner .section-sub{color:rgba(255,255,255,.8);margin:0 auto 48px;}
-.session-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:800px;margin:0 auto 40px;}
+.session-cards>*{flex:0 1 253px;}
+@media(max-width:640px){.session-cards>*{flex-basis:100%;}}
+.session-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:800px;margin:0 auto 40px;}
 .session-card{background:rgba(255,255,255,0.07);border:1px solid rgba(201,162,39,0.3);border-radius:12px;padding:28px 24px;}
 .sc-label{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
 .sc-date{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;}
@@ -220,8 +222,7 @@ footer strong{color:var(--gold);}
     <div class="hero-btns">
       <a href="/yaf-register" class="btn-primary" data-yaf="open">Register Online →</a>
       <a href="#waitlist" class="btn-primary" data-yaf="waitlist" hidden>Join the Waitlist ↓</a>
-      <a href="#save-a-seat" class="btn-secondary" data-until="2027-01-02T12:00:00-05:00">Free Info Session, Jan 2 ↓</a>
-      <a href="/saturday#rsvp" class="btn-secondary" data-from="2027-01-02T12:00:00-05:00" data-until="2027-01-09T14:00:00-05:00" hidden>Visit the Jan 9 Open House →</a>
+      <a href="#save-a-seat" class="btn-secondary" data-until="2027-01-09T12:00:00-05:00">Free Info Session, Jan <span data-until="2027-01-02T12:00:00-05:00">2 and </span>9 ↓</a>
     </div>
     <div class="hero-stats">
       <div class="hstat"><div class="hstat-num">12</div><div class="hstat-label">Saturdays</div></div>
@@ -236,10 +237,10 @@ footer strong{color:var(--gold);}
 </div>
 
 <!-- ALERT -->
-<div class="alert" data-until="2027-01-02T12:00:00-05:00">
+<div class="alert" data-until="2027-01-09T12:00:00-05:00">
   <div class="alert-inner">
     <div>
-      <strong>Open House and Free Info Session — Saturday, Jan 2, 10am–12pm.</strong>
+      <strong>Open House and Free Info Session — Saturday, Jan <span data-until="2027-01-02T12:00:00-05:00">2 and </span>9, 10am–12pm.</strong>
       <span>See the shop, meet the team and fly a simulator.</span>
     </div>
     <a href="#save-a-seat">Save a Seat</a>
@@ -274,7 +275,7 @@ footer strong{color:var(--gold);}
 <div class="sessions-bg" id="info-sessions">
 <div class="sessions-inner">
   <div class="section-label">Spring 2027</div>
-  <div class="section-title">Start Here — Free Info Session</div>
+  <div class="section-title">Start Here — Free Info Sessions</div>
   <div class="section-sub">Bring your student and your questions.</div>
   <div class="session-cards">
     <div class="session-card" data-date="2027-01-02">
@@ -282,6 +283,12 @@ footer strong{color:var(--gold);}
       <div class="sc-date">Jan 2</div>
       <div class="sc-day">Saturday · 10am–12pm</div>
       <div class="sc-what">See the Savannah SR and learn how SUFS scholarships work.</div>
+    </div>
+    <div class="session-card" data-date="2027-01-09">
+      <div class="sc-label">Info Session · Free</div>
+      <div class="sc-date">Jan 9</div>
+      <div class="sc-day">Saturday · 10am–12pm</div>
+      <div class="sc-what">Missed January 2? Same visit, one week before class starts.</div>
     </div>
     <div class="session-card orient">
       <div class="sc-label">Class Starts</div>
@@ -293,15 +300,25 @@ footer strong{color:var(--gold);}
       <div class="sc-label">Class Continues</div>
       <div class="sc-date">Jan 23</div>
       <div class="sc-day">Orientation 9–10am<br>Class 10am–2pm</div>
-      <div class="sc-what">Can&rsquo;t start on the 16th? New students can join through January 30, if seats are left.</div>
+      <div class="sc-what">New students can start this day, if seats are left.</div>
+    </div>
+    <div class="session-card orient">
+      <div class="sc-label">Last Day to Join</div>
+      <div class="sc-date">Jan 30</div>
+      <div class="sc-day">Orientation 9–10am<br>Class 10am–2pm</div>
+      <div class="sc-what">Last start date for new students, if seats are left.</div>
     </div>
   </div>
-  <div class="seat-box" id="save-a-seat" data-until="2027-01-02T12:00:00-05:00">
-    <h3>Save a seat for January 2</h3>
+  <div class="seat-box" id="save-a-seat" data-until="2027-01-09T12:00:00-05:00">
+    <h3>Save a seat for an info session</h3>
     <p>Saturday, 10am–12pm at Tampa North Aero Park. A parent or guardian fills this in.</p>
     <form data-signup action="/api/lead" method="POST">
-      <input type="hidden" name="form" value="yaf-info-session">
       <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+      <label for="s-date">Which Saturday?</label>
+      <select id="s-date" name="form" required>
+        <option value="yaf-info-session" data-until="2027-01-02T12:00:00-05:00">January 2, 10am–12pm</option>
+        <option value="yaf-info-session-jan-9">January 9, 10am–12pm</option>
+      </select>
       <label for="s-name">Parent or guardian name</label>
       <input id="s-name" name="name" type="text" autocomplete="name" required>
       <label for="s-email">Email</label>
@@ -375,7 +392,7 @@ footer strong{color:var(--gold);}
       <div>
         <div class="fact-label">Schedule</div>
         <div class="fact-val">Saturdays 10am–2pm</div>
-        <div class="fact-sub">Jan 16 – Apr 10, 2027<br/>12 sessions · 48 hours total<br/>Orientation Jan 16 and 23, 9–10am<br/>Friday open lab 1–5pm</div>
+        <div class="fact-sub">Jan 16 – Apr 10, 2027<br/>12 sessions · 48 hours total<br/>Orientation Jan 16, 23 and 30, 9–10am<br/>Friday open lab 1–5pm</div>
       </div>
     </div>
     <div class="fact">
@@ -476,7 +493,7 @@ footer strong{color:var(--gold);}
 <!-- BOTTOM CTA -->
 <div class="bottom-cta">
   <h2>Ready to Build Something?</h2>
-  <p data-yaf="open"><span data-until="2027-01-02T12:00:00-05:00">Free info session Jan 2, 10am–12pm. </span>Class starts Jan 16. 16 seats. Join by Jan 30.</p>
+  <p data-yaf="open"><span data-until="2027-01-09T12:00:00-05:00">Free info session Jan <span data-until="2027-01-02T12:00:00-05:00">2 and </span>9, 10am–12pm. </span>Class starts Jan 16. 16 seats. Join by Jan 30.</p>
   <p data-yaf="waitlist" hidden>This class is closed. Join the waitlist for the next open seat.</p>
   <a class="big" href="/yaf-register" data-yaf="open">Register Online →</a>
   <a class="big" href="#waitlist" data-yaf="waitlist" hidden>Join the Waitlist →</a>
@@ -511,6 +528,7 @@ footer strong{color:var(--gold);}
   document.querySelectorAll('[data-until],[data-from]').forEach(function (el) {
     var until = el.getAttribute('data-until'), from = el.getAttribute('data-from');
     el.hidden = (until && now >= Date.parse(until)) || (from && now < Date.parse(from)) || false;
+    if (el.hidden && el.tagName === 'OPTION') el.remove();
   });
 })();
 </script>

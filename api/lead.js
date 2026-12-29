@@ -100,7 +100,16 @@ const FORMS = {
     // Its tag emails the family the January 2 details, so stop taking
     // requests once the session is over (noon, Eastern time).
     closesAt: "2027-01-02T12:00:00-05:00",
-    closedMessage: "The January 2 info session has ended. Please call 813-445-8889 and we'll tell you about the next one.",
+    closedMessage: "The January 2 info session has ended. Please choose January 9 or call 813-445-8889.",
+  },
+  "yaf-info-session-jan-9": {
+    tags: ["yaf-info-session-2027-01-09", "website-signup"],
+    source: "Website — YAF Info Session, Jan 9, 2027",
+    redirect: "/thanks-info-session",
+    note: "YAF free info session — Saturday, January 9, 2027, 10am–12pm",
+    noteFields: { "Student age group": "studentAges", "People coming": "partySize" },
+    closesAt: "2027-01-09T12:00:00-05:00",
+    closedMessage: "The January 9 info session has ended. Class starts January 16. Please call 813-445-8889 with any questions.",
   },
 };
 
