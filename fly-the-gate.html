@@ -53,7 +53,7 @@ const W={1:29,2:9,3:4,4:3,5:3,6:3,7:3,8:3,9:3};
 let tmode=false;document.querySelector("#tm").onchange=e=>{tmode=e.target.checked;document.body.classList.toggle("text",tmode)};
 let miss=[];try{miss=JSON.parse(localStorage.getItem("maaTFmiss")||"[]")}catch(e){}
 function mb(){$("#mb").textContent=miss.length?`Re-fly my missed gates (${miss.length})`:"Re-fly my missed gates (none yet)";$("#mb").disabled=!miss.length}mb();
-let R;try{R=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:true})}catch(e){$("#menu .stack").innerHTML="<p>This game needs 3D, and this browser can't show it. Try <a href='/drone-bowl' style='color:var(--gold)'>Drone Bowl</a> instead.</p>"}
+let R;try{R=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:true})}catch(e){R={setPixelRatio(){},setSize(){},render(){}};const c=$("#tm");c.checked=true;c.disabled=true;c.onchange({target:c});c.parentNode.lastChild.textContent=" Text mode is on, because this browser can't show 3D"}
 if(R){R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
 const S=new THREE.Scene();S.fog=new THREE.Fog(0x3a3f78,150,470);const cam=new THREE.PerspectiveCamera(62,1,.5,1200);
 function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?72:58;cam.updateProjectionMatrix()}addEventListener("resize",size);size();

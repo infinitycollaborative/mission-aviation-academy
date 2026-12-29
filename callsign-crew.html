@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Callsign Crew: Part 107 study group</title>
-<meta name="description" content="Callsign Crew is a free Part 107 study group game with three scripted AI players. 20 to 50 drone test practice questions a round, each one explained. Mission Aviation Academy, Wesley Chapel, FL.">
+<meta name="description" content="Callsign Crew is a free Part 107 study group game where you pick three of six scripted AI players. 20 to 50 drone test practice questions a round, each one explained. Mission Aviation Academy, Wesley Chapel, FL.">
 <link rel="canonical" href="https://www.missionaviationacademy.org/callsign-crew">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="/maa-nav.js"></script>
@@ -37,6 +37,7 @@ input[type=text],select{width:100%;min-height:48px;font-size:17px;padding:8px 12
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mate{text-align:center}.mate svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
 .mate b{font-size:18px}.mate span{display:block;font-size:14px;line-height:1.3;color:#c6d5ea}
+.six .mate{background:var(--deep);color:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 6px 12px;text-align:center;align-self:stretch}.six .mate[aria-pressed=true]{border-color:var(--gold);background:#12335c}.six .mate[aria-pressed=false] svg{opacity:.6}.six .mate svg{max-width:110px}button.go:disabled{opacity:.6}
 .mate.on svg{animation:hov 1.6s ease-in-out infinite}@keyframes hov{50%{transform:translateY(-6px)}}
 .ai{display:inline-block!important;font-size:13px!important;font-weight:700;color:#1a1503!important;background:var(--gold);border-radius:5px;padding:0 6px;margin-inline-start:5px}
 .play{display:grid;gap:16px}
@@ -70,7 +71,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
 <main id="app"></main>
 <footer>
 <p><a href="/drone" style="color:#fff">Back to drone training</a></p>
-<p>The three AI players are scripted. They don't think, look things up or learn from you. Each question and explanation was written ahead of time and checked against FAA rules and handbooks. These are practice questions, not the real test questions.</p>
+<p>The AI players are scripted. They don't think, look things up or learn from you. Each question and explanation was written ahead of time and checked against FAA rules and handbooks. These are practice questions, not the real test questions.</p>
 <p>Nothing you enter leaves this device. Chart symbols here are drawings for practice. Always use the current FAA chart and rules before you fly.</p>
 <p>Infinity Aero Club Tampa Bay, Inc. · 501(c)(3) Nonprofit · EIN 85-1110607 · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</p>
 </footer>
@@ -132,10 +133,15 @@ const BANK=[
 ];
 const UN=["","Regulations","Airspace and charts","Weather reports","Weather effects","Loading and performance","Radio","Airport operations","Decisions and people","Emergencies and maintenance"];
 const AREAS=[["Regulations",[1],48],["Airspace and charts",[2],20],["Weather",[3,4],5],["Loading and performance",[5],2],["Operations",[6,7,8,9],25]];
-const MATES=[
+const CREW=[
  {n:"Maverick",c:"#c2542d",t:"Answers fast, falls for traps",s:()=>.58,oops:["I jumped on “%”. It sounded right.","“%” got me. I didn't finish reading the question."]},
  {n:"Goose",c:"#1e9a72",t:"Reads charts and weather",s:u=>u>1&&u<5?.92:.74,oops:["I went with “%”. Good thing we're practicing.","My answer was “%”. I see the difference now."]},
- {n:"Iceman",c:"#2f7fd1",t:"Knows the rules cold",s:u=>u===1?.92:.74,oops:["I picked “%”. That's not my best page.","I said “%”. I'd better reread that one."]}];
+ {n:"Iceman",c:"#2f7fd1",t:"Knows the rules cold",s:u=>u===1?.92:.74,oops:["I picked “%”. That's not my best page.","I said “%”. I'd better reread that one."]},
+ {n:"Rooster",c:"#7a52b8",t:"Good at loading and performance",s:u=>u===5?.92:.74,oops:["I worked it out as “%”. I'll run the numbers again.","I had “%”. I skipped a step."]},
+ {n:"Hangman",c:"#8f6410",t:"Good at radio and airports",s:u=>u===6||u===7?.92:.74,oops:["I called it “%”. Not quite.","I was sure it was “%”. Glad we checked."]},
+ {n:"Phoenix",c:"#b8326f",t:"Good at decisions and emergencies",s:u=>u>7?.92:.74,oops:["I said “%”. Now I know why it's wrong.","“%” was my pick. I'll slow down next time."]}];
+let MATES=CREW.slice(0,3);
+const seat=c=>{c=[...new Set(Array.isArray(c)?c:[])].filter(i=>CREW[i]);MATES=(c.length===3?c:[0,1,2]).map(i=>CREW[i])};
 const MIN=20,MAX=50;
 const app=document.getElementById("app");
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -143,7 +149,7 @@ const rnd=n=>Math.floor(Math.random()*n);
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("maaSG."+ED.key+"."+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("maaSG."+ED.key+"."+k,JSON.stringify(v))}catch(e){}}};
 const byId=Object.fromEntries(BANK.map(q=>[q.id,q]));
-let stats=store.get("stats",{}),cfg=Object.assign({names:["Pilot 1"],n:20,area:-1,hide:false,time:false},store.get("cfg",{})),S=null,tick=0;
+let stats=store.get("stats",{}),cfg=Object.assign({names:["Pilot 1"],n:20,area:-1,hide:false,time:false,crew:[0,1,2]},store.get("cfg",{})),S=null,tick=0;
 
 /* pictures */
 const face=(m,mood)=>`<svg viewBox="0 0 120 96" aria-hidden="true"><g stroke="#cfdcf0" stroke-width="4" stroke-linecap="round"><path d="M34 44 16 26M86 44l18-18"/></g><ellipse cx="16" cy="22" rx="16" ry="4" fill="#e9f0fb"/><ellipse cx="104" cy="22" rx="16" ry="4" fill="#e9f0fb"/><circle cx="16" cy="26" r="4" fill="${m.c}"/><circle cx="104" cy="26" r="4" fill="${m.c}"/><rect x="26" y="30" width="68" height="50" rx="20" fill="${m.c}"/><rect x="34" y="38" width="52" height="28" rx="13" fill="#0a1830"/><circle cx="49" cy="51" r="5" fill="#fff"/><circle cx="71" cy="51" r="5" fill="#fff"/>${mood==="oops"?'<path d="M52 62q8-5 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>':'<path d="M52 59q8 6 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'}<path d="M42 82v6M78 82v6M34 90h16M70 90h16" stroke="#cfdcf0" stroke-width="4" stroke-linecap="round"/></svg>`;
@@ -173,11 +179,11 @@ function choose(n,area){
 const missed=()=>BANK.filter(q=>rank(q)===1).length;
 
 function home(){
- clearInterval(tick);S=null;const saved=store.get("round",null),seen=BANK.filter(q=>stats[q.id]).length,mi=missed();
+ clearInterval(tick);S=null;seat(cfg.crew);cfg.crew=MATES.map(m=>CREW.indexOf(m));const saved=store.get("round",null),seen=BANK.filter(q=>stats[q.id]).length,mi=missed();
  const big=AREAS.map((a,i)=>[i,BANK.filter(q=>a[1].includes(q.u)).length]).filter(a=>a[1]>=MIN);
- app.innerHTML=`<div class="set"><section><h1>Callsign Crew</h1><p class="lite" style="margin:12px 0 22px">A Part 107 study group. You and three AI players ask each other questions, catch each other's mistakes and talk through why. ${esc(ED.intro)}</p><div class="crew">${MATES.map(m=>`<div class="mate on">${face(m)}<b>${m.n}</b><span class="ai">AI</span><span>${m.t}</span></div>`).join("")}</div></section>
+ app.innerHTML=`<div class="set"><section><h1>Callsign Crew</h1><p class="lite" style="margin:12px 0 22px">A Part 107 study group. Pick three AI players, and you make four. You ask each other questions, catch each other's mistakes and talk through why. ${esc(ED.intro)}</p><h2 id="cl">Pick your crew</h2><p class="lite small" id="cs" aria-live="polite" style="margin:6px 0 12px"></p><div class="crew six" role="group" aria-labelledby="cl">${CREW.map((m,i)=>`<button class="mate" data-m="${i}">${face(m)}<b>${m.n}</b><span class="ai">AI</span><span>${m.t}</span></button>`).join("")}</div></section>
  <section class="card">${saved?`<button class="go" id="resume" style="width:100%">Pick up where you left off, question ${saved.i+1} of ${saved.list.length}</button><hr style="border:0;border-top:1px solid #d5deeb;margin:18px 0">`:""}
- <h2>Who's studying?</h2><p class="small dim" style="margin:6px 0 10px">Up to four people can share this device and take turns.</p>
+ <h2>Who's studying?</h2><p class="small dim" style="margin:6px 0 10px">Just you, or up to four people sharing this device and taking turns.</p>
  <div class="names" id="names"></div><div class="row" style="margin-top:10px"><button id="add">Add a person</button><button id="del">Remove one</button></div>
  <label id="ln">Questions this round</label><div class="row" role="group" aria-labelledby="ln">${[20,30,40,50].map(n=>`<button data-n="${n}" aria-pressed="${cfg.n===n}">${n}</button>`).join("")}</div>
  ${big.length>1||mi>=5?`<label for="area">What to practice</label><select id="area"><option value="-1">A mix, weighted like the FAA test</option>${mi>=5?`<option value="-2">Questions I missed (${mi})</option>`:""}${big.map(([i,c])=>`<option value="${i}">${AREAS[i][0]} (${c})</option>`).join("")}</select>`:""}
@@ -188,17 +194,21 @@ function home(){
  const names=()=>{app.querySelector("#names").innerHTML=cfg.names.map((n,i)=>`<input type="text" id="p${i}" maxlength="14" autocomplete="off" aria-label="Name of person ${i+1}" value="${esc(n)}">`).join("");cfg.names.forEach((_,i)=>app.querySelector("#p"+i).oninput=e=>{cfg.names[i]=e.target.value;store.set("cfg",cfg)})};names();
  app.querySelector("#add").onclick=()=>{if(cfg.names.length<4){cfg.names.push("Pilot "+(cfg.names.length+1));names()}};
  app.querySelector("#del").onclick=()=>{if(cfg.names.length>1){cfg.names.pop();names()}};
+ const crew=()=>{const c=cfg.crew,left=3-c.length;app.querySelectorAll("[data-m]").forEach(b=>{const on=c.includes(+b.dataset.m);b.setAttribute("aria-pressed",on);b.classList.toggle("on",on)});
+  app.querySelector("#cs").textContent=left?`Pick ${left} more.`:`Your crew: ${CREW[c[0]].n}, ${CREW[c[1]].n} and ${CREW[c[2]].n}. Tap another to swap.`;
+  const s=app.querySelector("#start");s.disabled=left>0;s.textContent=left?`Pick ${left} more for your crew`:"Start the round"};
+ app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const i=+b.dataset.m,c=cfg.crew;if(c.includes(i))cfg.crew=c.filter(x=>x!==i);else{c.push(i);if(c.length>3)c.shift()}if(cfg.crew.length===3)store.set("cfg",cfg);crew()});crew();
  const press=(k,f)=>app.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{f(+b.dataset[k]);app.querySelectorAll(`[data-${k}]`).forEach(x=>x.setAttribute("aria-pressed",x===b));store.set("cfg",cfg)});
  press("n",v=>cfg.n=v);press("h",v=>cfg.hide=!!v);press("t",v=>cfg.time=!!v);
  app.querySelector("#start").onclick=()=>{const a=app.querySelector("#area");begin(cfg.n,a?+a.value:-1)};
- const r=app.querySelector("#resume");if(r)r.onclick=()=>{S=saved;turn()};
+ const r=app.querySelector("#resume");if(r)r.onclick=()=>{S=saved;seat(S.crew);turn()};
  const w=app.querySelector("#wipe");if(w)w.onclick=()=>{if(w.textContent==="Start over"){w.textContent="Tap again to erase your progress";return}stats={};store.set("stats",stats);store.set("round",null);home()}}
 
 /* a round: they ask you, you ask them, or you catch a mistake */
 const WAYS=["ask","ask","catch","ask","pick","ask","catch"];
 function begin(n,area){
- n=Math.min(MAX,Math.max(MIN,n|0));const qs=choose(n,area),names=cfg.names.map((x,i)=>x.trim()||"Pilot "+(i+1));
- S={i:0,area,people:names.map(x=>({n:x,r:0,a:0})),bots:MATES.map(()=>({r:0,a:0})),log:[],
+ seat(cfg.crew);n=Math.min(MAX,Math.max(MIN,n|0));const qs=choose(n,area),names=cfg.names.map((x,i)=>x.trim()||"Pilot "+(i+1));
+ S={i:0,area,crew:MATES.map(m=>CREW.indexOf(m)),people:names.map(x=>({n:x,r:0,a:0})),bots:MATES.map(()=>({r:0,a:0})),log:[],
  list:qs.map((q,i)=>({id:q.id,way:WAYS[Math.floor(i/names.length)%WAYS.length],who:i%names.length}))};
  S.list.forEach((t,i)=>{const others=MATES.map((m,k)=>["b",k]).concat(names.map((_,k)=>["p",k]).filter(p=>p[1]!==t.who));t.asker=others[i%others.length];t.mate=(i+1+rnd(2))%3;if(t.asker[0]==="b"&&t.asker[1]===t.mate)t.mate=(t.mate+1)%3});
  store.set("cfg",cfg);turn()}
@@ -267,7 +277,7 @@ function finish(){
  <h2>${miss.length?"Talk these through again":"No misses this round"}</h2>${miss.map(l=>{const q=byId[l.id];return`<div class="miss"><b>${esc(q.q)}</b><p>${esc(q.a[0])}</p><p class="small dim">${esc(q.w)} ${esc(q.s)}${solo?"":". Missed by "+esc(P[l.who].n)}</p></div>`}).join("")}</section></div>`;
  app.querySelector("#re").onclick=home;scrollTo(0,0)}
 home();
-if(/^#test$/.test(location.hash))window.__sg={BANK,choose,get S(){return S},begin,get stats(){return stats},cfg};
+if(/^#test$/.test(location.hash))window.__sg={BANK,choose,get S(){return S},CREW,get MATES(){return MATES},begin,get stats(){return stats},cfg};
 }
 </script>
 </body>
