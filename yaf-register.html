@@ -7,7 +7,7 @@
 <meta property="og:image" content="https://www.missionaviationacademy.org/images/share-maa.jpg">
 <meta property="og:title" content="YAF Wings of History — Student Registration | Mission Aviation Academy">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Register your student for the Youth Aircraft Factory Wings of History program. Ages 9–17, Saturdays 10am–2pm, Jan 16 – Apr 10, 2027. Orientation Jan 16, 23 and 30, 9–10am. $1,100 registration and tuition, student kit separate. SUFS accepted.">
+<meta name="description" content="Register your student for the Youth Aircraft Factory Wings of History program. Ages 9–17, Saturdays 10am–2pm, Jan 16 – Apr 10, 2027. Orientation Jan 16, 9–10am. $1,100 registration and tuition, student kit separate. SUFS accepted.">
 <link rel="canonical" href="https://www.missionaviationacademy.org/yaf-register">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="/maa-nav.js"></script>
@@ -783,7 +783,7 @@
   <div class="submit-wrap">
     <div class="submit-info">
       <h3>Ready to secure your student's spot?</h3>
-      <p>After submitting, you'll receive a confirmation email within 24 hours.<br>Orientation is 9&ndash;10am on Jan 16, 23 and 30, before class. Bring payment Jan 16, 2027, or the day you start. &bull; (813) 445-8889</p>
+      <p>After submitting, you'll receive a confirmation email within 24 hours.<br>Orientation for all students is Jan 16, 9&ndash;10am, before class. Starting later? Come to the make-up orientation at 9am on Jan 23 or 30. Bring payment Jan 16, 2027, or the day you start. &bull; (813) 445-8889</p>
     </div>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
       <button type="button" class="btn-print" onclick="window.print()">&#128438; Print Form</button>
@@ -914,7 +914,7 @@
       const banner = document.createElement('div');
       banner.setAttribute('role', 'status');
       banner.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#00897b;color:white;text-align:center;padding:16px;font-weight:700;font-size:15px;z-index:9999;';
-      banner.textContent = '✓ Registration received! Check your email within 24 hours. ' + (Date.now() < Date.parse('2027-01-16T14:00:00-05:00') ? 'See you Saturday, Jan 16, at 9am for orientation, then class at 10am!' : (Date.now() < Date.parse('2027-01-23T10:00:00-05:00') ? 'See you Saturday, Jan 23, at 9am for orientation, then class at 10am!' : 'See you Saturday, Jan 30, at 9am for orientation, then class at 10am!'));
+      banner.textContent = '✓ Registration received! Check your email within 24 hours. ' + (Date.now() < Date.parse('2027-01-16T14:00:00-05:00') ? 'See you Saturday, Jan 16, at 9am for orientation, then class at 10am!' : (Date.now() < Date.parse('2027-01-23T10:00:00-05:00') ? 'See you Saturday, Jan 23, at 9am for make-up orientation, then class at 10am!' : 'See you Saturday, Jan 30, at 9am for make-up orientation, then class at 10am!'));
       document.body.prepend(banner);
     } catch (err) {
       btn.textContent = 'Submit Registration →';
