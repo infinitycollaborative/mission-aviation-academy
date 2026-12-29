@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TPA Career Connection — Day 2 Quiz</title>
 <meta name="description" content="TPA Career Connection Day 2 Quiz — 20 questions covering TPA Operations, Your Aviation Blueprint, and Financial Literacy. Includes Faceoff tiebreaker mode.">
-<link rel="canonical" href="https://missionaviationacademy.org/quiz">
+<link rel="canonical" href="https://www.missionaviationacademy.org/quiz">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="/maa-nav.js" defer></script>
 <style>
@@ -692,7 +692,7 @@ function showScore() {
 function shareScore() {
   const txt = `I scored ${score}/${questions.length} on the TPA Career Connection Day 2 Quiz! 🏆 Test your airport knowledge at missionaviationacademy.org/quiz`;
   if (navigator.share) {
-    navigator.share({ title: 'TPA Career Connection Quiz', text: txt, url: 'https://missionaviationacademy.org/quiz' });
+    navigator.share({ title: 'TPA Career Connection Quiz', text: txt, url: 'https://www.missionaviationacademy.org/quiz' });
   } else {
     navigator.clipboard.writeText(txt).then(() => alert('Score copied to clipboard!')).catch(() => alert(txt));
   }

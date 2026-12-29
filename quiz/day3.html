@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TPA Career Connection — Final Day Championship Quiz</title>
 <meta name="description" content="TPA Career Connection Final Day Championship Quiz — 20 questions covering TPA Operations, MAA career pathways, and Financial Literacy. Includes Faceoff tiebreaker mode.">
-<link rel="canonical" href="https://missionaviationacademy.org/quiz/day3">
+<link rel="canonical" href="https://www.missionaviationacademy.org/quiz/day3">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="/maa-nav.js" defer></script>
 <style>
@@ -692,7 +692,7 @@ function showScore() {
 function shareScore() {
   const txt = `I scored ${score}/${questions.length} on the TPA Career Connection Final Day Championship Quiz! 🏆 Test your aviation knowledge at missionaviationacademy.org/quiz/day3`;
   if (navigator.share) {
-    navigator.share({ title: 'TPA Career Connection Final Day Quiz', text: txt, url: 'https://missionaviationacademy.org/quiz/day3' });
+    navigator.share({ title: 'TPA Career Connection Final Day Quiz', text: txt, url: 'https://www.missionaviationacademy.org/quiz/day3' });
   } else {
     navigator.clipboard.writeText(txt).then(() => alert('Score copied to clipboard!')).catch(() => alert(txt));
   }
