@@ -13,27 +13,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Free Saturday Airport Open House, Wesley Chapel (Tampa)</title>
 <meta name="description" content="Every Saturday at Tampa North Aero Park (X39) in Lutz, FL — free open house, drone certification, AI app building, aircraft discovery flights, and PPL simulator. Ages 6 and up. Most SUFS-eligible families pay $0.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://missionaviationacademy.org/saturday">
+<link rel="canonical" href="https://www.missionaviationacademy.org/saturday">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mission Aviation Academy">
 <meta property="og:title" content="Saturday Program — Mission Aviation Academy">
 <meta property="og:description" content="Every Saturday at Tampa North Aero Park (X39) in Lutz, FL — free open house, drone certification, AI app building, aircraft discovery flights, and PPL simulator. Ages 6 and up. Most SUFS-eligible families pay $0.">
-<meta property="og:url" content="https://missionaviationacademy.org/saturday">
-<meta property="og:image" content="https://missionaviationacademy.org/images/share-maa.jpg">
+<meta property="og:url" content="https://www.missionaviationacademy.org/saturday">
+<meta property="og:image" content="https://www.missionaviationacademy.org/images/share-maa.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Saturday Program — Mission Aviation Academy">
 <meta name="twitter:description" content="Every Saturday at Tampa North Aero Park (X39) in Lutz, FL — free open house, drone certification, AI app building, aircraft discovery flights, and PPL simulator. Ages 6+. Most SUFS-eligible families pay $0.">
-<meta name="twitter:image" content="https://missionaviationacademy.org/images/share-maa.jpg">
+<meta name="twitter:image" content="https://www.missionaviationacademy.org/images/share-maa.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "MAA Saturday Program",
   "description": "Weekly Saturday aviation and STEM training at Tampa North Aero Park. Includes drone certification, AI app building, PPL simulator sessions, and open house visits.",
-  "url": "https://missionaviationacademy.org/saturday",
+  "url": "https://www.missionaviationacademy.org/saturday",
   "provider": {
     "@type": "EducationalOrganization",
-    "@id": "https://missionaviationacademy.org/#organization",
+    "@id": "https://www.missionaviationacademy.org/#organization",
     "name": "Mission Aviation Academy"
   },
   "hasCourseInstance": {
@@ -689,6 +689,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <figure class="ph-photo"><img src="/images/saturday-aircraft-talk.jpg" alt="Students gathered around a red and white airplane during a hands-on lesson" width="1100" height="780" fetchpriority="high"></figure>
 </div>
 </div>
+
+<!-- OPEN HOUSE FLYER: the script writes the next Saturday onto the flyer. It moves to the next week at 2 PM Eastern each Saturday, so there is nothing to upload. -->
+<section id="open-house-flyer" style="padding:3rem 2rem;text-align:center;">
+  <h2>Open House, <span id="oh-day">Every Saturday</span></h2>
+  <a href="#rsvp" style="display:inline-block;max-width:460px;width:100%;"><img id="oh-img" src="/images/open-house-flyer.jpg" alt="Open house flyer: every Saturday, 10 AM to 2 PM, free guest orientation 10 AM to 12 PM, Tampa North Aero Park, 4639 Birdsong Blvd, Lutz. Parking at 4661 Birdsong Blvd. RSVP required, 813-445-8889." width="1000" height="1294" style="display:block;width:100%;height:auto;border:1px solid #ddd;"></a>
+  <p style="margin-top:1rem;"><a href="#rsvp" class="btn-primary">RSVP for <span id="oh-rsvp">Saturday</span></a></p>
+</section>
+<script>
+(function () {
+  // Next open house Saturday, by the clock in Lutz (Eastern time).
+  var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  var add = (6 - d.getDay() + 7) % 7;
+  if (add === 0 && d.getHours() >= 14) add = 7;
+  d.setDate(d.getDate() + add);
+  var day = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  var full = 'Saturday, ' + day + ', ' + d.getFullYear();
+  document.getElementById('oh-day').textContent = 'Saturday, ' + day;
+  document.getElementById('oh-rsvp').textContent = day;
+  var img = document.getElementById('oh-img');
+  img.alt = img.alt.replace('every Saturday', full);
+
+  // Draw the date over "Every Saturday". If anything fails, the flyer still reads "Every Saturday".
+  if (!window.FontFace || !document.fonts) return;
+  var src = new Image();
+  src.onload = function () {
+    new FontFace('FlyerDate', 'url(/fonts/carlito-bold.woff2)').load().then(function (f) {
+      document.fonts.add(f);
+      var c = document.createElement('canvas');
+      c.width = src.naturalWidth; c.height = src.naturalHeight;
+      var x = c.getContext('2d');
+      x.drawImage(src, 0, 0);
+      x.fillStyle = '#0d2241'; x.fillRect(60, 698, 900, 62);
+      x.fillStyle = '#c9a227'; x.font = '47px FlyerDate'; x.fillText(full, 74, 741);
+      img.src = c.toDataURL('image/jpeg', 0.92);
+    }).catch(function () {});
+  };
+  src.src = '/images/open-house-flyer.jpg';
+})();
+</script>
 
 <!-- FULL DAY SCHEDULE -->
 <section class="schedule-bg" id="classes">

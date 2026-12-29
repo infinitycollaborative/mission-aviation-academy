@@ -18,7 +18,7 @@ SKIP_NAV = {"404.html", "admissions-thank-you.html", "co-op-thank-you.html",
             "takeflightwithus/index.html",  # standalone
             "bhm2027/index.html",           # standalone event page
             "quiz/index.html", "quiz/day3.html"}
-REDIRECT_ONLY = {"donate.html"}  # pure meta-refresh redirects, skip all content checks
+REDIRECT_ONLY = {"donate.html", "takeflightwithus/index.html"}  # pure meta-refresh redirects, skip all content checks
 
 findings = {"HIGH": [], "MEDIUM": [], "LOW": [], "INFO": []}
 
@@ -44,7 +44,7 @@ for href in nav_hrefs:
 
 # --- 2. sitemap vs files ---
 sitemap = (ROOT / "sitemap.xml").read_text()
-sitemap_locs = re.findall(r"<loc>https://missionaviationacademy\.org/([^<]*)</loc>", sitemap)
+sitemap_locs = re.findall(r"<loc>https://(?:www\.)?missionaviationacademy\.org/([^<]*)</loc>", sitemap)
 sitemap_paths = set(loc.rstrip("/") for loc in sitemap_locs)
 
 PUBLIC_SKIP_SITEMAP = {

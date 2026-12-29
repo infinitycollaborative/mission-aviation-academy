@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YAF Wings of History — Student Registration | Mission Aviation Academy</title>
-<meta property="og:image" content="https://missionaviationacademy.org/images/share-maa.jpg">
+<meta property="og:image" content="https://www.missionaviationacademy.org/images/share-maa.jpg">
 <meta property="og:title" content="YAF Wings of History — Student Registration | Mission Aviation Academy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Register your student for the Youth Aircraft Factory Wings of History program. Ages 9–17, Saturdays 10am–2pm, Jan 16 – Apr 10, 2027. Orientation Jan 9. $1,100 registration and tuition, student kit separate. SUFS accepted.">
-<link rel="canonical" href="https://missionaviationacademy.org/yaf-register">
+<link rel="canonical" href="https://www.missionaviationacademy.org/yaf-register">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="/maa-nav.js"></script>
 <style>
@@ -409,32 +409,32 @@
     <div class="section-body">
       <div class="field-grid col-2">
         <div class="field">
-          <label>First Name <span class="req">*</span></label>
-          <input type="text" name="student_first" placeholder="Legal first name" required>
+          <label for="student_first">First Name <span class="req">*</span></label>
+          <input id="student_first" type="text" name="student_first" placeholder="Legal first name" required>
         </div>
         <div class="field">
-          <label>Last Name <span class="req">*</span></label>
-          <input type="text" name="student_last" placeholder="Legal last name" required>
+          <label for="student_last">Last Name <span class="req">*</span></label>
+          <input id="student_last" type="text" name="student_last" placeholder="Legal last name" required>
         </div>
         <div class="field">
-          <label>Preferred Name / Callsign <span class="opt">(optional)</span></label>
-          <input type="text" name="student_preferred" placeholder="What they go by">
+          <label for="student_preferred">Preferred Name / Callsign <span class="opt">(optional)</span></label>
+          <input id="student_preferred" type="text" name="student_preferred" placeholder="What they go by">
         </div>
         <div class="field">
-          <label>Date of Birth <span class="req">*</span></label>
-          <input type="date" name="student_dob" required>
+          <label for="student_dob">Date of Birth <span class="req">*</span></label>
+          <input id="student_dob" type="date" name="student_dob" required>
         </div>
         <div class="field">
-          <label>Age at Enrollment <span class="req">*</span></label>
-          <select name="student_age" required>
+          <label for="student_age">Age at Enrollment <span class="req">*</span></label>
+          <select id="student_age" name="student_age" required>
             <option value="">Select age</option>
             <option>9</option><option>10</option><option>11</option><option>12</option>
             <option>13</option><option>14</option><option>15</option><option>16</option><option>17</option>
           </select>
         </div>
         <div class="field">
-          <label>T-Shirt Size <span class="req">*</span></label>
-          <select name="student_shirt" required>
+          <label for="student_shirt">T-Shirt Size <span class="req">*</span></label>
+          <select id="student_shirt" name="student_shirt" required>
             <option value="">Select size</option>
             <option>Youth S (6–8)</option>
             <option>Youth M (10–12)</option>
@@ -446,12 +446,12 @@
           </select>
         </div>
         <div class="field">
-          <label>Current School <span class="req">*</span></label>
-          <input type="text" name="student_school" placeholder="School name" required>
+          <label for="student_school">Current School <span class="req">*</span></label>
+          <input id="student_school" type="text" name="student_school" placeholder="School name" required>
         </div>
         <div class="field">
-          <label>Grade Level <span class="req">*</span></label>
-          <select name="student_grade" required>
+          <label for="student_grade">Grade Level <span class="req">*</span></label>
+          <select id="student_grade" name="student_grade" required>
             <option value="">Select grade</option>
             <option>3rd</option><option>4th</option><option>5th</option><option>6th</option>
             <option>7th</option><option>8th</option><option>9th</option><option>10th</option>
@@ -459,8 +459,8 @@
           </select>
         </div>
         <div class="field span-2">
-          <label>Accommodations / Special Needs <span class="opt">(if any — helps us support your student)</span></label>
-          <textarea name="student_accommodations" placeholder="IEP, 504 plan, sensory needs, learning style, any information that helps our instructors"></textarea>
+          <label for="student_accommodations">Accommodations / Special Needs <span class="opt">(if any — helps us support your student)</span></label>
+          <textarea id="student_accommodations" name="student_accommodations" placeholder="IEP, 504 plan, sensory needs, learning style, any information that helps our instructors"></textarea>
         </div>
       </div>
 
@@ -468,8 +468,8 @@
 
       <div class="field-grid">
         <div class="field">
-          <label>How did you hear about MAA? <span class="req">*</span></label>
-          <div class="radio-group">
+          <label id="grp1">How did you hear about MAA? <span class="req">*</span></label>
+          <div role="radiogroup" aria-labelledby="grp1" class="radio-group">
             <label class="radio-opt"><input type="radio" name="referral" value="social"> Social Media</label>
             <label class="radio-opt"><input type="radio" name="referral" value="friend"> Friend / Family</label>
             <label class="radio-opt"><input type="radio" name="referral" value="school"> School / Teacher</label>
@@ -492,40 +492,40 @@
       <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Primary guardian is the main point of contact for all program communications.</p>
       <div class="field-grid col-2">
         <div class="field">
-          <label>Guardian 1 — Full Name <span class="req">*</span></label>
-          <input type="text" name="g1_name" placeholder="Full legal name" required>
+          <label for="g1_name">Guardian 1 — Full Name <span class="req">*</span></label>
+          <input id="g1_name" type="text" name="g1_name" placeholder="Full legal name" required>
         </div>
         <div class="field">
-          <label>Relationship to Student <span class="req">*</span></label>
-          <select name="g1_relationship" required>
+          <label for="g1_relationship">Relationship to Student <span class="req">*</span></label>
+          <select id="g1_relationship" name="g1_relationship" required>
             <option value="">Select</option>
             <option>Mother</option><option>Father</option><option>Stepparent</option>
             <option>Legal Guardian</option><option>Grandparent</option><option>Other</option>
           </select>
         </div>
         <div class="field">
-          <label>Cell Phone <span class="req">*</span></label>
-          <input type="tel" name="g1_phone" placeholder="(813) 000-0000" required>
+          <label for="g1_phone">Cell Phone <span class="req">*</span></label>
+          <input id="g1_phone" type="tel" name="g1_phone" placeholder="(813) 000-0000" required>
         </div>
         <div class="field">
-          <label>Email Address <span class="req">*</span></label>
-          <input type="email" name="g1_email" placeholder="primary@email.com" required>
+          <label for="g1_email">Email Address <span class="req">*</span></label>
+          <input id="g1_email" type="email" name="g1_email" placeholder="primary@email.com" required>
         </div>
         <div class="field">
-          <label>Home Address <span class="req">*</span></label>
-          <input type="text" name="address_street" placeholder="Street address" required>
+          <label for="address_street">Home Address <span class="req">*</span></label>
+          <input id="address_street" type="text" name="address_street" placeholder="Street address" required>
         </div>
         <div class="field">
-          <label>City <span class="req">*</span></label>
-          <input type="text" name="address_city" placeholder="City" required>
+          <label for="address_city">City <span class="req">*</span></label>
+          <input id="address_city" type="text" name="address_city" placeholder="City" required>
         </div>
         <div class="field">
-          <label>State <span class="req">*</span></label>
-          <input type="text" name="address_state" placeholder="FL" required maxlength="2">
+          <label for="address_state">State <span class="req">*</span></label>
+          <input id="address_state" type="text" name="address_state" placeholder="FL" required maxlength="2">
         </div>
         <div class="field">
-          <label>ZIP Code <span class="req">*</span></label>
-          <input type="text" name="address_zip" placeholder="33544" required maxlength="10">
+          <label for="address_zip">ZIP Code <span class="req">*</span></label>
+          <input id="address_zip" type="text" name="address_zip" placeholder="33544" required maxlength="10">
         </div>
       </div>
 
@@ -534,24 +534,24 @@
       <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Guardian 2 <span style="font-style:italic;">(optional — complete if applicable)</span></p>
       <div class="field-grid col-2">
         <div class="field">
-          <label>Guardian 2 — Full Name <span class="opt">(optional)</span></label>
-          <input type="text" name="g2_name" placeholder="Full name">
+          <label for="g2_name">Guardian 2 — Full Name <span class="opt">(optional)</span></label>
+          <input id="g2_name" type="text" name="g2_name" placeholder="Full name">
         </div>
         <div class="field">
-          <label>Relationship to Student</label>
-          <select name="g2_relationship">
+          <label for="g2_relationship">Relationship to Student</label>
+          <select id="g2_relationship" name="g2_relationship">
             <option value="">Select</option>
             <option>Mother</option><option>Father</option><option>Stepparent</option>
             <option>Legal Guardian</option><option>Grandparent</option><option>Other</option>
           </select>
         </div>
         <div class="field">
-          <label>Cell Phone</label>
-          <input type="tel" name="g2_phone" placeholder="(813) 000-0000">
+          <label for="g2_phone">Cell Phone</label>
+          <input id="g2_phone" type="tel" name="g2_phone" placeholder="(813) 000-0000">
         </div>
         <div class="field">
-          <label>Email Address</label>
-          <input type="email" name="g2_email" placeholder="secondary@email.com">
+          <label for="g2_email">Email Address</label>
+          <input id="g2_email" type="email" name="g2_email" placeholder="secondary@email.com">
         </div>
       </div>
     </div>
@@ -567,16 +567,16 @@
     <div class="section-body">
       <div class="field-grid col-3">
         <div class="field">
-          <label>Full Name <span class="req">*</span></label>
-          <input type="text" name="ec_name" placeholder="Emergency contact name" required>
+          <label for="ec_name">Full Name <span class="req">*</span></label>
+          <input id="ec_name" type="text" name="ec_name" placeholder="Emergency contact name" required>
         </div>
         <div class="field">
-          <label>Relationship <span class="req">*</span></label>
-          <input type="text" name="ec_relationship" placeholder="Aunt, Uncle, Grandparent…" required>
+          <label for="ec_relationship">Relationship <span class="req">*</span></label>
+          <input id="ec_relationship" type="text" name="ec_relationship" placeholder="Aunt, Uncle, Grandparent…" required>
         </div>
         <div class="field">
-          <label>Phone <span class="req">*</span></label>
-          <input type="tel" name="ec_phone" placeholder="(813) 000-0000" required>
+          <label for="ec_phone">Phone <span class="req">*</span></label>
+          <input id="ec_phone" type="tel" name="ec_phone" placeholder="(813) 000-0000" required>
         </div>
       </div>
     </div>
@@ -592,24 +592,24 @@
     <div class="section-body">
       <div class="field-grid col-2">
         <div class="field">
-          <label>Known Allergies <span class="opt">(food, environmental, medication)</span></label>
-          <input type="text" name="allergies" placeholder="None / list here">
+          <label for="allergies">Known Allergies <span class="opt">(food, environmental, medication)</span></label>
+          <input id="allergies" type="text" name="allergies" placeholder="None / list here">
         </div>
         <div class="field">
-          <label>Current Medications <span class="opt">(if carried to class)</span></label>
-          <input type="text" name="medications" placeholder="None / list name &amp; dose">
+          <label for="medications">Current Medications <span class="opt">(if carried to class)</span></label>
+          <input id="medications" type="text" name="medications" placeholder="None / list name &amp; dose">
         </div>
         <div class="field span-2">
-          <label>Medical Conditions / Notes <span class="opt">(asthma, diabetes, ADHD, etc.)</span></label>
-          <textarea name="medical_notes" placeholder="Anything our instructors should be aware of to keep your student safe and supported"></textarea>
+          <label for="medical_notes">Medical Conditions / Notes <span class="opt">(asthma, diabetes, ADHD, etc.)</span></label>
+          <textarea id="medical_notes" name="medical_notes" placeholder="Anything our instructors should be aware of to keep your student safe and supported"></textarea>
         </div>
         <div class="field">
-          <label>Primary Physician <span class="opt">(optional)</span></label>
-          <input type="text" name="physician_name" placeholder="Dr. Name">
+          <label for="physician_name">Primary Physician <span class="opt">(optional)</span></label>
+          <input id="physician_name" type="text" name="physician_name" placeholder="Dr. Name">
         </div>
         <div class="field">
-          <label>Physician Phone <span class="opt">(optional)</span></label>
-          <input type="tel" name="physician_phone" placeholder="(000) 000-0000">
+          <label for="physician_phone">Physician Phone <span class="opt">(optional)</span></label>
+          <input id="physician_phone" type="tel" name="physician_phone" placeholder="(000) 000-0000">
         </div>
       </div>
     </div>
@@ -624,20 +624,20 @@
     <div class="section-body">
       <div class="field-grid">
         <div class="field">
-          <label>Sibling Enrollment <span class="req">*</span></label>
-          <div class="radio-group">
+          <label id="grp2">Sibling Enrollment <span class="req">*</span></label>
+          <div role="radiogroup" aria-labelledby="grp2" class="radio-group">
             <label class="radio-opt"><input type="radio" name="sibling" value="no" checked> No — first student from our family</label>
             <label class="radio-opt"><input type="radio" name="sibling" value="yes"> Yes — sibling already enrolled (save $200 registration fee)</label>
           </div>
           <div class="field-hint" id="sibling-hint" style="display:none;color:var(--green);font-weight:600;">&#10003; Sibling discount applied — $200 registration fee waived. Total: $900.</div>
         </div>
         <div class="field" id="sibling-name-field" style="display:none;">
-          <label>Enrolled Sibling's Name</label>
-          <input type="text" name="sibling_name" placeholder="Name of sibling already enrolled">
+          <label for="sibling_name">Enrolled Sibling's Name</label>
+          <input id="sibling_name" type="text" name="sibling_name" placeholder="Name of sibling already enrolled">
         </div>
         <div class="field">
-          <label>Prior Aviation / Aerospace Experience <span class="opt">(helps us group students)</span></label>
-          <div class="radio-group">
+          <label id="grp3">Prior Aviation / Aerospace Experience <span class="opt">(helps us group students)</span></label>
+          <div role="radiogroup" aria-labelledby="grp3" class="radio-group">
             <label class="radio-opt"><input type="radio" name="experience" value="none"> None — total beginner</label>
             <label class="radio-opt"><input type="radio" name="experience" value="some"> Some — model kits, RC, drones</label>
             <label class="radio-opt"><input type="radio" name="experience" value="moderate"> Moderate — flight sim, robotics, STEM club</label>
@@ -657,8 +657,8 @@
     </div>
     <div class="section-body">
       <div class="field">
-        <label>Choose your payment option <span class="req">*</span></label>
-        <div class="payment-cards">
+        <label id="grp4">Choose your payment option <span class="req">*</span></label>
+        <div role="radiogroup" aria-labelledby="grp4" class="payment-cards">
           <label class="pay-card" id="pay-opt-1">
             <input type="radio" name="payment_option" value="register_now" checked>
             <div class="pay-card-label">Anytime Now</div>
@@ -688,12 +688,12 @@
         <p>MAA accepts SUFS Tiered Programs 1–4. Bring your award letter to Orientation Day (Jan 9). Questions about eligibility: <a href="https://www.stepupforstudents.org" target="_blank">stepupforstudents.org</a> or call (877) 735-7837.</p>
         <div class="field-grid col-2" style="margin-top:10px;">
           <div class="field">
-            <label>SUFS Student ID <span class="opt">(if known)</span></label>
-            <input type="text" name="sufs_id" placeholder="SUFS student ID number">
+            <label for="sufs_id">SUFS Student ID <span class="opt">(if known)</span></label>
+            <input id="sufs_id" type="text" name="sufs_id" placeholder="SUFS student ID number">
           </div>
           <div class="field">
-            <label>SUFS Tier</label>
-            <select name="sufs_tier">
+            <label for="sufs_tier">SUFS Tier</label>
+            <select id="sufs_tier" name="sufs_tier">
               <option value="">Select tier</option>
               <option>Tier 1</option><option>Tier 2</option><option>Tier 3</option><option>Tier 4</option><option>Not sure</option>
             </select>
@@ -716,8 +716,8 @@
     <div class="section-body">
       <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">MAA documents the program journey for educational records, social media, grant reporting, and marketing materials. Photos and video may feature students working on aircraft builds, in-class activities, and events.</p>
       <div class="field">
-        <label>Media Release Authorization <span class="req">*</span></label>
-        <div class="radio-group">
+        <label id="grp5">Media Release Authorization <span class="req">*</span></label>
+        <div role="radiogroup" aria-labelledby="grp5" class="radio-group">
           <label class="radio-opt"><input type="radio" name="photo_release" value="full" required> &#10003; Yes — I authorize MAA to photograph/video my student for all program purposes</label>
           <label class="radio-opt"><input type="radio" name="photo_release" value="limited"> Partial — Internal/grant use only, no social media</label>
           <label class="radio-opt"><input type="radio" name="photo_release" value="none"> No — I do not authorize photography or video</label>
@@ -762,13 +762,13 @@
       <!-- SIGNATURES -->
       <div class="field-grid col-2" style="margin-top:4px;">
         <div class="field">
-          <label>Parent / Guardian Signature <span class="req">*</span></label>
-          <input type="text" name="signature_guardian" placeholder="Type full legal name as signature" required>
+          <label for="signature_guardian">Parent / Guardian Signature <span class="req">*</span></label>
+          <input id="signature_guardian" type="text" name="signature_guardian" placeholder="Type full legal name as signature" required>
           <div class="field-hint">Typed name constitutes legal electronic signature</div>
         </div>
         <div class="field">
-          <label>Date <span class="req">*</span></label>
-          <input type="date" name="signature_date" required>
+          <label for="signature_date">Date <span class="req">*</span></label>
+          <input id="signature_date" type="date" name="signature_date" required>
         </div>
       </div>
     </div>

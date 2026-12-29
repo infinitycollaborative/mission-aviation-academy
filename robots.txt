@@ -11,4 +11,4 @@ Disallow: /thanks-info-session
 Disallow: /remember
 Disallow: /catalog
 
-Sitemap: https://missionaviationacademy.org/sitemap.xml
+Sitemap: https://www.missionaviationacademy.org/sitemap.xml
