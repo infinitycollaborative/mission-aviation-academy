@@ -139,9 +139,9 @@ const CREW=[
  {n:"Maverick",c:"#c2542d",t:"Answers fast, falls for traps",s:()=>.58,oops:["I jumped on “%”. It sounded right.","“%” got me. I didn't finish reading the question."]},
  {n:"Goose",c:"#1e9a72",t:"Reads charts and weather",s:u=>u>1&&u<5?.92:.74,oops:["I went with “%”. Good thing we're practicing.","My answer was “%”. I see the difference now."]},
  {n:"Iceman",c:"#2f7fd1",t:"Knows the rules cold",s:u=>u===1?.92:.74,oops:["I picked “%”. That's not my best page.","I said “%”. I'd better reread that one."]},
- {n:"Temple",c:"#a3262e",h:1,t:"In honor of Capt. Alva Temple",s:()=>1},
- {n:"Stewart",c:"#6b4fb3",h:1,t:"In honor of 1st Lt. Harry Stewart Jr.",s:()=>1},
- {n:"Alexander",c:"#7d5a12",h:1,t:"In honor of 1st Lt. Halbert Alexander",s:()=>1}];
+ {n:"Hardy",c:"#7d5a12",h:1,t:"In honor of Lt. Col. George E. Hardy",s:()=>1},
+ {n:"Stewart",c:"#6b4fb3",h:1,t:"In honor of Harry Stewart Jr.",s:()=>1},
+ {n:"Temple",c:"#a3262e",h:1,t:"In honor of Capt. Alva Temple",s:()=>1}];
 /* Partners marked h are named in honor of real people. They never miss, are never given a mistake to say, and are never quoted. */
 let MATES=CREW.slice(0,3);
 const seat=c=>{c=[...new Set(Array.isArray(c)?c:[])].filter(i=>CREW[i]);MATES=(c.length===3?c:[0,1,2]).map(i=>CREW[i])};
@@ -185,10 +185,10 @@ function home(){
  clearInterval(tick);S=null;seat(cfg.crew);cfg.crew=MATES.map(m=>CREW.indexOf(m));const saved=store.get("round",null),seen=BANK.filter(q=>stats[q.id]).length,mi=missed();
  const big=AREAS.map((a,i)=>[i,BANK.filter(q=>a[1].includes(q.u)).length]).filter(a=>a[1]>=MIN);
  app.innerHTML=`<div class="set"><section><h1>Callsign Crew</h1><p class="lite" style="margin:12px 0 22px">A Part 107 study group. Pick three AI players, and you make four. You ask each other questions, catch each other's mistakes and talk through why. ${esc(ED.intro)}</p><h2 id="cl">Pick your crew</h2><p class="lite small" id="cs" aria-live="polite" style="margin:6px 0 12px"></p><div class="crew six" role="group" aria-labelledby="cl">${CREW.map((m,i)=>`<button class="mate" data-m="${i}">${face(m)}<b>${m.n}</b><span class="ai">AI</span><span>${m.t}</span></button>`).join("")}</div>
- <div class="honor"><h3>Three of them honor Tuskegee Airmen</h3><p>In May 1949, a 332nd Fighter Group team flying P-47 Thunderbolts won the Air Force's first weapons meet, in Las Vegas. For decades the record books listed the winner as unknown.</p>
- <p><b>Temple:</b> Capt. Alva Temple, 301st Fighter Squadron, took second place among all the pilots at the meet.</p>
- <p><b>Stewart:</b> 1st Lt. Harry Stewart Jr., 100th Fighter Squadron, had three aerial victories in one day, April 1, 1945. In 1993 he brought the team's win to the Air Force's attention.</p>
- <p><b>Alexander:</b> 1st Lt. Halbert Alexander, 99th Fighter Squadron, was the team's alternate pilot.</p>
+ <div class="honor"><h3>Three of them honor Tuskegee Airmen</h3>
+ <p><b>Hardy:</b> Lt. Col. George E. Hardy flew in World War II, Korea and Vietnam. He was the last of the Tuskegee Airmen's World War II combat pilots, and a mentor to our founder.</p>
+ <p><b>Stewart:</b> Harry Stewart Jr. had three aerial victories in one day, April 1, 1945. He flew on the 332nd Fighter Group team that won the Air Force's first weapons meet in 1949.</p>
+ <p><b>Temple:</b> Capt. Alva Temple flew on that same 1949 team, in a P-47 Thunderbolt, and took second place among all the pilots.</p>
  <p>These three AI study partners carry the airmen's last names in their honor. They don't speak for them, and nothing here is a quotation. They always know the answer.</p></div></section>
  <section class="card">${saved?`<button class="go" id="resume" style="width:100%">Pick up where you left off, question ${saved.i+1} of ${saved.list.length}</button><hr style="border:0;border-top:1px solid #d5deeb;margin:18px 0">`:""}
  <h2>Who's studying?</h2><p class="small dim" style="margin:6px 0 10px">Just you, or up to four people sharing this device and taking turns.</p>
