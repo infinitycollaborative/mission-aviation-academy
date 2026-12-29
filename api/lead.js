@@ -77,6 +77,17 @@ const FORMS = {
     source: "Website — YAF Wings of History Registration",
     redirect: null,
     note: "YAF Wings of History Q1 2027 — Student Registration",
+    // Same moment the pages switch to the waitlist (yaf-status.js).
+    closesAt: "2027-02-01T00:00:00-05:00",
+    closedMessage: "Sign-ups for this class have closed. Please join the waitlist on the Youth Aircraft Factory page or call 813-445-8889.",
+  },
+  // Used once the class is full or sign-ups close. No payment is taken.
+  "yaf-waitlist": {
+    tags: ["yaf-waitlist", "website-signup"],
+    source: "Website — YAF Waitlist",
+    redirect: "/thanks-yaf-waitlist",
+    note: "YAF waitlist",
+    noteFields: { "Student age group": "studentAges" },
   },
   // A seat at the free info session. The parent/guardian is the contact; the
   // two plain answers below are saved as a note, so it works without scripts.
