@@ -61,6 +61,8 @@
     .merch-head p { font-size: 15px; color: #fff; margin: 0; line-height: 1.5; }
     .merch-head img { width: 220px; max-width: 40%; height: auto; }
     @media (max-width: 600px) { .merch-head { flex-direction: column; align-items: flex-start; } }
+    .yab-prices { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 700px) { .yab-prices { grid-template-columns: 1fr 1fr; } }
     .merch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .merch-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; background: #fff; }
     .merch-card img { display: block; width: 100%; height: 250px; object-fit: contain; }
@@ -76,7 +78,13 @@
       .book-grid { grid-template-columns: 1fr; }
       .book-header { flex-direction: column; }
     }
-  </style>
+  
+/* Readable text colors (contrast 4.5:1 or better) */
+body .bulk-min { color: #6a6f77; }
+body .footer-legal { color: #85909f; }
+body .isbn-line { color: #6d727a; }
+body .price-note { color: #6a6f77; }
+</style>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -94,7 +102,7 @@
   <div class="book-grid">
 
     <!-- YAB -->
-    <div class="book-card">
+    <div class="book-card" style="grid-column:1/-1;">
       <div class="book-header">
         <div class="book-cover">
           <img src="/images/yab-cover-2027.jpg" alt="Your Aviation Blueprint book cover" width="90" height="128">
@@ -108,7 +116,7 @@
       </div>
       <div class="book-body">
         <p class="book-desc">Eight aviation career tracks. BLS-verified salary data. The only aviation career guide with a documented mentor chain from the 332nd Fighter Group to the students who read it. Step-by-step from first flight to FAA certificate.</p>
-        <div class="book-prices" style="grid-template-columns:1fr 1fr;">
+        <div class="book-prices yab-prices">
           <div class="price-box">
             <div class="price-label">DIGITAL</div>
             <div class="price-amount">$19.99</div>
@@ -144,7 +152,7 @@
       <div style="background:linear-gradient(90deg,#8B0000,#C41E3A);color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;text-align:center;padding:9px 16px;">
         🎉 Now Available on Amazon
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:0;">
+      <div style="display:flex;flex-wrap:wrap;gap:0;background:#0D2240;">
         <!-- Enlarged cover -->
         <div style="background:#0D2240;padding:24px 20px;display:flex;align-items:center;justify-content:center;min-width:160px;flex-shrink:0;">
           <img src="/images/ricky-cover.jpg" alt="Ricky the Explorer: Takes a Magic Flight book cover" width="140" height="200" style="border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,0.6);display:block;">
@@ -154,7 +162,7 @@
           <div class="book-meta" style="width:100%;">
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
               <div class="book-tag" style="background:#42A5F5;color:#0D2240;margin-bottom:0;">CHILDREN'S SERIES · BOOK 1</div>
-              <div class="book-tag" style="background:#22c55e;color:#fff;margin-bottom:0;">PUBLISHED</div>
+              <div class="book-tag" style="background:#15803d;color:#fff;margin-bottom:0;">PUBLISHED</div>
             </div>
             <div class="book-title" style="font-size:19px;">Ricky the Explorer: Takes a Magic Flight</div>
             <div class="book-subtitle">Book 1 of the Ricky the Explorer Series</div>
@@ -265,7 +273,7 @@
       <div class="bulk-card-sub">Your Aviation Blueprint + Ricky the Explorer</div>
       <div class="bulk-price-row">
         <span class="bulk-price-label">Retail</span>
-        <span style="font-size:12px;color:#9ca3af;text-decoration:line-through;">$44.98</span>
+        <span style="font-size:12px;color:#6a6f77;text-decoration:line-through;">$44.98</span>
       </div>
       <div class="bulk-price-row">
         <span class="bulk-price-label">Bulk (10+ sets)</span>

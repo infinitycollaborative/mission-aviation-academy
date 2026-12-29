@@ -24,7 +24,7 @@
   .hero h1 span { color: var(--gold); }
   .hero p.sub { font-size: 16px; color: #B0C4DE; font-style: italic; margin-bottom: 8px; }
   .hero p.auth { font-size: 14px; color: var(--gold); font-family: Arial, sans-serif; font-weight: 600; margin-bottom: 36px; letter-spacing: 1px; }
-  .arc-badge { display: inline-block; background: var(--gold); color: var(--navy); font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 2px; margin-bottom: 28px; }
+  .arc-badge { display: inline-block; background: var(--gold); color: var(--navy); font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 2px; margin-bottom: 28px; }
   .btn-download { display: inline-block; background: var(--gold); color: var(--navy); padding: 18px 48px; font-size: 18px; font-weight: 700; font-family: Arial, sans-serif; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; border-radius: 3px; transition: background 0.2s; margin-bottom: 16px; }
   .btn-download:hover { background: #e8b82e; }
   .btn-preorder { display: inline-block; border: 2px solid var(--gold); color: var(--gold); padding: 14px 32px; font-size: 14px; font-weight: 600; font-family: Arial, sans-serif; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; border-radius: 3px; margin-left: 16px; margin-bottom: 16px; transition: all 0.2s; }
@@ -33,10 +33,10 @@
   .stats { background: var(--gold); padding: 20px; }
   .stats-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 12px; text-align: center; }
   .stat-number { font-size: 26px; font-weight: 700; color: var(--navy); font-family: Arial, sans-serif; }
-  .stat-label { font-size: 10px; color: var(--navy); font-family: Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+  .stat-label { font-size: 12px; color: var(--navy); font-family: Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
   .section { padding: 56px 20px; }
   .section-inner { max-width: 820px; margin: 0 auto; }
-  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-family: Arial, sans-serif; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+  .section-label { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-family: Arial, sans-serif; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
   .section-title { font-size: clamp(20px, 3vw, 30px); color: var(--navy); font-weight: 700; margin-bottom: 18px; line-height: 1.2; }
   .section p { font-size: 16px; line-height: 1.8; color: #444; margin-bottom: 14px; }
   .divider { border: none; border-top: 3px solid var(--gold); width: 56px; margin: 0 0 24px; }
@@ -67,14 +67,19 @@
   .form-submit:hover { background: #e8b82e; }
   .form-status { font-size: 13px; color: #c00; font-family: Arial, sans-serif; margin-top: 10px; min-height: 18px; }
   .hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
-  .note { font-size: 11px; color: #888; margin-top: 14px; line-height: 1.6; text-align: center; }
+  .note { font-size: 12px; color: #888; margin-top: 14px; line-height: 1.6; text-align: center; }
   footer { background: #060f1e; padding: 28px 20px; text-align: center; }
-  footer p { font-size: 11px; color: #556; font-family: Arial, sans-serif; line-height: 1.8; }
+  footer p { font-size: 12px; color: #556; font-family: Arial, sans-serif; line-height: 1.8; }
   footer a { color: var(--gold); text-decoration: none; }
   @media (max-width: 560px) {
     .btn-download { width: 100%; text-align: center; margin-bottom: 12px; }
     .btn-preorder { margin-left: 0; width: 100%; text-align: center; }
   }
+
+/* Readable text colors (contrast 4.5:1 or better) */
+body .quote-attr { color: #6d6d6d; }
+body footer em { color: #8f8f9b; }
+body footer p { color: #8f8f9b; }
 </style>
   <script src="/maa-nav.js" defer></script>
 </head>
