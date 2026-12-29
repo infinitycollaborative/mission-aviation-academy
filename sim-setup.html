@@ -80,7 +80,7 @@ body { font-family: 'Helvetica Neue', Arial, sans-serif; color: var(--gray-900);
 .tier-row:last-child { border-bottom: none; }
 .tier-row:nth-child(even) { background: #fafafa; }
 .tier-cat {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--gray-400);
   text-transform: uppercase;
@@ -119,7 +119,7 @@ body { font-family: 'Helvetica Neue', Arial, sans-serif; color: var(--gray-900);
   gap: 20px;
   margin-bottom: 48px;
 }
-.cta-label { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.cta-label { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
 .cta-box h3 { font-size: 20px; font-weight: 800; color: var(--white); margin: 0 0 6px; }
 .cta-box p { font-size: 13px; color: rgba(255,255,255,0.7); margin: 0; max-width: 440px; line-height: 1.6; }
 .cta-buttons { display: flex; flex-direction: column; gap: 10px; }
@@ -162,7 +162,7 @@ footer {
   margin-bottom: 40px;
 }
 .footer-col-head {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--gold);
   letter-spacing: 2px;
@@ -181,7 +181,7 @@ footer {
 .footer-brand-text { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.65; margin-bottom: 14px; }
 .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 24px 0; }
 .footer-legal {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(255,255,255,0.45);
   line-height: 1.7;
   max-width: 700px;
@@ -189,12 +189,12 @@ footer {
   text-align: center;
 }
 .footer-copy {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(255,255,255,0.35);
   text-align: center;
 }
 .footer-salary {
-  font-size: 10px;
+  font-size: 12px;
   color: rgba(255,255,255,0.3);
   text-align: center;
   margin-top: 8px;
@@ -210,6 +210,12 @@ footer {
   .nav-links li:not(:last-child) { display: none; }
   .tier-row { grid-template-columns: 90px 1fr; }
 }
+
+/* Readable text colors (contrast 4.5:1 or better) */
+body .footer-copy { color: #848f9e; }
+body .footer-legal { color: #858f9e; }
+body .footer-salary { color: #85909f; }
+body .tier-cat { color: #6a6f77; }
 </style>
   <script src="/maa-nav.js" defer></script>
 </head>
@@ -317,7 +323,7 @@ footer {
   <div class="tier">
     <div class="tier-heading">
       <h2>Tier 3 — Advanced / Club</h2>
-      <span class="tier-badge" style="background:#B8860B;">Red Tail Roost config</span>
+      <span class="tier-badge" style="background:#8A6200;">Red Tail Roost config</span>
       <span class="tier-price">~$2,000–$5,000</span>
     </div>
     <p class="tier-desc">Full Red Tail Roost simulator configuration. For students pursuing PPL or instrument rating.</p>
@@ -442,7 +448,7 @@ footer {
     </div>
     <hr class="footer-divider">
     <p class="footer-legal">Mission Aviation Academy is the academic division of Infinity Aero Club Tampa Bay, Inc., a Florida 501(c)(3) nonprofit organization. iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate.</p>
-    <p class="footer-copy">© 2026 Infinity Aero Club Tampa Bay, Inc. (iACT) DBA Mission Aviation Academy · EIN 85-1110607 · Florida 501(c)(3) · SAM.gov Active · SUFS Approved Provider · <a href="https://infinityaeroclub.org" style="color:rgba(255,255,255,0.45);" target="_blank" rel="noopener">infinityaeroclub.org</a></p>
+    <p class="footer-copy">© 2026 Infinity Aero Club Tampa Bay, Inc. (iACT) DBA Mission Aviation Academy · EIN 85-1110607 · Florida 501(c)(3) · SAM.gov Active · SUFS Approved Provider · <a href="https://infinityaeroclub.org" style="color:#858f9e;" target="_blank" rel="noopener">infinityaeroclub.org</a></p>
     <p class="footer-salary">Salaries sourced from BLS May 2024 Occupational Employment Statistics. Salary figures are national medians and do not guarantee individual earnings.</p>
   </div>
 </footer>

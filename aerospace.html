@@ -19,7 +19,7 @@
 
     .hero { background: #0D2240; border-bottom: 4px solid #C9A227; padding: 72px 24px 64px; text-align: center; }
     .hero-inner { max-width: 700px; margin: 0 auto; }
-    .badge { display: inline-block; background: #555; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 2px; padding: 5px 14px; border-radius: 4px; margin-bottom: 20px; text-transform: uppercase; }
+    .badge { display: inline-block; background: #555; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 2px; padding: 5px 14px; border-radius: 4px; margin-bottom: 20px; text-transform: uppercase; }
     .hero h1 { font-size: 44px; font-weight: 900; color: #fff; margin: 0 0 18px; line-height: 1.05; }
     .hero-sub { font-size: 16px; color: rgba(255,255,255,0.68); line-height: 1.75; margin: 0 auto 32px; max-width: 520px; }
 
@@ -54,7 +54,7 @@
       transition: opacity 0.2s;
     }
     .submit-btn:hover { opacity: 0.88; }
-    .form-legal { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 10px; text-align: center; }
+    .form-legal { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 10px; text-align: center; }
 
     .success-box { display: none; background: #0D2240; border: 2px solid #C9A227; border-radius: 12px; padding: 36px; text-align: center; margin-bottom: 48px; }
     .success-box.visible { display: block; }
@@ -73,7 +73,7 @@
     .btn-navy { background: #0D2240; color: #C9A227; font-weight: 800; font-size: 13px; padding: 12px 22px; border-radius: 7px; text-decoration: none; white-space: nowrap; }
 
     .site-footer { background: #0D2240; padding: 24px 40px; }
-    .footer-legal { font-size: 11px; color: rgba(255,255,255,0.3); text-align: center; line-height: 1.7; }
+    .footer-legal { font-size: 12px; color: rgba(255,255,255,0.3); text-align: center; line-height: 1.7; }
 
     @media (max-width: 560px) {
       .hero h1 { font-size: 30px; }
@@ -81,7 +81,11 @@
       .interest-form { padding: 24px 18px; }
       .form-row { grid-template-columns: 1fr; }
     }
-  </style>
+  
+/* Readable text colors (contrast 4.5:1 or better) */
+body .footer-legal { color: #85909f; }
+body .form-legal { color: #85909f; }
+</style>
 </head>
 <body>
 
@@ -147,7 +151,7 @@
 
   <!-- PREVIEW -->
   <div style="margin-bottom: 20px;">
-    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#9ca3af;text-transform:uppercase;margin-bottom:16px;">Program Preview — Subject to Change</div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:2px;color:#6d727a;text-transform:uppercase;margin-bottom:16px;">Program Preview — Subject to Change</div>
     <div class="preview-grid">
       <div class="preview-card">
         <div class="preview-card-icon">🛸</div>
