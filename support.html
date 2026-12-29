@@ -96,6 +96,14 @@ body { font-family: 'Helvetica Neue', Arial, sans-serif; color: var(--gray-900);
 .ty-name { color: #fff; font-size: 18px; font-weight: 800; line-height: 1.25; }
 .ty-logo img { display: block; max-width: 100%; max-height: 82px; width: auto; height: auto; }
 @media (max-width: 640px) { .ty-grid li { width: calc((100% - 16px) / 2); } }
+.ty-wall h3.ty-sub { font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1.25; margin: 32px 0 6px; }
+.ty-partners { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ty-group { background: #fff; border: 1px solid var(--gray-200); border-top: 4px solid var(--gold); border-radius: 12px; padding: 18px 20px; }
+.ty-group h4 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.ty-group ul { list-style: none; }
+.ty-group li { font-size: 15px; line-height: 1.45; color: var(--gray-700); padding: 5px 0; }
+.ty-group li strong { color: var(--navy); }
+@media (max-width: 640px) { .ty-partners { grid-template-columns: 1fr; } }
 
 /* TAX BOX */
 .tax-box { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 10px; padding: 20px 24px; }
@@ -347,6 +355,7 @@ body .tax-label { color: #6a6f77; }
       <li><div class="ty-logo ty-name" aria-hidden="true">Flight Lines Design</div><span><strong>Flight Lines Design</strong><br>Designed our airplane's paint scheme and drew the mock-up</span></li>
       <li><div class="ty-logo"><img src="/images/thanks/quantum-interface.webp" alt="" width="240" height="72" loading="lazy"></div><span><strong>Quantum Interface</strong><br>Software donor and partner for our online learning system</span></li>
       <li><div class="ty-logo"><img src="/images/thanks/gleim.webp" alt="" width="456" height="62" loading="lazy"></div><span><strong>Gleim Aviation</strong><br>Simulator, books, discounts, and scholarships for future pilots and drone pilots</span></li>
+      <li><div class="ty-logo ty-name" aria-hidden="true">Pinellas Community Foundation</div><span><strong>Pinellas Community Foundation</strong><br>Grant support through its Social Opportunity Works (SOW) Fund, 2026</span></li>
       <li><div class="ty-logo"><img src="/images/thanks/jetline.webp" alt="" width="351" height="40" loading="lazy"></div><span>Jetline Systems</span></li>
       <li><div class="ty-logo"><img src="/images/thanks/pilot-institute.webp" alt="" width="341" height="47" loading="lazy"></div><span>Pilot Institute</span></li>
       <li><div class="ty-logo"><img src="/images/thanks/sweet-helicopters.webp" alt="" width="237" height="83" loading="lazy"></div><span>Sweet Helicopters</span></li>
@@ -361,6 +370,50 @@ body .tax-label { color: #6a6f77; }
       <li><div class="ty-logo"><img src="/images/thanks/smartstart.webp" alt="" width="187" height="140" loading="lazy"></div><span>SMARTstart, a Pasco EDC program</span></li>
       <li><div class="ty-logo"><img src="/images/thanks/dres-island.webp" alt="" width="157" height="111" loading="lazy"></div><span>Dre's Island Food Services</span></li>
     </ul>
+    <h3 class="ty-sub" id="working-partners">Our working partners and collaborators</h3>
+    <p style="font-size:16px;color:var(--gray-600);margin-bottom:16px;">They open doors for our students, host us, teach with us, or have written letters supporting our work.</p>
+    <div class="ty-partners">
+      <div class="ty-group">
+        <h4>Community and housing</h4>
+        <ul>
+          <li><strong>Tampa Housing Authority</strong></li>
+          <li><strong>Pasco County Housing Authority</strong></li>
+          <li><strong>Lewis Abraham Lacoochee Boys &amp; Girls Club</strong></li>
+          <li><strong>Bay Area Urban Eagles, Inc.</strong></li>
+        </ul>
+      </div>
+      <div class="ty-group">
+        <h4>Schools and careers</h4>
+        <ul>
+          <li><strong>The Skills Center Tampa Bay</strong></li>
+          <li><strong>Hernando High School</strong>, Brooksville</li>
+          <li><strong>CareerSource Florida</strong></li>
+          <li><strong>CareerSource Tampa Bay</strong></li>
+          <li><strong>Pasco-Hernando State College</strong></li>
+          <li><strong>USF Air Force ROTC</strong></li>
+        </ul>
+      </div>
+      <div class="ty-group">
+        <h4>Arts</h4>
+        <ul>
+          <li><strong>Pinellas Diaspora Arts Project</strong> and Jake-ann Jones, Urban Futures Festival</li>
+          <li><strong>Artz 4 Life</strong>, Clearwater festival host</li>
+        </ul>
+      </div>
+      <div class="ty-group">
+        <h4>Aviation</h4>
+        <ul>
+          <li><strong>AviNation, Inc.</strong></li>
+          <li><strong>Fly Compton Foundation</strong></li>
+          <li><strong>Brock Foundation and Brock Aviation Flight School</strong>, Atlanta</li>
+          <li><strong>Skyway Bound Aviation Services</strong></li>
+          <li><strong>Central Florida Flight Training</strong></li>
+          <li><strong>Johnson Aero Services</strong></li>
+          <li><strong>Romac Air</strong></li>
+          <li><strong>Thom Barlow Annual Inspections</strong></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- TAX / LEGAL -->
