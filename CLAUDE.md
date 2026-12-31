@@ -29,6 +29,7 @@
 ## Site architecture
 - Static HTML deployed via Vercel auto-deploy from `main` branch of `infinitycollaborative/mission-aviation-academy`
 - Shared nav: `maa-nav.js` — self-injecting (8 KB). Every page loads it in `<head>`. No separate CSS file needed.
+- Footer year: `maa-nav.js` turns "© 2026 Infinity Aero Club" into the current year. Leave 2026 in the files. Books and games keep 2026.
 - Shared CSS: `maa-shared.css` — base variables and utilities for non-standard pages.
 - `/career-evaluator` (retired Dec 27, 2026) redirects to the mentoring form at `/career#mentor`, which posts to `api/lead.js`.
 

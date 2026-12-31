@@ -197,8 +197,7 @@ h1 span{color:var(--gold);display:block;}
 .book-list{list-style:none;font-size:14px;color:var(--navy);line-height:2;}
 .book-list a{color:var(--navy);font-weight:700;}
 .calendly-inline-widget{min-width:280px;height:660px;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;background:#fff;}
-.session-card.past{opacity:.45;}
-.session-card.past .sc-label::after{content:' · Passed';}
+.session-card[hidden]{display:none;}
 @media(max-width:820px){.book-inner{grid-template-columns:1fr;padding:56px 20px;}}
 
 /* SAVE A SEAT */
@@ -426,37 +425,37 @@ body .section-label { color: #856b1a; }
 </div>
 
 <!-- INFO SESSIONS -->
-<div class="sessions-bg" id="info-sessions">
+<div class="sessions-bg" id="info-sessions" data-until="2027-01-30T14:00:00-05:00">
 <div class="sessions-inner">
   <div class="section-label">Winter 2027</div>
-  <div class="section-title">Start Here — Free Info Sessions</div>
-  <div class="section-sub">Bring your student and your questions.</div>
+  <div class="section-title"><span data-until="2027-01-09T12:00:00-05:00">Start Here — Free Info Sessions</span><span data-from="2027-01-09T12:00:00-05:00" hidden>Class Dates</span></div>
+  <div class="section-sub" data-until="2027-01-09T12:00:00-05:00">Bring your student and your questions.</div>
   <div class="session-cards">
-    <div class="session-card" data-date="2027-01-02">
+    <div class="session-card" data-until="2027-01-02T12:00:00-05:00">
       <div class="sc-label">Info Session · Free</div>
       <div class="sc-date">Jan 2</div>
       <div class="sc-day">Saturday · 10am–12pm</div>
       <div class="sc-what">See the workshop, hear the build plan and learn how SUFS scholarships work.</div>
     </div>
-    <div class="session-card" data-date="2027-01-09">
+    <div class="session-card" data-until="2027-01-09T12:00:00-05:00">
       <div class="sc-label">Info Session · Free</div>
       <div class="sc-date">Jan 9</div>
       <div class="sc-day">Saturday · 10am–12pm</div>
       <div class="sc-what">Missed January 2? Same visit, one week before class starts.</div>
     </div>
-    <div class="session-card orient">
+    <div class="session-card orient" data-until="2027-01-16T14:00:00-05:00">
       <div class="sc-label">Class Starts</div>
       <div class="sc-date">Jan 16</div>
       <div class="sc-day">Orientation 9–10am<br>Class 10am–2pm</div>
       <div class="sc-what">Orientation is for everyone: tour, accounts, logbooks and teams. Fees are due.</div>
     </div>
-    <div class="session-card orient">
+    <div class="session-card orient" data-until="2027-01-23T14:00:00-05:00">
       <div class="sc-label">Class Continues</div>
       <div class="sc-date">Jan 23</div>
       <div class="sc-day">Make-up orientation 9–10am<br>Class 10am–2pm</div>
       <div class="sc-what">Make-up orientation is only for students just starting. Everyone else comes at 10am.</div>
     </div>
-    <div class="session-card orient">
+    <div class="session-card orient" data-until="2027-01-30T14:00:00-05:00">
       <div class="sc-label">Last Day to Join</div>
       <div class="sc-date">Jan 30</div>
       <div class="sc-day">Make-up orientation 9–10am<br>Class 10am–2pm</div>
@@ -707,16 +706,6 @@ new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersec
   <em>It's ALL About the Kids.</em> · Build. Learn. Fly.™<br/>
   iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate.</p>
 </footer>
-
-<script>
-(function(){
-  var d=new Date(),p=function(n){return(n<10?'0':'')+n;};
-  var today=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
-  document.querySelectorAll('.session-card[data-date]').forEach(function(el){
-    if(el.getAttribute('data-date')<today)el.classList.add('past');
-  });
-})();
-</script>
 
 <script src="/yaf-status.js"></script>
 <script src="/signup.js" defer></script>

@@ -946,7 +946,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="date-parts">Open House · Youth Aircraft Factory make-up orientation for new students 9–10 AM, class 10 AM – 2 PM. Last day to join.</div>
       </div>
       <div class="cal-date">
-        <div class="date-label">After that</div>
+        <div class="date-label" id="cal-after">After that</div>
         <div class="date-parts">Open every Saturday</div>
       </div>
     </div>
@@ -954,13 +954,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 <script>
 (function () {
-  // Mark any class whose Saturday has passed (Eastern time) as completed.
+  // Take each Saturday off the list once it has passed (Eastern time).
   var today = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
   today.setHours(0, 0, 0, 0);
   document.querySelectorAll('.cal-date[data-date]').forEach(function (el) {
     var p = el.getAttribute('data-date').split('-');
-    if (new Date(+p[0], p[1] - 1, +p[2]) < today) el.classList.add('done');
+    if (new Date(+p[0], p[1] - 1, +p[2]) < today) el.remove();
   });
+  if (!document.querySelector('.cal-date[data-date]')) document.getElementById('cal-after').textContent = 'Every week';
 })();
 </script>
 

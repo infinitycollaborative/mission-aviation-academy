@@ -306,6 +306,15 @@
     // Close dropdowns on outside click (iframes are click-through when dropdown is open)
     document.addEventListener('click', closeDropdowns);
 
+    // Footer year: keep it current without editing every page (Eastern time).
+    // Books and games keep 2026, the year they came out.
+    const year = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', year: 'numeric' });
+    document.querySelectorAll('footer p, footer span').forEach((el) => {
+      el.childNodes.forEach((n) => {
+        if (n.nodeType === 3) n.data = n.data.replace(/© 2026 (?=Infinity Aero Club)/, '© ' + year + ' ');
+      });
+    });
+
     // Mobile hamburger
     const burger = nav.querySelector('#maa-hamburger');
     const mobileMenu = nav.querySelector('#maa-mobile-menu');
