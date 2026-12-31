@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow the Spirit: Free Lindbergh Map Game | MAA</title>
+<meta name="description" content="Fly with Lindbergh to Paris, all 48 states and Cuba. Use the map and a compass. A free game for ages 7 and up.">
+<link rel="canonical" href="https://www.missionaviationacademy.org/games/follow-the-spirit">
+<meta property="og:title" content="Follow the Spirit | Mission Aviation Academy"><meta property="og:description" content="Fly with Lindbergh to Paris, all 48 states and Cuba. Use the map and a compass. A free game for ages 7 and up."><meta property="og:url" content="https://www.missionaviationacademy.org/games/follow-the-spirit"><meta property="og:image" content="https://www.missionaviationacademy.org/images/game-follow-the-spirit.jpg"><meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/games/follow-the-spirit/lib/spirit.svg" type="image/svg+xml"><link rel="stylesheet" href="/games/follow-the-spirit/lib/base.css">
+<style>#map{width:100%;display:block;border:3px solid var(--blue);border-radius:14px}.land{fill:#F6EFD9;stroke:#7f8f7a;stroke-width:1}.bord{fill:none;stroke:#b9b48f;stroke-width:1.2}.trail{fill:none;stroke:#b3261e;stroke-width:4;stroke-dasharray:10 6}.dot{fill:#b3261e}.star{fill:#F8C22B;stroke:var(--ink);stroke-width:2.5}.lab{font:bold 30px Arial,Helvetica,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}.lab.to{fill:var(--blue)}
+#rose{display:grid;grid-template-columns:repeat(3,minmax(76px,104px));gap:8px;justify-content:center;margin:12px 0}#rose button{min-height:58px;gap:6px;font-size:18px}#rose span{font-size:24px;line-height:1}#rose.off{visibility:hidden}#deck{position:relative}#next{position:absolute;top:0;left:50%;transform:translateX(-50%);min-width:210px;min-height:58px;font-size:20px;z-index:1}#rose .hub{font-size:15px;font-weight:bold;align-self:center;text-align:center}
+#when{font-weight:bold;color:var(--flight)}#trips button{font-size:16px}#q{margin-top:8px}#prog{height:12px;border-radius:6px;background:#fff;border:2px solid var(--line);overflow:hidden;margin:8px 0}#prog i{display:block;height:100%;background:var(--orange);width:0}
+@media(max-width:500px){h1{margin:0}#intro{display:none}#trips{gap:6px;margin:6px 0}#trips button{font-size:14px;padding:6px 10px}#q{font-size:19px;margin-bottom:4px}#rose{gap:6px;margin:8px 0}#rose button{min-height:52px}}@media(min-width:700px){#say{font-size:20px}}</style></head><body><main>
+<div class="bar"><a href="/games/flight-passport">◀ My Flight Passport</a><span id="ctl" class="row" style="margin:0"></span></div>
+<h1>Follow the Spirit</h1>
+<p id="intro">Fly the three great journeys of the Spirit of St. Louis. You are the navigator!</p>
+<div id="trips" class="row" role="group" aria-label="Pick a trip"></div>
+<div id="play"><span id="when"></span><div id="prog" aria-hidden="true"><i></i></div>
+<h2 id="q" tabindex="-1"></h2>
+<svg id="map" viewBox="0 0 700 440" aria-hidden="true"></svg>
+<div id="say" class="say" role="status" aria-live="polite"></div>
+<div id="deck"><button id="next" class="main" hidden>Fly on</button><div id="rose" role="group" aria-label="Compass: which way will you fly?"><button data-d="NW"></button><button data-d="N"></button><button data-d="NE"></button><button data-d="W"></button><span class="hub" id="hub" aria-hidden="true">N is up</span><button data-d="E"></button><button data-d="SW"></button><button data-d="S"></button><button data-d="SE"></button></div></div></div>
+<div id="win" class="win pop" hidden><h2 id="wt" tabindex="-1"></h2><img src="/games/follow-the-spirit/lib/spirit.svg" alt="" width="150" height="125"><p id="wn"></p><p id="score"></p>
+<div class="row" style="justify-content:center"><button id="more" class="main">Next trip</button><a id="stamp" class="btn main" href="/games/flight-passport?stamp=spirit" hidden>Get my stamp</a><button id="again">Fly it again</button></div></div>
+<p><b>Your turn:</b> Students in Tampa Bay are getting ready to build their own airplane. It’s called the Spirit of Tampa Bay. What would you name yours?</p>
+<details class="grown"><summary>For grown-ups</summary><div><p>Children practice reading a map and the eight compass directions. North is always up. There is no timer and no losing. A wrong turn gets a hint and another try. Finished trips are saved on this device only, and nothing is sent to us.</p>
+<p>The game leaves out many of the real stops, and the lines are simpler than the real paths. The full list and maps are on <a href="/lindbergh-100#flights">our Lindbergh page</a>.</p>
+<p>This game is about the airplane and its journeys. Later in life, Charles Lindbergh spoke against the U.S. entering World War II and shared views about race that were wrong and hurtful. If your child asks, that is worth talking about.</p>
+<p><b>Sources:</b> the flight log in Lindbergh’s book <i>The Spirit of St. Louis</i>; Smithsonian National Air and Space Museum. No group named here endorses this game.</p></div></details>
+</main><footer>Mission Aviation Academy<br>© 2026 Infinity Aero Club Tampa Bay, Inc. All rights reserved.<br>Mission Aviation Academy is the academic division of Infinity Aero Club Tampa Bay, Inc., a Florida 501(c)(3) nonprofit · EIN 85-1110607 · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</footer>
+<script src="/games/follow-the-spirit/lib/kit.js"></script><script src="/games/follow-the-spirit/maps.js"></script><script src="/games/follow-the-spirit/game.js"></script></body></html>

@@ -19,6 +19,8 @@ const GHL_NOTES_ENDPOINT = (contactId) =>
   `https://services.leadconnectorhq.com/contacts/${encodeURIComponent(contactId)}/notes`;
 const GHL_TAGS_ENDPOINT = (contactId) =>
   `https://services.leadconnectorhq.com/contacts/${encodeURIComponent(contactId)}/tags`;
+const GHL_TASKS_ENDPOINT = (contactId) =>
+  `https://services.leadconnectorhq.com/contacts/${encodeURIComponent(contactId)}/tasks`;
 const GHL_API_VERSION = "2021-07-28";
 
 // Each form maps to the tags that fire its GHL workflow, and where the
@@ -63,6 +65,7 @@ const FORMS = {
     source: "Website — Gifts, visits and sponsorships",
     redirect: "/thanks-offers",
     note: "Request from the offers page",
+    task: true,
     noteFields: { "Would like": "offer", "Organization": "organization", "Message": "message" },
     offers: [
       "gift-certificate",
@@ -327,6 +330,26 @@ module.exports = async (req, res) => {
         // family to call rather than let a registration go half-recorded.
         console.error("GHL note not saved", { form: body.form, contactId, status: saved.status });
         return fail(req, res, 502, "We saved your contact details but could not finish the registration. Please call 813-445-8889 so we can complete it.");
+      }
+    }
+
+    // A to-do in GoHighLevel, due tomorrow, so a request can't be missed. The
+    // visitor's request is already saved, so a failure here is only logged.
+    if (form.task) {
+      try {
+        const task = await fetch(GHL_TASKS_ENDPOINT(contactId), {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            title: `Reply: ${body.offer} request from the website`,
+            body: note,
+            dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+            completed: false,
+          }),
+        });
+        if (!task.ok) console.error("GHL task not created", { form: body.form, contactId, status: task.status });
+      } catch (err) {
+        console.error("GHL task not created", err);
       }
     }
 
