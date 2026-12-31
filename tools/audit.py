@@ -17,7 +17,9 @@ SKIP_NAV = {"404.html", "admissions-thank-you.html", "co-op-thank-you.html",
             "thanks-preorder.html", "thanks-tpa.html", "thanks-info-session.html", "thanks-yaf-waitlist.html",
             "takeflightwithus/index.html",  # standalone
             "bhm2027/index.html",           # standalone event page
-            "quiz/index.html", "quiz/day3.html"}
+            "quiz/index.html", "quiz/day3.html",
+            # children's games: no site menu or outside requests, on purpose
+            "games/periscope-pilot/index.html", "games/cap-match/index.html", "games/glider-lab/index.html"}
 REDIRECT_ONLY = {"donate.html", "takeflightwithus/index.html"}  # pure meta-refresh redirects, skip all content checks
 
 findings = {"HIGH": [], "MEDIUM": [], "LOW": [], "INFO": []}
