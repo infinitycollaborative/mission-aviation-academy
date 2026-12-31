@@ -95,8 +95,7 @@
   .email-form button { background: var(--gold); color: var(--navy); border: none; padding: 14px 28px; font-size: 14px; font-weight: 700; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; border-radius: 3px; cursor: pointer; }
   .email-form button:hover { background: #e8b82e; }
   .form-note { font-size: 12px; color: #8899AA; font-family: Arial, sans-serif; }
-  .success-msg { display: none; background: rgba(26,122,58,0.2); border: 1px solid #4CAF50; color: #4CAF50; padding: 16px 24px; border-radius: 3px; font-family: Arial, sans-serif; font-size: 15px; margin-top: 12px; }
-  .error-msg { display: none; color: #FF8A80; font-family: Arial, sans-serif; font-size: 14px; margin-top: 8px; }
+  .error-msg { flex-basis: 100%; color: #FF8A80; font-family: Arial, sans-serif; font-size: 14px; margin-top: 8px; }
   footer { background: #060f1e; padding: 30px 20px; text-align: center; }
   footer p { font-size: 12px; color: #556; font-family: Arial, sans-serif; line-height: 1.8; }
   footer a { color: var(--gold); text-decoration: none; }
@@ -247,17 +246,14 @@ body footer p { color: #8f8f9b; }
     <p class="cta-sub">The digital book is $19.99, emailed to you right after you pay. The printed book launches February 2, 2027.</p>
     <p style="margin-bottom:36px;"><a href="/store" class="btn-primary" style="margin-right:0;">Go to the Book Store</a></p>
     <p class="cta-sub" style="margin-bottom:16px;">Waiting for the paperback or hardcover? Leave your email.</p>
-    <!-- Formspree emails each signup to the address set on form maeqejkp. Works without JS too (plain POST). -->
-    <form class="email-form" id="notifyForm" action="https://formspree.io/f/maeqejkp" method="POST">
-      <input type="hidden" name="_subject" value="YAB Pre-Order Notification Request">
-      <input type="hidden" name="source" value="yab-preorder">
-      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-      <input type="email" name="email" id="emailInput" placeholder="Your email address" required>
+    <form class="email-form" data-signup action="/api/lead" method="POST">
+      <input type="hidden" name="form" value="yab-paper-waitlist">
+      <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="email" name="email" id="emailInput" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
       <button type="submit">Notify Me</button>
+      <p class="error-msg" data-status role="status" aria-live="polite"></p>
     </form>
     <p class="form-note">No spam. One email when paper copies are available.</p>
-    <div class="success-msg" id="successMsg">✓ You're on the list. We'll email you when paper copies are ready.</div>
-    <div class="error-msg" id="errorMsg">Something went wrong. Please email <a href="mailto:admissions@missionaviationacademy.org?subject=YAB%20Pre-Order%20Notification%20Request" style="color:#FF8A80;">admissions@missionaviationacademy.org</a> and we'll add you.</div>
     <div class="cta-contact">
       <strong style="color:white;">Questions? Bulk orders? School licensing?</strong><br>
       <a href="tel:8134458889">(813) 445-8889</a> &nbsp;|&nbsp;
@@ -278,26 +274,6 @@ body footer p { color: #8f8f9b; }
   </p>
 </footer>
 
-<script>
-document.getElementById('notifyForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  var form = this;
-  var btn = form.querySelector('button');
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-  document.getElementById('errorMsg').style.display = 'none';
-  fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-    .then(function(res) {
-      if (!res.ok) throw new Error('status ' + res.status);
-      form.style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
-    })
-    .catch(function() {
-      btn.textContent = 'Notify Me';
-      btn.disabled = false;
-      document.getElementById('errorMsg').style.display = 'block';
-    });
-});
-</script>
+<script src="/signup.js" defer></script>
 </body>
 </html>

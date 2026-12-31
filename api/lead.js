@@ -42,6 +42,13 @@ const FORMS = {
     source: "Website — Career Pathway Guide list",
     redirect: "/thanks-guide",
   },
+  // Wants one email when the printed book opens (Feb 2, 2027). The page promises
+  // only that, so it must not carry website-signup.
+  "yab-paper-waitlist": {
+    tags: ["yab-paper-waitlist"],
+    source: "Website — Your Aviation Blueprint paper copies",
+    redirect: "/thanks-paper-book",
+  },
   "rte-preorder": {
     tags: ["rte-preorder-waitlist", "website-signup"],
     source: "Website — Ricky the Explorer pre-order",
