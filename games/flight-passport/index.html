@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Passport | Ricky the Explorer</title>
+<meta name="description" content="Play Ricky’s free games, collect stamps and print your Junior Explorer certificate.">
+<link rel="canonical" href="https://www.missionaviationacademy.org/games/flight-passport">
+<meta property="og:title" content="Flight Passport | Ricky the Explorer"><meta property="og:description" content="Play Ricky’s free games, collect stamps and print your Junior Explorer certificate."><meta property="og:url" content="https://www.missionaviationacademy.org/games/flight-passport"><meta property="og:image" content="https://www.missionaviationacademy.org/images/game-flight-passport.jpg"><meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/games/flight-passport/lib/wings.png"><link rel="stylesheet" href="/games/flight-passport/lib/base.css">
+<style>
+#stamps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.st{background:#fff;border:3px dashed var(--line);border-radius:18px;padding:10px;text-align:center;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:190px}
+.st img{width:88px;height:74px;object-fit:contain;filter:grayscale(1);opacity:.35}.st b{color:var(--blue)}.st small{font-size:15px}
+.st.on{border:4px solid var(--orange);background:#fffde0}.st.on img{filter:none;opacity:1;transform:rotate(-6deg)}
+.st.later{border-style:dotted;background:#e6e9ec;color:#4a4f55}.st.later b{color:#4a4f55}
+select{font:bold 18px Arial;min-height:48px;padding:6px 10px;border:2px solid var(--blue);border-radius:12px;background:#fff;max-width:100%}
+#cs{font-size:26px;color:var(--blue);font-weight:bold}#cert{display:none}
+@media(min-width:640px){#stamps{grid-template-columns:repeat(3,1fr)}}
+@media print{@page{size:letter landscape;margin:.4in}main>*:not(#cert){display:none!important}main{max-width:none;padding:0}
+#cert{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:7.5in;border:10px double #3645A2;border-radius:20px;padding:.25in;page-break-inside:avoid;overflow:hidden}
+#cert img{width:3in;height:auto}#cert h2{font-size:44px;margin:4px;color:#3645A2}#cert p{font-size:22px;margin:5px}#cert .n{font-size:46px;font-weight:bold;color:#25221F}#cert small{font-size:13px}}</style></head><body><main>
+<div class="bar noprint"><a href="/books#games">◀ All games</a><span id="ctl" class="row" style="margin:0"></span></div>
+<h1>Flight Passport</h1><p id="how">Play a game. Earn a stamp. Fill the page and print your certificate!</p>
+<div class="card"><h2 style="margin-top:0">Pick your callsign</h2><p>A callsign is a pilot’s nickname. Make up a fun one.</p>
+<div class="row"><label>First word<br><select id="w1"></select></label><label>Second word<br><select id="w2"></select></label><button id="mix">Surprise me</button></div>
+<p>Your callsign: <span id="cs" role="status" aria-live="polite"></span></p></div>
+<div id="stamps"></div>
+<div id="say" class="say" role="status" aria-live="polite"></div>
+<div class="row"><button id="print" class="main" disabled>Print my certificate</button><button id="fresh">Start a new passport</button></div>
+<section id="cert" aria-hidden="true"><img src="/games/flight-passport/lib/wings.png" alt=""><h2>Junior Explorer</h2><p>This certificate goes to</p><p class="n" id="cn"></p><p>for finishing every game in the Flight Passport.</p><p><b>Fly light, fly smart, and fly brave!</b></p><p>Date: ____________________</p><small>Ricky the Explorer · a Mission Aviation Academy book · Magic Happened.<br>© 2026 Infinity Aero Club Tampa Bay, Inc. All rights reserved. For fun. Not a pilot or drone certificate.</small></section>
+<details class="grown noprint"><summary>For grown-ups</summary><div><p>Stamps and the callsign stay on this device. Nothing is sent to us. Clearing the browser starts a new passport.</p><p>For ages 13 and up: <a href="/games/career-compass">Career Compass</a>, a two-minute quiz about aviation jobs.</p></div></details>
+</main><footer>Ricky the Explorer · a Mission Aviation Academy book · Magic Happened.<br>© 2026 Infinity Aero Club Tampa Bay, Inc. All rights reserved.<br>Mission Aviation Academy is the academic division of Infinity Aero Club Tampa Bay, Inc., a Florida 501(c)(3) nonprofit · EIN 85-1110607 · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</footer>
+<script src="/games/flight-passport/lib/kit.js"></script><script src="/games/flight-passport/game.js"></script></body></html>
