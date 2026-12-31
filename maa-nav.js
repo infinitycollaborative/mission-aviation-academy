@@ -262,8 +262,9 @@
       </div>
     `;
 
-    // Insert at top of body
+    // Insert at top of body, and give back the space held for it
     document.body.insertBefore(nav, document.body.firstChild);
+    if (hold) hold.remove();
 
     function iframes() { return document.querySelectorAll('iframe'); }
 
@@ -331,7 +332,12 @@
     window.addEventListener('pageshow', () => { closeDropdowns(); closeMobileMenu(); });
   }
 
+  // Hold the menu's height while the page loads, so nothing jumps when it appears
+  let hold = null;
   if (document.readyState === 'loading') {
+    hold = document.createElement('style');
+    hold.textContent = 'body::before{content:"";display:block;height:67px;background:#0D2240}';
+    document.head.appendChild(hold);
     document.addEventListener('DOMContentLoaded', inject);
   } else {
     inject();

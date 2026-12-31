@@ -35,14 +35,15 @@
 ## Nav architecture (current — post Oct 2026 deploy)
 - **Do NOT** add `<nav class="maa-site-nav">` HTML blocks — old architecture, retired.
 - **Do NOT** link `maa-nav.css` — retired.
-- **Do** add `<script src="/maa-nav.js"></script>` in `<head>` on every new page.
+- **Do** add `<script src="/maa-nav.js"></script>` in `<head>` on every new page. No `defer` or `async`: the page jumps when the menu appears.
 
 ## Key stats / content (update here when changed)
 - FAA credentials issued: **752** (Dec 26, 2026: about 725 TRUST, 23 Part 107, 2 private pilot, 2 LSRM). First solos: **12**, always counted apart. FAA workforce grants ($1.3M) are submitted, not awarded: never call them active
 - Students flown: **1,380+**
+- Tuskegee mentor: Lt. Col. George **Edward** Hardy (Class 44-H-SE; died Sept 2025), never "Spencer"
 - SUFS cycle value: **$8,000/student/cycle**
 - B.O.S.S. Moves — always formatted as "B.O.S.S. Moves" (not "BOSS MOVES")
-- Phone: **813-445-8889** (never 8899). Facility ZIP: **33559** (not 33544).
+- Phone: **813-445-8889** (never 8899). Toll-free (833) FLY-STEM links must dial `tel:+18333597836`. Facility ZIP: **33559** (not 33544).
 - Site contact email: `admissions@missionaviationacademy.org` (flyers also use `info@infinityaeroclubtampa.org`).
 
 ## Books (updated Dec 2026)

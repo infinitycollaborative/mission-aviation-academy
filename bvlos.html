@@ -11,7 +11,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <meta name="description" content="iACT/MAA 5G BVLOS & FAA Part 108 operator pipeline partnership brief. Florida's only registered drone apprenticeship. RAPIDS 0167. First-mover partner opportunity.">
 <link rel="canonical" href="https://www.missionaviationacademy.org/bvlos">
-<script src="/maa-nav.js" defer></script>
+<script src="/maa-nav.js"></script>
 <style>
 
   :root{--navy:#0A2240;--yellow:#FFD100;--red:#8B0000;--white:#FFFFFF;--light:#F4F6F9;--mid:#D0D7E2;--blue:#1a4a7a;--teal:#0d6e6e;}
@@ -284,6 +284,7 @@
 <script>
   new QRCode(document.getElementById("qr-partner"),{text:"https://www.missionaviationacademy.org/enroll",width:62,height:62,colorDark:"#0A2240",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
   new QRCode(document.getElementById("qr-cal"),{text:"https://calendly.com/admissions-missionaviationacademy/new-meeting",width:62,height:62,colorDark:"#8B0000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
+  document.querySelectorAll("#qr-partner img,#qr-cal img").forEach(function(i){i.alt=i.closest("#qr-cal")?"QR code to book a meeting":"QR code to the enrollment page";});
 </script>
 </body>
 </html>
