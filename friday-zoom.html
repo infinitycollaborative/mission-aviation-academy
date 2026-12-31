@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://www.missionaviationacademy.org/friday-zoom">
+<title>Free Friday Zoom at 4pm | Mission Aviation Academy</title>
+<meta name="description" content="Meet us online before you visit. Free Zoom call every Friday, 4 to 5pm Eastern, about classes, prices, scholarships and Saturdays at the airfield.">
+<meta property="og:title" content="Free Friday Zoom at 4pm | Mission Aviation Academy">
+<meta property="og:description" content="Meet us online before you visit. Free Zoom call every Friday, 4 to 5pm Eastern, about classes, prices, scholarships and Saturdays at the airfield.">
+<meta property="og:url" content="https://www.missionaviationacademy.org/friday-zoom">
+<meta property="og:image" content="https://www.missionaviationacademy.org/images/open-house-flyer.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --navy:#0D2240; --gold:#C9A227; --sky:#1A7A8A; --light:#F7F4EE; --white:#FFFFFF; --text:#1A1A1A; --mid:#5A5A5A; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body { font-family: Georgia, serif; color: var(--text); background: var(--white); line-height: 1.65; }
+  .wrap { max-width: 34rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; text-align: center; }
+  .check { width: 54px; height: 54px; border-radius: 50%; background: var(--gold); color: var(--navy);
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 1.4rem; }
+  h1 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); color: var(--navy); margin-bottom: .8rem; line-height: 1.2; }
+  p { color: var(--mid); margin-bottom: 1.2rem; }
+  .next { background: var(--light); border-top: 3px solid var(--gold); padding: 1.6rem 1.4rem; margin-top: 2.5rem; text-align: left; }
+  .next h2 { font-family: Arial, sans-serif; font-size: .95rem; color: var(--navy); margin-bottom: .5rem; }
+  .next p { font-size: .9rem; margin-bottom: .8rem; }
+  .next a { color: var(--sky); font-family: Arial, sans-serif; font-size: .9rem; text-decoration: none; font-weight: bold; }
+  .back { background: var(--navy); padding: 2rem; text-align: center; }
+  .back a { color: var(--gold); font-family: Arial, sans-serif; text-decoration: none; font-size: .88rem; }
+  form { text-align: left; background: var(--light); border-top: 3px solid var(--gold); padding: 1.6rem 1.4rem; }
+  label { display: block; font: bold .9rem Arial, sans-serif; color: var(--navy); margin-bottom: 1rem; }
+  small { font-weight: normal; color: var(--mid); }
+  input, select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem; font: 1rem Arial, sans-serif; color: var(--text); background: #fff; border: 1px solid #767676; border-radius: 4px; }
+  button[type=submit] { width: 100%; padding: .9rem; background: var(--gold); color: var(--navy); border: 0; border-radius: 4px; font: bold 1rem Arial, sans-serif; cursor: pointer; }
+  .note { font: .85rem/1.5 Arial, sans-serif; margin: .8rem 0 0; }
+</style>
+<script src="/maa-nav.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <h1>Meet us on Zoom, Fridays at 4pm</h1>
+  <p>Free, every Friday from 4 to 5pm Eastern. Ask about classes, prices and scholarships, and hold a seat for Saturday.</p>
+  <form data-signup action="/api/lead" method="POST">
+    <input type="hidden" name="form" value="friday-zoom">
+    <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Which Friday?<select name="friday" id="friday" required><option>The next Friday</option></select></label>
+    <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Phone <small>(optional)</small><input type="tel" name="phone" autocomplete="tel"></label>
+    <label>What are you interested in?<select name="interest"><option>Not sure yet</option><option>Saturday classes</option><option>Drone training</option><option>Youth Aircraft Factory</option><option>Learning to fly</option><option>Scholarships</option></select></label>
+    <label>Any questions? <small>(optional)</small><textarea name="message" rows="3" maxlength="800"></textarea></label>
+    <button type="submit">Sign me up</button>
+    <p class="note" data-status role="status" aria-live="polite"></p>
+    <p class="note">On the next page, you&rsquo;ll get the Zoom link. For adults 18 and older. Please leave out children&rsquo;s names. See our <a href="/privacy">privacy policy</a>.</p>
+  </form>
+</main>
+<div class="back"><a href="/">&larr; Back to the home page</a></div>
+<script>
+/* The next four Fridays, by Tampa time. Today counts until the call ends at 5pm. */
+(function () {
+  var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  var add = (12 - now.getDay()) % 7, pick = document.getElementById('friday');
+  if (!add && now.getHours() >= 17) add = 7;
+  pick.textContent = '';
+  for (var n = 0; n < 4; n++) {
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add + 7 * n);
+    pick.add(new Option(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ', 4pm'));
+  }
+})();
+</script>
+<script src="/signup.js" defer></script>
+<footer style="background:#060f1e;padding:20px;text-align:center;">
+  <p style="font-size:11px;color:#81818e;font-family:Arial,sans-serif;line-height:1.8;">
+    Infinity Aero Club Tampa Bay, Inc. (iACT / MAA) &nbsp;&middot;&nbsp; 501(c)(3) Nonprofit &nbsp;&middot;&nbsp; EIN 85-1110607<br>
+    iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate.
+  </p>
+</footer>
+</body>
+</html>

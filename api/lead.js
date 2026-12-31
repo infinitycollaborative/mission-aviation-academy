@@ -46,6 +46,16 @@ const FORMS = {
   },
   // Wants one email when the printed book opens (Feb 2, 2027). The page promises
   // only that, so it must not carry website-signup.
+  // The site signs people up first so the team knows who is coming; the
+  // thank-you page then sends them to Zoom for the link.
+  "friday-zoom": {
+    tags: ["friday-zoom"],
+    source: "Website — Friday Zoom preview, 4pm",
+    redirect: "/thanks-friday-zoom",
+    note: "Signed up for the Friday 4pm Zoom preview",
+    noteFields: { "Friday": "friday", "Interested in": "interest", "Question": "message" },
+    task: (body) => `Friday Zoom sign-up: ${clean(body.friday, 60) || "next Friday"}`,
+  },
   "yab-paper-waitlist": {
     tags: ["yab-paper-waitlist"],
     source: "Website — Your Aviation Blueprint paper copies",
@@ -65,7 +75,7 @@ const FORMS = {
     source: "Website — Gifts, visits and sponsorships",
     redirect: "/thanks-offers",
     note: "Request from the offers page",
-    task: true,
+    task: (body) => `Reply: ${body.offer} request from the website`,
     noteFields: { "Would like": "offer", "Organization": "organization", "Message": "message" },
     offers: [
       "gift-certificate",
@@ -333,15 +343,15 @@ module.exports = async (req, res) => {
       }
     }
 
-    // A to-do in GoHighLevel, due tomorrow, so a request can't be missed. The
-    // visitor's request is already saved, so a failure here is only logged.
+    // A to-do in GoHighLevel, due tomorrow, so nobody is missed. The visitor's
+    // details are already saved, so a failure here is only logged.
     if (form.task) {
       try {
         const task = await fetch(GHL_TASKS_ENDPOINT(contactId), {
           method: "POST",
           headers,
           body: JSON.stringify({
-            title: `Reply: ${body.offer} request from the website`,
+            title: form.task(body),
             body: note,
             dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
             completed: false,
