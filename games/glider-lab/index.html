@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glider Lab | Ricky the Explorer</title>
+<meta name="description" content="Change one thing at a time and test a paper glider. A free game for ages 7 to 12.">
+<link rel="canonical" href="https://www.missionaviationacademy.org/games/glider-lab">
+<meta property="og:title" content="Glider Lab | Ricky the Explorer"><meta property="og:description" content="Change one thing at a time and test a paper glider. A free game for ages 7 to 12."><meta property="og:url" content="https://www.missionaviationacademy.org/games/glider-lab"><meta property="og:image" content="https://www.missionaviationacademy.org/images/game-glider-lab.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/games/glider-lab/lib/glider.png"><link rel="stylesheet" href="/games/glider-lab/lib/base.css">
+<style>#sky{width:100%;display:block;border:3px solid var(--blue);border-radius:14px}fieldset{border:2px solid var(--line);border-radius:12px;background:#fff;margin:10px 0;padding:6px 10px 10px}legend{font-weight:bold;color:var(--flight)}fieldset .row{margin:4px 0}fieldset button{font-size:16px;padding:8px 11px}button[aria-pressed=true]{background:var(--blue);color:#fff}button[aria-pressed=true]::before{content:"✓ "}#fair{font-weight:bold}</style></head><body><main>
+<div class="bar noprint"><a href="/books#games">◀ All games</a><span id="ctl" class="row" style="margin:0"></span></div>
+<h1>Glider Lab</h1><p>A fair test changes one thing at a time.</p>
+<div id="levels" class="row" role="group" aria-label="Missions"></div><h2 id="name"></h2><p id="q"></p>
+<svg id="sky" viewBox="0 0 380 170" role="img" aria-label="Glider flight picture. The results are in the table below."></svg>
+<fieldset><legend>Wing size</legend><div class="row" id="ow"></div></fieldset>
+<fieldset><legend>Nose weight (paper folds)</legend><div class="row" id="on"></div></fieldset>
+<fieldset><legend>Throw</legend><div class="row" id="oa"></div></fieldset>
+<p id="fair" aria-live="polite"></p>
+<div class="row"><button id="go" class="main">Launch!</button><button id="reset">Clear the table</button></div>
+<div id="say" class="say" role="status" aria-live="polite"></div>
+<div id="win" class="win pop" hidden><h2>Good testing!</h2><img src="/games/glider-lab/lib/glider.png" alt="Paper glider"><p id="wn"></p><div class="row" style="justify-content:center"><button id="next" class="main">Next mission</button><a id="stamp" class="btn main" href="/books#games" hidden>More games</a></div></div>
+<h2>My results</h2><div style="overflow-x:auto"><table><thead><tr><th scope="col">Try</th><th scope="col">Wing</th><th scope="col">Nose</th><th scope="col">Throw</th><th scope="col">Meters</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>This is a pretend glider. Fold a real one and test it too. Will it do the same thing?</p>
+<details class="grown"><summary>For grown-ups</summary><div><p>The flights use a simple made-up model, so a real paper glider will give different numbers. That is a good thing to talk about. When you fold one, add nose weight only by folding paper. Do not use clips, coins or clay.</p><p>Learn about the book: <a rel="noopener" href="https://www.missionaviationacademy.org/ricky">missionaviationacademy.org/ricky</a></p></div></details>
+</main><footer>Ricky the Explorer · a Mission Aviation Academy book · Magic Happened.<br>© 2026 Infinity Aero Club Tampa Bay, Inc. All rights reserved.<br>Mission Aviation Academy is the academic division of Infinity Aero Club Tampa Bay, Inc., a Florida 501(c)(3) nonprofit · EIN 85-1110607 · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</footer>
+<script src="/games/glider-lab/lib/kit.js"></script><script src="/games/glider-lab/game.js"></script></body></html>

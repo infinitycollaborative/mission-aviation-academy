@@ -71,6 +71,15 @@
     .merch-soon { display: inline-block; background: #C9A227; color: #0D2240; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 4px; margin: 12px 0 8px; }
     .merch-card h3 { font-size: 17px; font-weight: 800; color: #0D2240; margin: 0 0 4px; }
     .merch-card p { font-size: 14px; color: #4b5563; margin: 0; line-height: 1.5; }
+    #games { margin-bottom: 56px; scroll-margin-top: 90px; }
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .game-card { display: flex; flex-direction: column; border: 2px solid #3645A2; border-radius: 12px; overflow: hidden; background: #fff; color: #25221F; text-decoration: none; }
+    .game-card:hover, .game-card:focus-visible { box-shadow: 0 6px 18px rgba(13,34,64,0.25); }
+    .game-card img { display: block; width: 100%; height: auto; border-bottom: 2px solid #3645A2; }
+    .game-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; font-size: 15px; line-height: 1.5; flex: 1; }
+    .game-body strong { font-size: 18px; color: #3645A2; line-height: 1.2; }
+    .game-age { font-size: 14px; font-weight: 700; }
+    .game-play { margin-top: auto; background: #3645A2; color: #fff; font-weight: 700; text-align: center; padding: 12px; border-radius: 8px; }
     .site-footer { background: #0D2240; padding: 24px 40px; margin-top: 0; }
     .footer-legal { font-size: 12px; color: rgba(255,255,255,0.3); text-align: center; line-height: 1.7; }
     @media (max-width: 600px) {
@@ -210,6 +219,17 @@ body .price-note { color: #6a6f77; }
     </div>
 
   </div>
+
+  <!-- FREE GAMES -->
+  <section id="games">
+    <h2 class="section-h">Play free Ricky games</h2>
+    <p class="section-sub" style="font-size:15px;color:#4b5563;">Free to play on a phone, tablet or computer. No sign-up and no ads. The games don&rsquo;t ask for names or send anything a child does.</p>
+    <div class="game-grid">
+      <a class="game-card" href="/games/periscope-pilot"><img src="/images/game-periscope-pilot.jpg" alt="Periscope Pilot game: mirrors bend a beam of light around a blocked window" width="800" height="500" loading="lazy"><span class="game-body"><strong>Periscope Pilot</strong><span class="game-age">Ages 6 to 11</span><span>Turn two mirrors to help a pilot see past a blocked window.</span><span class="game-play">Play Periscope Pilot</span></span></a>
+      <a class="game-card" href="/games/cap-match"><img src="/images/game-cap-match.jpg" alt="William&rsquo;s Cap Match game: cards with a cap, planes and pilot wings" width="800" height="500" loading="lazy"><span class="game-body"><strong>William&rsquo;s Cap Match</strong><span class="game-age">Ages 5 to 8</span><span>Flip the cards and find the pairs. No timer, no losing.</span><span class="game-play">Play William&rsquo;s Cap Match</span></span></a>
+      <a class="game-card" href="/games/glider-lab"><img src="/images/game-glider-lab.jpg" alt="Glider Lab game: a paper glider flying across the sky" width="800" height="500" loading="lazy"><span class="game-body"><strong>Glider Lab</strong><span class="game-age">Ages 7 to 12</span><span>Change one thing at a time and see how far your glider flies.</span><span class="game-play">Play Glider Lab</span></span></a>
+    </div>
+  </section>
 
   <!-- MORE ADVENTURES COMING SOON -->
   <div style="background:linear-gradient(135deg,#0D2240 0%,#1a3a5c 100%);border-radius:14px;padding:28px 32px;margin-bottom:56px;">
