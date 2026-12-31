@@ -149,6 +149,7 @@
       label: 'Programs', items: [
         { href: '/saturday',        label: 'Saturday Open House',      badge: 'Free',    badgeColor: '#1A5C2A' },
         { href: '/programs',        label: 'All Programs' },
+        { href: '/courses-and-fees', label: 'Courses & Fees' },
         { href: '/scholarships',    label: 'Scholarships & SUFS' },
         { href: '/sufs',             label: 'SUFS Calculator',            badge: '$0', badgeColor: '#16a34a' },
         { sep: true },
