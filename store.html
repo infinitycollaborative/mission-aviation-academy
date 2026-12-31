@@ -171,17 +171,17 @@
       <dl><dt>Paperback, in black and white</dt><dd>$24.99</dd><dt>Hardcover, in color</dt><dd>$39.99</dd></dl>
     </div>
     <div>
-      <form id="paperForm" action="https://formspree.io/f/maeqejkp" method="POST">
-        <input type="hidden" name="_subject" value="Tell me when the paper book is available">
-        <input type="hidden" name="source" value="store-paper-copies">
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form data-signup action="/api/lead" method="POST">
+        <input type="hidden" name="form" value="yab-paper-waitlist">
+        <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="paperEmail">Your email</label>
         <div class="field">
           <input type="email" name="email" id="paperEmail" autocomplete="email" required>
           <button class="btn btn-navy" type="submit">Tell me</button>
         </div>
+        <p class="note" data-status role="status" aria-live="polite"></p>
       </form>
-      <p class="note" id="paperMsg" role="status">One email when paper copies are ready.</p>
+      <p class="note">One email when paper copies are ready.</p>
       <p class="note">Ordering 10 or more for a school or group? <a href="mailto:admissions@missionaviationacademy.org?subject=YAB%20Bulk%20Order">Email us for bulk copies</a>.</p>
     </div>
   </div>
@@ -240,14 +240,7 @@ document.querySelectorAll('[data-buy]').forEach(function (a) {
   if (url) { a.href = url; return; }
   a.addEventListener('click', function (e) { e.preventDefault(); a.textContent = 'Not open yet'; });
 });
-document.getElementById('paperForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = this, b = f.querySelector('button'), m = document.getElementById('paperMsg');
-  b.disabled = true;
-  fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
-    .then(function (r) { if (!r.ok) throw 0; f.style.display = 'none'; m.textContent = "You're on the list. We'll email you when paper copies are ready."; })
-    .catch(function () { b.disabled = false; m.textContent = "That didn't go through. Try again, or email admissions@missionaviationacademy.org."; });
-});
 </script>
+<script src="/signup.js" defer></script>
 </body>
 </html>

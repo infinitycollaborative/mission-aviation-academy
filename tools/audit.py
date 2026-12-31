@@ -50,7 +50,8 @@ sitemap_paths = set(loc.rstrip("/") for loc in sitemap_locs)
 PUBLIC_SKIP_SITEMAP = {
     "404", "admissions-thank-you", "co-op-thank-you",
     "family-enrollment-thank-you", "sponsor-thank-you",
-    "thanks-aerospace", "thanks-arc", "thanks-guide", "thanks-preorder", "thanks-tpa", "thanks-info-session", "thanks-yaf-waitlist", "thanks-mentoring", "thanks-drone-downloads",
+    "thanks-aerospace", "thanks-arc", "thanks-guide", "thanks-preorder", "thanks-tpa", "thanks-info-session", "thanks-yaf-waitlist", "thanks-mentoring", "thanks-drone-downloads", "thanks-paper-book",
+    "catalog", "remember",  # kept out of search with noindex
     "partner-intake", "sponsor-intake",
     "index",          # homepage is in sitemap as bare /
     "takeflightwithus",  # standalone event page, not in main sitemap

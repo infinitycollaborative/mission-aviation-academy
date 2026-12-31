@@ -10,7 +10,5 @@ Disallow: /thanks-aerospace
 Disallow: /thanks-tpa
 Disallow: /thanks-yaf-waitlist
 Disallow: /thanks-info-session
-Disallow: /remember
-Disallow: /catalog
 
 Sitemap: https://www.missionaviationacademy.org/sitemap.xml
