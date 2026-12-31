@@ -61,6 +61,27 @@
 body{font-family:'Segoe UI',Arial,sans-serif;color:var(--navy);line-height:1.6;background:#fff;}
 
 
+/* SPIRIT STORY */
+.spirit{background:#f7f3e6;}
+.spirit .section{padding-top:64px;padding-bottom:64px;}
+.spirit .section-sub{max-width:720px;color:#3d4654;}
+.spirit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px;}
+.spirit-card{background:#fff;border:1px solid #e2d9bd;border-radius:12px;overflow:hidden;}
+.spirit-card img{display:block;width:100%;height:230px;object-fit:cover;background:#0a2240;}
+.spirit-card img.whole{object-fit:contain;}
+.spirit-card div{padding:18px 20px 20px;}
+.spirit-card h3{font-size:20px;line-height:1.25;margin-bottom:8px;}
+.spirit-card p{font-size:16px;color:#3d4654;margin-bottom:10px;}
+.spirit-card a{display:inline-block;padding:10px 0;color:var(--navy);font-weight:700;}
+.spirit-card small{display:block;font-size:13px;color:#5b6472;}
+.spirit-italy{display:grid;grid-template-columns:2fr 3fr;gap:26px;align-items:center;margin-top:28px;background:#0a2240;color:#fff;border-radius:12px;padding:24px;}
+.spirit-italy img{display:block;width:100%;height:auto;border-radius:8px;}
+.spirit-italy h3{font-size:24px;line-height:1.25;margin-bottom:10px;color:#fff;}
+.spirit-italy p{font-size:17px;margin-bottom:10px;}
+.spirit-italy small{font-size:13px;color:#d5dbe5;}
+.spirit-close{margin-top:28px;font-size:18px;max-width:720px;}
+@media(max-width:820px){.spirit-italy{grid-template-columns:1fr;padding:18px;}.spirit-grid{grid-template-columns:1fr;}.spirit .section{padding-left:20px;padding-right:20px;}}
+
 /* HERO */
 .hero{background:linear-gradient(160deg,#061628 0%,#0a2240 50%,#102e55 100%);min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 24px;position:relative;overflow:hidden;}
 .hero::before{content:'✈';position:absolute;font-size:420px;opacity:0.035;bottom:-80px;right:-60px;transform:rotate(-15deg);line-height:1;}
@@ -275,6 +296,55 @@ body .section-label { color: #856b1a; }
       <div class="col-desc">Fly a simulator on day one, then your own drone. Families come to First Flight Day.</div>
     </div>
   </div>
+</div>
+
+<!-- SPIRIT STORY -->
+<div class="spirit" id="spirit">
+<div class="section">
+  <div class="section-label">1927 to 2027</div>
+  <h2 class="section-title">From the Spirit of St. Louis to the Spirit of Tampa Bay</h2>
+  <p class="section-sub">In 1927, a small team in San Diego built an airplane that amazed the world. One hundred years later, young builders in Tampa Bay are working on one of their own.</p>
+  <div class="spirit-grid">
+    <article class="spirit-card">
+      <img src="/images/spirit-of-st-louis-1927.jpg" alt="The Spirit of St. Louis in a hangar in June 1927, with a crowd behind it" width="1010" height="757" loading="lazy">
+      <div>
+        <h3>1927: Built in 60 days</h3>
+        <p>Engineer Donald Hall designed the Spirit of St. Louis, working closely with pilot Charles Lindbergh. It made its first test flight 60 days after it was ordered.</p>
+        <p>On May 20 and 21, Lindbergh flew it from New York to Paris in 33&frac12; hours. It was the first solo nonstop flight across the Atlantic.</p>
+        <small>Photo: Library of Congress, June 1927</small>
+      </div>
+    </article>
+    <article class="spirit-card">
+      <img class="whole" src="/images/ricky-cover.jpg" alt="Cover of the book Ricky the Explorer: Takes a Magic Flight" loading="lazy">
+      <div>
+        <h3>The book: Ricky visits 1927</h3>
+        <p>In <em>Ricky the Explorer: Takes a Magic Flight</em>, a boy who misses his great-grandfather lands in a 1927 hangar where a legendary pilot is building the plane that will change aviation forever.</p>
+        <p>The real pilot had a fuel tank in front of him, so he used a periscope to see ahead. Can you help a pilot see?</p>
+        <a href="/games/periscope-pilot">Play Periscope Pilot, free</a><br>
+        <a href="/ricky">Meet Ricky</a>
+      </div>
+    </article>
+    <article class="spirit-card">
+      <img src="/images/spirit-of-tampa-bay-banner.jpg" alt="The Spirit of Tampa Bay banner hanging over the workbench at Mission Aviation Academy" width="1010" height="757" loading="lazy">
+      <div>
+        <h3>2027: The Spirit of Tampa Bay</h3>
+        <p>That is the name of our full-size kit airplane, an ICP Savannah SR. Youth Aircraft Factory students work on it with adult mentors.</p>
+        <p>We also have a second kit project, a Zenith CH 750. Students learn to read plans, measure, drill and rivet, the way airplane builders do.</p>
+        <small>Our workshop at Tampa North Aero Park</small>
+      </div>
+    </article>
+  </div>
+  <div class="spirit-italy">
+    <img src="/images/ramitelli-1944.jpg" alt="Five Tuskegee Airmen of the 332nd Fighter Group beside a P-51 Mustang at Ramitelli, Italy, in August 1944" width="711" height="555" loading="lazy">
+    <div>
+      <h3>Why an airplane from Italy matters to us</h3>
+      <p>In 1941, the first Black military pilots began training at Tuskegee, Alabama. From May 1944 until the war in Europe ended, the Tuskegee Airmen of the 332nd Fighter Group flew from Ramitelli, Italy.</p>
+      <p>Our Savannah SR kit is made in Italy too, by ICP. We honor the airmen on our Cessna, the <a href="/about#red-tail-roost" style="color:#f0cf5e;font-weight:700;">Red Tail Roost</a>, and we tell their story while students build.</p>
+      <small>Photo: Air Force Historical Research Agency. This is a history tribute. It doesn&rsquo;t mean any group shown endorses this program.</small>
+    </div>
+  </div>
+  <p class="spirit-close"><strong>May 20 and 21, 2027 mark 100 years since that flight.</strong> Donald Hall is one of the aircraft designers students can choose for their final project.</p>
+</div>
 </div>
 
 <!-- INFO SESSIONS -->
