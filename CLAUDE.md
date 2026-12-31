@@ -76,7 +76,7 @@
 - **Airplane naming offer (`/partners`, `/support`)** — only the 4-seat ICP Ventura can be named by a founding sponsor. The Savannah is already The Spirit of Tampa Bay.
 - **Scholarship stories (`/scholarships#first-top-gun`, `#brave-bess`)** — the 1949 win was the Air Force's first gunnery meet, propeller class (Temple, Stewart, Harvey; Alexander alternate), not the Navy's TOPGUN school. "Never Stop Learning" is our scholarship's name, not a Bessie Coleman quote. Don't name a recipient without a signed release.
 - **Saturday classes** — $99 each; two on the same Saturday (A and C, or B and D) **$179** for one student, booked by phone, not combined with the $49.50 family rate. On `/saturday`, `/enroll` and `/catalog`: update all three.
-- **Friday Zoom preview** — one session, 4–5pm (the 11am one ended Dec 31, 2026). Linked on `/saturday`, `/enroll`, `/contact` and the home page.
+- **Friday Zoom preview** — one session, 4–5pm (the 11am one ended Dec 31, 2026). People sign up on `/friday-zoom` (form `friday-zoom`, GHL tag `friday-zoom`, plus a GHL task), then `/thanks-friday-zoom` sends them to Zoom. Never link straight to Zoom, or the team won’t know who signed up. Linked on `/saturday`, `/enroll`, `/contact` and the home page.
 - **Saturday Open House (`/saturday`)** — open every Saturday, including Dec 26; January dates line up with the YAF info session and class start. The open house flyer (`images/open-house-flyer.jpg`, reads "Every Saturday") gets the next Saturday drawn on by a script in `saturday.html`; it rolls at 2 PM Eastern each Saturday. No weekly upload.
 
 ## 2026 tour stops (all complete — `/tour`)
