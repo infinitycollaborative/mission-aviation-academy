@@ -178,6 +178,7 @@
     {
       label: 'Partners', items: [
         { href: '/partners',         label: 'Partners & Bulk Orders' },
+        { href: '/offers',           label: 'Gifts, Visits & Sponsorships', badge: 'New', badgeColor: '#8B6A00' },
         { href: '/enroll',           label: 'Enroll / Co-Op Partner' },
         { href: '/apprenticeship',   label: 'Hire a Drone Apprentice' },
         { href: '/tpa-connect',      label: 'TPA Career Connection' },
