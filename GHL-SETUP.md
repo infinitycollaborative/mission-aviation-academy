@@ -70,6 +70,58 @@ tags are what start your automation.
 That second step is the reason this is worth wiring up: the waitlist notifies
 itself on launch day without anyone remembering to do it.
 
+**Workflow C — Tell the team about a new paper book signup**
+
+Replaces the emails Formspree used to send. Turn it on now.
+
+- Trigger: **Contact Tag Added**, tag `yab-paper-waitlist`
+- Action: **Internal Notification** by email to
+  `admissions@missionaviationacademy.org`, subject
+  `New paper book signup: {{contact.email}}`
+- Send nothing to the person. The form promises one email only.
+
+**Paper book launch email — send by hand when orders open (planned Feb 2, 2027)**
+
+Send this as a one-time email, not from a tag workflow. A tag workflow misses
+everyone who was tagged before it was switched on.
+
+1. Contacts → filter by tag `yab-paper-waitlist` → save as the Smart List
+   `YAB paper waitlist`.
+2. Marketing → Emails → new campaign, with the text below. Save as a draft.
+3. When paper orders are open on `/store`, send yourself a test, click the link,
+   then send to the Smart List.
+
+> **Subject:** The printed Your Aviation Blueprint is here
+>
+> **Preview text:** You asked us to tell you. Paperback and hardcover are open for orders.
+>
+> Hello,
+>
+> You asked us to tell you when paper copies of *Your Aviation Blueprint* were
+> ready. They are.
+>
+> - Paperback, in black and white: $24.99
+> - Hardcover, in color: $39.99
+>
+> **Button:** Order your copy → `https://www.missionaviationacademy.org/store`
+>
+> Ordering 10 or more for a school or group? Reply to this email and we will
+> send you bulk prices.
+>
+> This is the one email we promised you about the printed book. Thank you for
+> waiting.
+>
+> Mission Aviation Academy
+> 813-445-8889
+
+**Bringing over earlier Formspree signups**
+
+Before Dec 31, 2026 both paper book forms went to Formspree form `maeqejkp`.
+Export its submissions, and check its spam folder too. Keep only rows whose
+`source` is `store-paper-copies` or `yab-preorder`. Import them into
+GoHighLevel with the tag `yab-paper-waitlist` and no other tag. Switch
+Workflow C off during the import, or it sends one notice per person.
+
 ### 1.4 Tags the site sends
 
 | Tag | Meaning |
