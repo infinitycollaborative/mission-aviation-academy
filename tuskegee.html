@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://www.missionaviationacademy.org/images/share-maa.jpg">
 <meta property="og:title" content="Tuskegee Airmen Legacy — Mission Aviation Academy">
 <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="The unbroken line from the 332nd Fighter Group to Tampa's North Aero Park. Ricardo Foster's story, August Martin High School, and the mentorship chain that runs through Mission Aviation Academy."/>
+  <meta name="description" content="The Tuskegee Airmen legacy in Tampa Bay. Play a free game, read the 1949 “Top Gun” story and see how their mentorship reached our students."/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="/maa-nav.js"></script>
@@ -132,6 +132,16 @@ body .hero-date { color: #858f9e; }
 body .node-gold .lineage-title { color: #936b09; }
 body .node-gold .lineage-year { color: #936b09; }
 body .strip-stat > span { color: #3a3923; }
+
+.hx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;text-align:left;}
+.hx{display:flex;flex-direction:column;background:#fff;border:1px solid #dfe3ea;border-radius:12px;overflow:hidden;text-decoration:none;color:#0D2240;}
+.hx img{display:block;width:100%;height:210px;object-fit:cover;object-position:50% 30%;}
+.hx-in{display:flex;flex-direction:column;flex:1;gap:6px;padding:18px 20px 20px;font-size:16px;line-height:1.5;}
+.hx-in b{font-size:20px;line-height:1.25;}
+.hx-in em{font-style:normal;font-weight:800;text-decoration:underline;margin-top:auto;padding-top:8px;}
+.hx-in small{font-size:12.5px;color:#5b6472;}
+.hx:focus-visible{outline:3px solid #4A90D9;outline-offset:3px;}
+@media(max-width:700px){.hx-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -141,6 +151,7 @@ body .strip-stat > span { color: #3a3923; }
     <div class="hero-eyebrow">RED TAIL LEGACY · MISSION AVIATION ACADEMY · TAMPA NORTH AERO PARK (X39)</div>
     <h1>The Line That Runs<br>From <em>Tuskegee</em> to Tampa</h1>
     <p>In 1941, thirteen men entered Tuskegee Army Air Field and proved the world wrong. That act of courage set off a chain of mentorship that runs — unbroken — from the 332nd Fighter Group to the students we put in cockpits today.</p>
+    <p style="margin-top:18px"><a href="#history" style="color:#E5C158;font-weight:700">Play the game and read the stories</a></p>
     <div class="hero-dates">
       <div class="hero-date"><strong>1941</strong>First Tuskegee class</div>
       <div class="hero-date"><strong>332nd</strong>Fighter Group</div>
@@ -277,6 +288,21 @@ body .strip-stat > span { color: #3a3923; }
 
   <div class="divider"></div>
 
+  <!-- HISTORY -->
+  <div id="history" style="scroll-margin-top:80px">
+    <h2 class="lineage-h">Explore the history</h2>
+    <p class="lineage-sub" style="font-size:16px;color:#4b5563;margin-bottom:24px">One free game and three true stories.</p>
+    <div class="hx-grid">
+      <a class="hx" href="/games/red-tail-escort"><img src="/images/game-red-tail-escort.jpg" alt="Red Tail Escort game picture" loading="lazy" width="600" height="400"><span class="hx-in"><b>Play Red Tail Escort</b><span>A free game. Fly escort and answer 13 questions about the Tuskegee Airmen. Ages 8 and up.</span><em>Play now</em></span></a>
+      <a class="hx" href="/scholarships#first-top-gun"><img src="/images/first-top-gun-1949.jpg" alt="Four Tuskegee Airmen beside a tall silver trophy in 1949" loading="lazy" width="600" height="400"><span class="hx-in"><b>They won the first "Top Gun"</b><span>In 1949 a team from the 332nd won the Air Force's first gunnery meet. Then the record was nearly lost.</span><em>Read the 1949 story</em><small>U.S. Air Force photo</small></span></a>
+      <a class="hx" href="/youth-aircraft-factory#ramitelli"><img src="/images/ramitelli-1944.jpg" alt="Five Tuskegee Airmen beside a P-51 Mustang at Ramitelli, Italy, in 1944" loading="lazy" width="600" height="400"><span class="hx-in"><b>Five snowy days at Ramitelli</b><span>A snowstorm stranded white bomber crews at the airmen's base in Italy. The airmen shared their quarters and Christmas packages.</span><em>Read what happened</em><small>Air Force Historical Research Agency photo</small></span></a>
+      <a class="hx" href="/scholarships#brave-bess"><img src="/images/bessie-coleman.jpg" alt="Bessie Coleman smiling in her flying uniform" loading="lazy" width="600" height="400"><span class="hx-in"><b>Every school said no</b><span>Bessie Coleman learned French, sailed to France and earned her license in 1921.</span><em>Read Bessie's story</em><small>Public domain photo</small></span></a>
+    </div>
+    <p style="font-size:13px;color:#5b6472;line-height:1.6;margin:16px 0 0">This is a history tribute. It doesn't mean any group named here endorses our program.</p>
+  </div>
+
+  <div class="divider"></div>
+
   <!-- SLIDE DECK -->
   <div class="deck-section">
     <div class="deck-header">
@@ -311,6 +337,7 @@ body .strip-stat > span { color: #3a3923; }
     <h3>The legacy continues every Saturday.</h3>
     <p>The Red Tail Roost — N7480X — is on the field at Tampa North Aero Park (X39) every Saturday. Bring your student. Put them in the seat where the lineage lives.</p>
     <div class="cta-row">
+      <a href="/bhm2027" class="btn-gold" data-hide-after="2027-02-06T14:00:00-05:00">Come to the Fly-In, Feb 5 and 6 →</a>
       <a href="/saturday#rsvp" class="btn-gold">RSVP for Saturday Open House →</a>
       <a href="/discovery-flight" class="btn-ghost">Book a Discovery Flight</a>
     </div>
@@ -342,5 +369,6 @@ document.addEventListener('keydown', (e) => {
 });
 </script>
 
+<script src="/countdown.js" defer></script>
 </body>
 </html>

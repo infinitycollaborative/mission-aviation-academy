@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Teens Build an Airplane in Wesley Chapel, Tampa | Ages 9–17</title>
-<meta name="description" content="Youth Aircraft Factory at Mission Aviation Academy, Wesley Chapel, FL. Aerospace engineering for ages 9–17: read blueprints, build a drone and an airplane, and learn to fly them. Free info sessions Jan 2 and 9 · Class starts Jan 16, 2027, with orientation at 9am.">
+<meta name="description" content="Teens and kids 9–17 build real aircraft in Tampa Bay. Blueprints, drones and RC flight. Saturdays, Jan 16 to Apr 10, 2027. Scholarships accepted.">
 
 <link rel="canonical" href="https://www.missionaviationacademy.org/youth-aircraft-factory">
 
@@ -84,6 +84,16 @@ body{font-family:'Segoe UI',Arial,sans-serif;color:var(--navy);line-height:1.6;b
 .spirit-days p{font-size:17px;max-width:720px;margin-bottom:10px;}
 .spirit-days small{font-size:13px;color:#5b6472;}
 .spirit-days a{color:var(--navy);font-weight:700;}
+.kit{background:#0a2240;color:#fff;border-radius:12px;padding:26px 28px;margin-top:28px;}
+.kit h3{font-size:24px;line-height:1.25;margin:0 0 4px;color:#fff;}
+.kit [data-kit-line]{font-size:18px;color:#f0cf5e;font-weight:700;margin:0 0 18px;}
+.kit ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.kit li{border-top:5px solid #53647e;padding-top:12px;font-size:16px;line-height:1.45;color:#dbe2ec;}
+.kit li b{display:block;color:#fff;font-size:18px;}
+.kit li.done{border-top-color:#c9a227;}
+.kit p{font-size:16px;margin:18px 0 0;color:#dbe2ec;}
+.kit a{color:#f0cf5e;font-weight:700;}
+@media(max-width:820px){.kit{padding:20px;}.kit ol{grid-template-columns:1fr;}}
 .spirit-close{margin-top:28px;font-size:18px;max-width:720px;}
 @media(max-width:820px){.spirit-italy{grid-template-columns:1fr;padding:18px;}.spirit-grid{grid-template-columns:1fr;}.spirit .section{padding-left:20px;padding-right:20px;}}
 
@@ -383,6 +393,16 @@ body .section-label { color: #856b1a; }
       </div>
     </article>
   </div>
+  <div class="kit" id="savannah">
+    <h3>Watch for the Savannah</h3>
+    <p data-kit-line style="margin:0 0 18px">She's on order and due in January 2027.</p>
+    <ol>
+      <li data-kit="ordered" class="done" aria-current="step"><b>Ordered</b>An ICP Savannah SR kit from Italy.</li>
+      <li data-kit="arrived"><b>Arrives</b>Due January 2027. Students help open the crate in late January or February.</li>
+      <li data-kit="building"><b>Building</b>Each cohort builds, then hands it to the next. It may take 6 to 12 months.</li>
+    </ol>
+    <p>We're still raising money to pay for the kit. <a href="/support">Help bring her home</a>.</p>
+  </div>
   <div class="spirit-italy">
     <img src="/images/ramitelli-1944.jpg" alt="Five Tuskegee Airmen of the 332nd Fighter Group beside a P-51 Mustang at Ramitelli, Italy, in August 1944" width="711" height="555" loading="lazy">
     <div>
@@ -393,14 +413,14 @@ body .section-label { color: #856b1a; }
       <small>Photo: Air Force Historical Research Agency. This is a history tribute. It doesn&rsquo;t mean any group shown endorses this program.</small>
     </div>
   </div>
-  <div class="spirit-days">
+  <div class="spirit-days" id="ramitelli" style="scroll-margin-top:80px">
     <h3>Five snowy days at Ramitelli</h3>
     <p>On December 29, 1944, heavy snow closed an airfield in southern Italy. A squadron of B-24 bombers couldn&rsquo;t get home, so the crews landed at Ramitelli. The U.S. military was segregated then. The bomber crews were white, and their hosts were the Tuskegee Airmen.</p>
     <p>For five days they lived side by side. The Tuskegee Airmen shared their quarters and the Christmas packages their families had sent from home.</p>
     <p><strong>Young builders do the same thing here: they share the tools, help each other and finish the job together.</strong></p>
     <small>Sources: <a href="https://eaa.org/eaa/news-and-publications/eaa-news-and-aviation-news/news/12-22-2016-christmas-with-the-tuskegee-airmen" target="_blank" rel="noopener">EAA, &ldquo;Christmas With the Tuskegee Airmen&rdquo;</a>, and Giuseppe Marini, who researches the Ramitelli airfield.</small>
   </div>
-  <p class="spirit-close"><strong>May 20 and 21, 2027 mark 100 years since that flight.</strong> Donald Hall is one of the aircraft designers students can choose for their final project.</p>
+  <p class="spirit-close"><strong>May 20 and 21, 2027 mark 100 years since that flight.</strong> <a href="/lindbergh-100#flights" style="color:var(--navy);font-weight:700">See maps of all three of the airplane's journeys</a>, <a href="/lindbergh-100#meaning" style="color:var(--navy);font-weight:700">what the Spirit of Tampa Bay stands for</a> and <a href="/lindbergh-100" style="color:var(--navy);font-weight:700">the plan for the day</a>. Donald Hall is one of the aircraft designers students can choose for their final project.</p>
 </div>
 </div>
 
@@ -710,5 +730,6 @@ new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersec
   });
 })();
 </script>
+<script src="/countdown.js" defer></script>
 </body>
 </html>
