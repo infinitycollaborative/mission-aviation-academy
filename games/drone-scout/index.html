@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drone Scout | Ricky the Explorer</title>
+<meta name="description" content="Plan a drone’s path, take photos and learn the safety rules. Free, for ages 8 to 14.">
+<link rel="canonical" href="https://www.missionaviationacademy.org/games/drone-scout">
+<meta property="og:title" content="Drone Scout | Ricky the Explorer"><meta property="og:description" content="Plan a drone’s path, take photos and learn the safety rules. Free, for ages 8 to 14."><meta property="og:url" content="https://www.missionaviationacademy.org/games/drone-scout"><meta property="og:image" content="https://www.missionaviationacademy.org/images/game-drone-scout.jpg"><meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/games/drone-scout/lib/drone.png"><link rel="stylesheet" href="/games/drone-scout/lib/base.css">
+<style>
+#map{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;background:var(--flight);border:4px solid var(--flight);border-radius:12px;position:relative;max-width:480px;margin:10px auto}
+.q{aspect-ratio:1;background:#dff0d3;border-radius:5px;position:relative;font:bold 12px/1 Arial;text-align:center;overflow:hidden}
+.q svg{width:100%;height:100%;display:block}.q i{position:absolute;right:3px;bottom:2px;font-style:normal;font-size:12px;background:#fff;border-radius:4px;padding:1px 3px;border:1px solid var(--ink)}
+.q.no{background:#ffd9d2}.q.sky{background:#cfe0f5}
+#dr{position:absolute;width:16.6%;pointer-events:none;transition:left .3s,top .3s;z-index:3}#dr img{width:100%;display:block}#alt{position:absolute;top:-6px;right:-4px;background:var(--yellow);border:2px solid var(--ink);border-radius:8px;font:bold 12px Arial;padding:1px 4px}
+#pl{position:absolute;width:16.6%;z-index:2;pointer-events:none;transition:left .3s,top .3s}
+#keys button{font-size:16px;padding:8px 10px}#route{min-height:52px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:4px}
+#route b{border:2px solid var(--blue);border-radius:8px;min-width:34px;padding:5px;text-align:center;font-size:15px}#route b.now{background:var(--yellow)}
+#rule{border-left-color:var(--blue)}#pack label{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:bold}#pack input{width:26px;height:26px}
+#key{font-size:15px;display:flex;flex-wrap:wrap;gap:6px 14px}#key span{display:inline-flex;align-items:center;gap:5px}#key svg{width:30px;height:30px;background:#dff0d3;border-radius:5px}</style></head><body><main>
+<div class="bar noprint"><a href="/games/flight-passport">◀ My Flight Passport</a><span id="ctl" class="row" style="margin:0"></span></div>
+<h1>Drone Scout</h1><p id="how">Plan a path. Take every photo. Land on the pad. Follow the rule!</p>
+<div id="levels" class="row" role="group" aria-label="Levels"></div><h2 id="name"></h2><div id="rule" class="say"></div>
+<fieldset id="pack" class="card" hidden><legend><b>Before you fly: what do you need?</b></legend><div id="packs"></div></fieldset>
+<div id="map" role="img"></div><p id="mapwords" style="font-size:15px"></p><div id="key" aria-label="Map key"></div>
+<div id="keys" class="row" role="group" aria-label="Path tiles"></div><div id="route" aria-label="Your path"></div>
+<div class="row"><button id="fly" class="main">Fly!</button><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button></div>
+<div id="say" class="say" role="status" aria-live="polite"></div>
+<div id="win" class="win pop" hidden><h2>Mission done!</h2><img src="/games/drone-scout/lib/drone.png" alt="Drone"><p id="wn"></p><div class="row" style="justify-content:center"><button id="next" class="main">Next mission</button><a id="stamp" class="btn main" href="/games/flight-passport?stamp=drone" hidden>Get my stamp</a></div></div>
+<p style="font-size:15px"><b>Keys:</b> arrow keys add tiles. W waits. U goes up. D goes down. Backspace takes one off. Enter flies.</p>
+<details class="grown noprint"><summary>For grown-ups</summary><div><p>This is a game. It is not the FAA safety test and it does not certify anyone. The rules shown are plain-word versions of federal drone law; they come from 49 U.S.C. 44809 and 14 CFR Part 107. Real flights have more rules than a game can show, and rules change. Before you fly a real drone, read the current rules at <a href="https://www.faa.gov/uas" rel="noopener">faa.gov/uas</a>.</p><p>People who fly drones for fun must pass the FAA’s free safety test (TRUST) through an FAA-approved test administrator: <a href="https://www.faa.gov/trust" rel="noopener">faa.gov/trust</a></p></div></details>
+</main><footer>Ricky the Explorer · a Mission Aviation Academy book · Magic Happened.<br>© 2026 Infinity Aero Club Tampa Bay, Inc. All rights reserved.<br>Mission Aviation Academy is the academic division of Infinity Aero Club Tampa Bay, Inc., a Florida 501(c)(3) nonprofit · EIN 85-1110607 · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate</footer>
+<script src="/games/drone-scout/lib/kit.js"></script><script src="/games/drone-scout/game.js"></script></body></html>
