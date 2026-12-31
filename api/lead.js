@@ -49,6 +49,13 @@ const FORMS = {
     source: "Website — Your Aviation Blueprint paper copies",
     redirect: "/thanks-paper-book",
   },
+  // One email when times and sign-ups for May 20 and 21, 2027 are set. The page
+  // promises only that, so it must not carry website-signup.
+  "lindbergh-100": {
+    tags: ["lindbergh-100-interest"],
+    source: "Website — Lindbergh 100th anniversary, May 2027",
+    redirect: "/thanks-lindbergh-100",
+  },
   "rte-preorder": {
     tags: ["rte-preorder-waitlist", "website-signup"],
     source: "Website — Ricky the Explorer pre-order",

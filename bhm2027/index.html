@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="6th Annual Black History Month Black Pilot Fly-In / Drive-In Charity Breakfast — Feb 5–6, 2027. Honoring the 332nd Fighter Group &amp; 477th Bombardment Group. Tampa North Aero Park, Wesley Chapel, FL. Register now.">
+<meta name="description" content="6th Annual Black Pilot Fly-In and Charity Breakfast, Feb 5–6, 2027, near Tampa. Honor the Tuskegee Airmen and help 50 kids fly. Get tickets.">
 <meta property="og:title" content="6th Annual BHM Black Pilot Fly-In 2027 | Mission Aviation Academy">
 <meta property="og:description" content="Feb 5–6, 2027 · Tampa North Aero Park · Honoring the Tuskegee Airmen · It's ALL About The Kids">
 <meta property="og:image" content="https://www.missionaviationacademy.org/images/bhm2027-og.jpg?v=2">
@@ -754,6 +754,19 @@ footer {
   .qr-grid { grid-template-columns: repeat(2,1fr); }
   .hero { padding: 48px 16px 44px; }
 }
+
+.hx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;text-align:left;}
+.hx{display:flex;flex-direction:column;background:#14224A;border:1px solid rgba(197,160,40,.35);border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;}
+.hx img{display:block;width:100%;height:210px;object-fit:cover;object-position:50% 30%;}
+.hx-in{display:flex;flex-direction:column;flex:1;gap:6px;padding:18px 20px 20px;font-size:16px;line-height:1.5;}
+.hx-in b{font-size:20px;line-height:1.25;}
+.hx-in em{font-style:normal;font-weight:800;text-decoration:underline;margin-top:auto;padding-top:8px;}
+.hx-in small{font-size:12.5px;color:#c3cbdb;}
+.hx:focus-visible{outline:3px solid #4A90D9;outline-offset:3px;}
+@media(max-width:700px){.hx-grid{grid-template-columns:1fr;}}
+.hx-in em{color:#E0B830}
+.fly-count[hidden]{display:none}
+.fly-count{width:fit-content;margin:18px auto 0;background:#C5A028;color:#0F1A38;font-weight:800;font-size:20px;padding:8px 20px;border-radius:30px;}
 </style>
 <script src="/count.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Flight Night: A Black History Month Social", "startDate": "2027-02-05T16:30:00-05:00", "endDate": "2027-02-05T20:30:00-05:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "An evening at the airpark honoring the Tuskegee Airmen, with cadet presentations, a guest speaker and live music.", "image": "https://www.missionaviationacademy.org/images/bhm2027-og.jpg", "location": {"@type": "Place", "name": "Tampa North Aero Park (X39)", "address": {"@type": "PostalAddress", "streetAddress": "4639 Birdsong Blvd", "addressLocality": "Lutz", "addressRegion": "FL", "postalCode": "33559", "addressCountry": "US"}}, "organizer": {"@type": "NGO", "name": "Infinity Aero Club Tampa Bay, Inc.", "url": "https://www.missionaviationacademy.org"}, "offers": {"@type": "Offer", "price": "50", "priceCurrency": "USD", "url": "https://www.missionaviationacademy.org/bhm2027/#tickets"}}, {"@type": "Event", "name": "6th Annual Black Pilot Fly-In and Charity Breakfast", "startDate": "2027-02-06T10:00:00-05:00", "endDate": "2027-02-06T14:00:00-05:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "description": "Fly-in, drive-in charity breakfast with aircraft on display, mentoring stations and youth discovery flights.", "image": "https://www.missionaviationacademy.org/images/bhm2027-og.jpg", "location": {"@type": "Place", "name": "Tampa North Aero Park (X39)", "address": {"@type": "PostalAddress", "streetAddress": "4639 Birdsong Blvd", "addressLocality": "Lutz", "addressRegion": "FL", "postalCode": "33559", "addressCountry": "US"}}, "organizer": {"@type": "NGO", "name": "Infinity Aero Club Tampa Bay, Inc.", "url": "https://www.missionaviationacademy.org"}, "offers": {"@type": "Offer", "price": "25", "priceCurrency": "USD", "url": "https://www.missionaviationacademy.org/bhm2027/#tickets"}}]}</script>
@@ -781,6 +794,7 @@ footer {
   <div class="nav-links">
     <a href="#event">The Event</a>
     <a href="#tickets">Tickets</a>
+    <a href="#history">The Story</a>
     <a href="#impact">Impact</a>
     <a href="#location">Location</a>
     <a href="https://www.missionaviationacademy.org/support" class="nav-cta">Sponsor</a>
@@ -798,6 +812,7 @@ footer {
     <div class="hero-rule"></div>
     <div class="hero-honor">Honoring the Tuskegee Airmen of World War II</div>
     <div class="hero-units">332nd Fighter Group &amp; 477th Bombardment Group · The Red Tails</div>
+    <div class="fly-count" data-days-to="2027-02-05" data-today="It starts today">February 5 and 6</div>
     <div class="theme-badge">
       <span>Theme: It's <em>ALL</em> About The Kids</span>
     </div>
@@ -957,6 +972,18 @@ footer {
   </div>
 </section>
 
+<!-- HISTORY -->
+<section class="section" id="history">
+  <div class="section-eyebrow">The Story</div>
+  <div class="section-title">Know Their Story Before You Come</div>
+  <div class="section-sub" style="font-size:16px">Two ways to meet the Tuskegee Airmen with your family.</div>
+  <div class="hx-grid">
+      <a class="hx" href="/games/red-tail-escort"><img src="/images/game-red-tail-escort.jpg" alt="Red Tail Escort game picture" loading="lazy" width="600" height="400"><span class="hx-in"><b>Play Red Tail Escort</b><span>A free game. Fly escort and answer 13 questions about the Tuskegee Airmen. Ages 8 and up.</span><em>Play now</em></span></a>
+      <a class="hx" href="/scholarships#first-top-gun"><img src="/images/first-top-gun-1949.jpg" alt="Four Tuskegee Airmen beside a tall silver trophy in 1949" loading="lazy" width="600" height="400"><span class="hx-in"><b>They won the first "Top Gun"</b><span>In 1949 a team from the 332nd won the Air Force's first gunnery meet. Then the record was nearly lost.</span><em>Read the 1949 story</em><small>U.S. Air Force photo</small></span></a>
+  </div>
+  <p style="text-align:center;margin-top:24px;font-size:16px"><a href="/tuskegee#history" style="color:#E0B830;font-weight:700;text-decoration:underline">More history and how it reached Tampa</a></p>
+</section>
+
 <!-- IMPACT -->
 <section class="impact" id="impact">
   <div class="section-eyebrow">Proven Impact</div>
@@ -1043,5 +1070,6 @@ footer {
   <div class="foot-ein">501(c)(3) Nonprofit · EIN 85-1110607 · &copy; 2027 Infinity Aero Club Tampa Bay, Inc.<br>iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate.</div>
 </footer>
 
+<script src="/countdown.js" defer></script>
 </body>
 </html>
