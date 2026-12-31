@@ -52,7 +52,7 @@
 </script>
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script src="/maa-nav.js" defer></script>
+<script src="/maa-nav.js"></script>
 
 
 <style>
@@ -661,7 +661,12 @@ body .section-label { color: #856b1a; }
   <div class="calendly-inline-widget" data-url="https://calendly.com/admissions-missionaviationacademy/new-meeting?hide_gdpr_banner=1&background_color=ffffff&text_color=0a2240&primary_color=c9a227"></div>
 </div>
 </div>
-<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+(function(){var w=document.querySelector('.calendly-inline-widget'),done;
+function load(){if(done)return;done=1;var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;document.body.appendChild(s);}
+if(!('IntersectionObserver' in window))return load();
+new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting;})){o.disconnect();load();}},{rootMargin:'800px'}).observe(w);})();
+</script>
 
 <!-- BOTTOM CTA -->
 <div class="bottom-cta">
