@@ -53,6 +53,14 @@
 - **Free games** (`/books#games`) — Periscope Pilot, William's Cap Match, Drone Scout, Glider Lab, Flight Passport (stamps from those four, printed certificate) Career Compass (ages 13+) and Red Tail Escort (ages 8+, 13 questions on the Tuskegee Airmen, also linked from `/youth-aircraft-factory#spirit`; never say they "never lost a bomber"), live at `/games/<name>`. Compass links to the guide at `/guide/your-first-60-days`. No `maa-nav.js`, trackers, outside requests or sign-ups, and no prices in the games. Keep file paths absolute (`/games/<name>/lib/…`). Career pay and chapter pages come from the YAB paperback; change them together with `/yab` and the home page (avionics $81,390, BLS May 2024).
 - **Ricky merchandise** (`/books#merch`) — design previews marked "Coming soon": no prices, orders or ® until the name, sticker art and safety testing are settled. Author visits: `/ricky#invite`. Free lesson: `guide/ricky-classroom-sample.pdf` (doesn't reveal the ending; keep it that way).
 
+## Gifts, visits and sponsorships (`/offers`)
+- **The nonprofit, Infinity Aero Club Tampa Bay, Inc., sells and invoices everything.** Never say ICV (or any for-profit company) sells, invoices or receives money.
+- `/offers` takes requests, not payments: form `offer-request` in `api/lead.js`, GHL tags `offer-request` plus `offer-<choice>`. Link straight to a choice with `/offers?for=<choice>#ask`. The choices are listed in both `offers.html` and `api/lead.js`: update both. When a real checkout link exists, swap that row's button for it.
+- Prices: school or author visit $300–$1,000 · curriculum license $500–$2,500 per school per year · teacher packs $19 each, $49 for three · names on the Spirit of Tampa Bay project $25–$250 · simulator $99/hour · gift certificates at the regular price of the flight ($100, $199) or class ($99). Ground school $2,400 · Gleim kit $300.
+- The paid teacher packs live in Google Drive. This repo is public: never put them here.
+- Study packs, online classes, gear and the membership are "coming soon": don't sell them until they exist.
+- Tax wording: donations are "tax-deductible as the law allows"; purchases usually aren't; sponsorships depend on what the sponsor gets back. Never "all gifts tax-deductible".
+
 ## Program dates & pricing (updated Dec 2026)
 - **Drone Training (`/drone`)** — Phase 1 $800 · Phase 2 $450 · Phase 3 $1,650 · Bundle $2,500 · Individual $100/hr · FAA test $175. 5-week cohorts, 2 per quarter, 1 week off between cohorts, 2-week quarter break.
   - 2027 cohort starts: Jan 4, Feb 15, Apr 5, May 17, Jul 5, Aug 16, Oct 4, Nov 15 → Jan 3, 2028.

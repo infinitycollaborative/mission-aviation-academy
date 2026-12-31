@@ -56,6 +56,32 @@ const FORMS = {
     source: "Website — Lindbergh 100th anniversary, May 2027",
     redirect: "/thanks-lindbergh-100",
   },
+  // Requests from /offers. No payment is taken, and the page promises only a
+  // reply, so it must not carry website-signup.
+  "offer-request": {
+    tags: ["offer-request"],
+    source: "Website — Gifts, visits and sponsorships",
+    redirect: "/thanks-offers",
+    note: "Request from the offers page",
+    noteFields: { "Would like": "offer", "Organization": "organization", "Message": "message" },
+    offers: [
+      "gift-certificate",
+      "name-plaque",
+      "simulator",
+      "teacher-pack",
+      "school-visit",
+      "curriculum-license",
+      "group-event",
+      "fly-in-sponsor",
+      "may-2027-sponsor",
+      "sponsor-other",
+      "vendor-table",
+      "study-pack",
+      "online-class",
+      "gear",
+      "membership",
+    ],
+  },
   "rte-preorder": {
     tags: ["rte-preorder-waitlist", "website-signup"],
     source: "Website — Ricky the Explorer pre-order",
@@ -204,6 +230,10 @@ module.exports = async (req, res) => {
   // without requiring custom field IDs to be configured first.
   const tags = [...form.tags];
   if (form.newsTags && body.news === "yes") tags.push(...form.newsTags);
+  if (form.offers) {
+    if (!form.offers.includes(body.offer)) return fail(req, res, 400, "Please choose what you would like.");
+    tags.push(`offer-${body.offer}`);
+  }
   if (body.role)    tags.push(`role-${slug(body.role)}`);
   if (body.ageBand) tags.push(`age-${slug(body.ageBand)}`);
   if (body.grade)   tags.push(`grade-${slug(body.grade)}`);
