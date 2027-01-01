@@ -34,7 +34,7 @@ h2.g{font:700 18px/1.3 Calibri,Carlito,Arial,sans-serif;color:var(--red);margin:
 </head>
 <body>
 <main><div class="ok" style="padding-top:26px"><h1>We have your sign-up.</h1><p id="what">We will contact you to confirm your seat.</p></div>
-<div class="box" id="card" hidden><h2>Pay now to finish</h2><p class="price" id="price"></p><p style="margin:10px 0"><a class="go" id="paylink" href="/courses-and-fees" target="_blank" rel="noopener">Pay online</a></p><p class="small">You pay on Flight Circle, our scheduling and payment site. Your seat is confirmed once you have paid and we have set your start date.</p></div>
+<div class="box" id="card" hidden><h2>Pay now to finish</h2><p class="price" id="price"></p><p style="margin:10px 0"><a class="go" id="paylink" href="/courses-and-fees" target="_blank" rel="noopener">Pay online</a></p><p class="small" id="month" hidden>This pays for one month.</p><p class="small">You pay on Flight Circle, our scheduling and payment site. Your seat is confirmed once you have paid and we have set your start date.</p></div>
 <div class="box" id="later" hidden><h2>We will send your payment link</h2><p>We will call, text or email you to set your start date and send the link. Want it now? Call or text <a href="tel:8134458889">813-445-8889</a>.</p></div>
 <div class="box" id="step" hidden><h2>Reserve it with your Step Up scholarship</h2><ol><li>Sign in to EMA at <a href="https://www.stepupforstudents.org" target="_blank" rel="noopener">stepupforstudents.org</a>.</li><li>Click Marketplace, then Find Providers. Pick your student.</li><li>Search for &ldquo;Infinity Aero Club.&rdquo; That is our legal name.</li><li>Choose your class and click Reserve Funds.</li><li>Text us at <a href="tel:8134458889">813-445-8889</a> so we can confirm your seat.</li></ol><p>If a class name or price looks different there, text us first and we will tell you which one to choose. You do not send us scholarship money. Step Up pays us after the classes are taught.</p><p class="small">Step Up For Students decides who qualifies and what it will pay. We will tell you about any balance before class starts.</p></div>
 <div class="box" id="soon" hidden><h2>Your seat request is saved</h2><p>We are adding this class to our Step Up list. We will tell you when you can reserve it with your scholarship. Please do not pay for it yourself if you are waiting for Step Up. Call us first.</p></div>
@@ -49,6 +49,7 @@ h2.g{font:700 18px/1.3 Calibri,Carlito,Arial,sans-serif;color:var(--red);margin:
   if (pay === 'step-up') return show(c[3] === 'yes' ? 'step' : 'soon');
   if (pay !== 'card' || !c[2]) return show('later');
   document.getElementById('price').textContent = c[1].split(' or ')[0];
+  if (c[1].indexOf('a month') > 0) show('month');
   document.getElementById('paylink').href = window.MAA_CHECKOUT + c[2];
   show('card');
 })();
