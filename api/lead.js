@@ -12,6 +12,10 @@
  * Required environment variables (Vercel → Settings → Environment Variables):
  *   GHL_API_TOKEN   Private Integration Token, scoped to contacts.write
  *   GHL_LOCATION_ID The sub-account ID this site feeds
+ *
+ * Optional:
+ *   FLY_IN_SHEET_URL The web app link of the Google Sheet that lists Fly-In
+ *                    sign-ups (script: tools/fly-in-sheet.gs)
  */
 
 const GHL_ENDPOINT = "https://services.leadconnectorhq.com/contacts/upsert";
@@ -94,6 +98,43 @@ const FORMS = {
       "gear",
       "membership",
     ],
+  },
+  // Classes sold on /sign-up. The seat request is saved first, so nobody is
+  // lost if they stop at the payment page; the thank-you page then shows the
+  // Pay now button or the Step Up steps. Prices and checkout links live in
+  // course-signup.js. Keep the two course lists the same.
+  "class-sign-up": {
+    tags: ["class-sign-up"],
+    source: "Website — Class sign-up",
+    redirect: (body) => `/thanks-sign-up?class=${slug(body.course)}&pay=${slug(body.pay)}`,
+    note: "Class sign-up from the website",
+    noteFields: { "Class": "course", "Paying with": "pay", "Who is it for": "student", "Student age": "studentAge", "Message": "message" },
+    picks: {
+      course: { required: "Please choose a class.", tag: "class-", values: ["drone-full", "drone-1", "drone-2", "drone-3", "simulator", "tier-1", "tier-2", "tier-3", "tier-4", "ai-one", "ai-both", "tutoring", "ground-school", "business-explorer", "business-builder", "money-skills", "business-launcher", "drone-business"] },
+      pay: { required: "Please choose how you want to pay.", tag: "pay-", values: ["card", "payments", "step-up"] },
+    },
+    task: (body) => `Class sign-up: ${body.course}, paying with ${body.pay}`,
+  },
+  // Black History Month Fly-In, February 5 and 6, 2027. Volunteers, pilots,
+  // sponsors, partners, donors and vendors all use /fly-in-signup. Each one is
+  // also added to the sign-up spreadsheet when FLY_IN_SHEET_URL is set.
+  "fly-in-signup": {
+    tags: ["fly-in-2027"],
+    source: "Website — Fly-In sign-up, February 2027",
+    redirect: "/thanks-fly-in",
+    note: "Black History Month Fly-In sign-up, February 5 and 6, 2027",
+    noteFields: {
+      "Helping as": "help", "Jobs": "jobs", "When": "when", "Age": "age", "Pilot can": "flying", "Aircraft": "aircraft",
+      "Organization": "organization", "Sponsor level": "level", "Message": "message",
+    },
+    picks: {
+      help: { required: "Please choose at least one way to help.", tag: "fly-in-", values: ["volunteer", "pilot", "sponsor", "partner", "donor", "vendor"] },
+      jobs: { tag: "fly-in-job-", values: ["parking", "check-in", "welcome", "flight-signup", "ramp-escort", "ramp-safety", "simulator", "stem", "mentor", "breakfast", "vip-host", "auction", "photo", "tech", "timekeeper", "supplies", "setup", "cleanup", "station-lead", "floater"] },
+    },
+    task: (body) => `Fly-In sign-up: ${body.help.join(", ")}`,
+    sheetUrl: "FLY_IN_SHEET_URL",
+    closesAt: "2027-02-06T14:00:00-05:00",
+    closedMessage: "Sign-ups for the 2027 Fly-In have closed. Please call 813-445-8889 if you would like to help next time.",
   },
   "rte-preorder": {
     tags: ["rte-preorder-waitlist", "website-signup"],
@@ -198,7 +239,8 @@ module.exports = async (req, res) => {
 
   // Honeypot. It is hidden from people and irresistible to bots; when it is
   // filled we answer exactly as we would on success so the bot learns nothing.
-  if (body.company) return succeed(req, res, form.redirect);
+  const redirect = typeof form.redirect === "function" ? form.redirect(body) : form.redirect;
+  if (body.company) return succeed(req, res, redirect);
 
   if (form.closesAt && Date.now() > Date.parse(form.closesAt)) {
     return fail(req, res, 410, form.closedMessage);
@@ -221,6 +263,15 @@ module.exports = async (req, res) => {
       "Because you're under 13, we need a parent or guardian to sign up for you. Please ask them to fill this in with their own email.");
   }
 
+  // Fixed-choice answers, one or many. Anything not on the list is dropped.
+  const pickTags = [];
+  for (const [field, pick] of Object.entries(form.picks || {})) {
+    const chosen = [...new Set([].concat(body[field] || []).map(String))].filter((v) => pick.values.includes(v));
+    if (pick.required && !chosen.length) return fail(req, res, 400, pick.required);
+    body[field] = chosen;
+    pickTags.push(...chosen.map((v) => pick.tag + v));
+  }
+
   const token = process.env.GHL_API_TOKEN;
   const locationId = process.env.GHL_LOCATION_ID;
   if (!token || !locationId) {
@@ -241,7 +292,7 @@ module.exports = async (req, res) => {
 
   // Extra fields arrive as tags so this works against any GHL sub-account
   // without requiring custom field IDs to be configured first.
-  const tags = [...form.tags];
+  const tags = [...form.tags, ...pickTags];
   if (form.newsTags && body.news === "yes") tags.push(...form.newsTags);
   if (form.offers) {
     if (!form.offers.includes(body.offer)) return fail(req, res, 400, "Please choose what you would like.");
@@ -256,7 +307,7 @@ module.exports = async (req, res) => {
   if (body.photoRelease)  tags.push(`photo-release-${slug(body.photoRelease)}`);
 
   const details = form.noteFields
-    ? Object.fromEntries(Object.entries(form.noteFields).map(([label, field]) => [label, body[field]]))
+    ? Object.fromEntries(Object.entries(form.noteFields).map(([label, field]) => [label, [].concat(body[field] ?? []).join(", ")]))
     : body.details;
   const note = form.note ? buildNote(form.note, details) : null;
   if (form.note && !note) return fail(req, res, 400, "Registration details are missing.");
@@ -363,7 +414,24 @@ module.exports = async (req, res) => {
       }
     }
 
-    return succeed(req, res, form.redirect);
+    // One row in the team's spreadsheet. GoHighLevel already has the sign-up,
+    // so a failure here is only logged.
+    const sheetUrl = form.sheetUrl && process.env[form.sheetUrl];
+    if (sheetUrl) {
+      try {
+        const row = await fetch(sheetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ "First name": firstName, "Last name": lastName, Email: email, Phone: phone, ...details }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!row.ok || (await row.text()).trim() !== "ok") console.error("Sheet row not added", { form: body.form, contactId, status: row.status });
+      } catch (err) {
+        console.error("Sheet row not added", { form: body.form, contactId, reason: err.name });
+      }
+    }
+
+    return succeed(req, res, redirect);
   } catch (err) {
     console.error("GHL request failed", err);
     return fail(req, res, 502, "We could not complete your signup.");

@@ -14,7 +14,10 @@ document.querySelectorAll("form[data-signup]").forEach(function (form) {
     if (button) { button.disabled = true; button.textContent = "Sending…"; }
 
     var payload = {};
-    new FormData(form).forEach(function (value, key) { payload[key] = value; });
+    new FormData(form).forEach(function (value, key) {
+      // A tick-several question sends the same name more than once: keep them all.
+      payload[key] = key in payload ? [].concat(payload[key], value) : value;
+    });
 
     fetch(form.action, {
       method: "POST",
