@@ -19,6 +19,9 @@ document.querySelectorAll("form[data-signup]").forEach(function (form) {
       payload[key] = key in payload ? [].concat(payload[key], value) : value;
     });
 
+    // The word from a shared link (?from=facebook), kept by maa-nav.js.
+    try { if (sessionStorage.getItem("maa-from")) payload.from = sessionStorage.getItem("maa-from"); } catch (e) { /* storage is off */ }
+
     fetch(form.action, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

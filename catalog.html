@@ -84,7 +84,7 @@ body{background:#111;color:var(--text);}
 .check{color:var(--green);font-weight:bold;font-size:.9rem;}
 
 .slide-footer-bar{background:var(--navy);padding:.35rem .8rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
-.slide-footer-bar span{color:rgba(255,255,255,.4);font-size:.62rem;}
+.slide-footer-bar span{color:rgba(255,255,255,.75);font-size:.62rem;}
 .slide-footer-bar .brand{color:var(--gold);font-weight:bold;font-size:.65rem;}
 
 /* BOTTOM CONTROLS */
@@ -504,6 +504,7 @@ const counter = document.getElementById('counter');
 slides.forEach((_, i) => {
   const d = document.createElement('button');
   d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
   d.onclick = () => goTo(i);
   dotsEl.appendChild(d);
 });

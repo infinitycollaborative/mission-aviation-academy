@@ -41,6 +41,22 @@
     .section-sub { font-size: 14px; color: #6b7280; line-height: 1.7; margin: 0 0 32px; max-width: 620px; }
     .divider { height: 1px; background: #f3f4f6; margin: 56px 0; }
 
+    /* VOLUNTEER SIGN-UP */
+    .vol { background:#F4F6F9; border-radius:12px; padding:28px 22px; margin-bottom:56px; scroll-margin-top:90px; color:#1d2a3a; }
+    .vol [hidden] { display:none !important; }
+    .vol h2 { font-size:28px; font-weight:900; color:#0D2240; margin:0 0 8px; } .vol h3 { font-size:19px; color:#0D2240; margin:26px 0 10px; } .vol p { font-size:16px; line-height:1.6; margin:0 0 12px; }
+    .vol fieldset { border:0; padding:0; margin:24px 0 0; min-width:0; } .vol legend { font-size:19px; font-weight:800; color:#0D2240; margin:0 0 10px; padding:0; }
+    .vol-now { background:#0D2240; color:#fff; border-radius:10px; padding:20px; margin:18px 0 6px; } .vol-now h3 { color:#E3C465; margin:0 0 6px; } .vol-now a { display:inline-block; margin:6px 8px 0 0; }
+    .vol-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); gap:10px; }
+    .vol-two { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:0 14px; }
+    .vol-tile { display:flex; gap:10px; align-items:flex-start; background:#fff; border:2px solid #c9d1dc; border-radius:8px; padding:12px; cursor:pointer; line-height:1.35; }
+    .vol-tile:has(input:checked) { border-color:#0D2240; background:#eef3fa; } .vol-tile:has(input:focus-visible) { outline:3px solid #C9A227; outline-offset:2px; }
+    .vol-tile input { width:20px; height:20px; margin-top:1px; flex:none; accent-color:#0D2240; } .vol-tile b { display:block; color:#0D2240; font-size:16px; } .vol-tile small { display:block; font-size:15px; color:#47566a; }
+    .vol-f { display:block; font-size:16px; font-weight:700; color:#0D2240; margin-bottom:14px; } .vol-f small { font-weight:400; color:#47566a; font-size:15px; }
+    .vol-f input, .vol-f select, .vol-f textarea { display:block; width:100%; margin-top:5px; padding:12px; font:16px Arial,sans-serif; color:#1d2a3a; background:#fff; border:1px solid #6b7686; border-radius:5px; }
+    .vol button { display:block; width:100%; padding:16px; background:#C9A227; color:#0D2240; border:0; border-radius:7px; font:800 18px Arial,sans-serif; cursor:pointer; } .vol button:focus-visible { outline:3px solid #0D2240; outline-offset:2px; }
+    .vol .is-error { color:#9b1c1c; font-weight:700; }
+
     /* POSITION CARDS */
     .position-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 56px; }
     .pos-card { border-radius: 12px; border: 1.5px solid #e5e7eb; overflow: hidden; display: flex; flex-direction: column; }
@@ -162,7 +178,8 @@ body .stat-lbl { color: #3a3923; }
     <h1>Join the Mission</h1>
     <p>Flight instructors, drone instructors, interns and volunteers: help us put kids in cockpits.</p>
     <div class="hero-cta-row">
-      <a href="#apply" class="btn-gold">Apply Now →</a>
+      <a href="#volunteer" class="btn-gold">Volunteer →</a>
+      <a href="#apply" class="btn-ghost">Apply for a role</a>
       <a href="#tracks" class="btn-ghost">See the ten roles</a>
     </div>
   </div>
@@ -182,6 +199,38 @@ body .stat-lbl { color: #3a3923; }
 </div>
 
 <div class="page">
+
+  <!-- VOLUNTEER SIGN-UP: posts to api/lead.js, form volunteer-sign-up. The needs are listed there too. -->
+  <section class="vol" id="volunteer">
+    <h2>Volunteer with us</h2>
+    <p>New here? Start with this form. Pick where you can help and we will contact you. No r&eacute;sum&eacute; or video needed.</p>
+    <div class="vol-now" id="vol-flyin"><h3>Needed now: February 5 and 6</h3><p>The Black Pilot Fly-In needs volunteers, pilots and sponsors for Friday night and Saturday.</p><a class="btn-gold" href="/fly-in-signup?help=volunteer">Volunteer at the Fly-In</a><a class="btn-gold" href="/fly-in-signup?help=sponsor">Sponsor the Fly-In</a></div>
+    <form data-signup action="/api/lead" method="POST">
+      <input type="hidden" name="form" value="volunteer-sign-up"><input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset><legend>Where we need help all year</legend><div class="vol-grid" id="needs"><label class="vol-tile"><input type="checkbox" name="needs" value="ambassador"><span><b>Ambassador</b><small>Speak for us at schools, clubs, churches and businesses</small></span></label><label class="vol-tile"><input type="checkbox" name="needs" value="saturdays"><span><b>Saturdays at the hangar</b><small>Welcome families and help with classes</small></span></label><label class="vol-tile"><input type="checkbox" name="needs" value="events"><span><b>Events</b><small>Open houses, merit badge days and speakers</small></span></label><label class="vol-tile"><input type="checkbox" name="needs" value="drones-stem"><span><b>Drones, simulators and STEM</b><small>Help students with hands-on activities</small></span></label><label class="vol-tile"><input type="checkbox" name="needs" value="aircraft-build"><span><b>Airplane kits and tools</b><small>Help with kit builds, parts and maintenance</small></span></label><label class="vol-tile"><input type="checkbox" name="needs" value="mentor-teach"><span><b>Mentor or teach</b><small>Pilots, engineers, teachers, veterans and more</small></span></label><label class="vol-tile"><input type="checkbox" name="needs" value="web-social"><span><b>Website, photos and social media</b><small>Short videos, posts and updates</small></span></label><label class="vol-tile"><input type="checkbox" name="needs" value="office"><span><b>Office help</b><small>Schedules, records and welcoming new people</small></span></label><label class="vol-tile"><input type="checkbox" name="needs" value="fundraising"><span><b>Grants, donors and sponsors</b><small>Research, letters and follow-up</small></span></label><label class="vol-tile"><input type="checkbox" name="needs" value="organization"><span><b>My organization wants to help</b><small>Schools, clubs, churches, businesses and veterans groups</small></span></label></div></fieldset>
+      <fieldset><legend>When are you free?</legend><div class="vol-grid"><label class="vol-tile"><input type="checkbox" name="when" value="Weekdays, online"><span><b>Weekdays, online</b></span></label><label class="vol-tile"><input type="checkbox" name="when" value="Saturdays at the airport"><span><b>Saturdays at the airport</b></span></label><label class="vol-tile"><input type="checkbox" name="when" value="Events only"><span><b>Events only</b></span></label></div></fieldset>
+      <h3>About you</h3>
+      <div class="vol-grid vol-two">
+        <label class="vol-f">First name<input name="firstName" autocomplete="given-name" required maxlength="60"></label>
+        <label class="vol-f">Last name<input name="lastName" autocomplete="family-name" required maxlength="60"></label>
+        <label class="vol-f">Email<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+        <label class="vol-f">Phone<input type="tel" name="phone" autocomplete="tel" required maxlength="25"></label>
+      </div>
+      <label class="vol-f">Organization <small>(if you are signing up for one)</small><input name="organization" autocomplete="organization" maxlength="150"></label>
+      <label class="vol-f">Who is signing up?<select name="age" required><option value="">Choose one</option><option>Adult, 18 or older</option><option>Parent or guardian signing up with a teen, 16 or 17</option></select></label>
+      <label class="vol-f">Skills, or anything we should know <small>(optional)</small><textarea name="message" rows="3" maxlength="800"></textarea></label>
+      <button type="submit">Sign me up</button>
+      <p data-status role="status" aria-live="polite" style="margin-top:12px"></p>
+      <p>Under 18? Ask a parent or guardian to fill this in with their own email, and please leave out the teen&rsquo;s name. We will contact you about volunteering. See our <a href="/privacy">privacy policy</a>.</p>
+    </form>
+    <script>
+    (function () {
+      var need = (new URLSearchParams(location.search).get('need') || '').split(',');
+      document.querySelectorAll('#needs input').forEach(function (i) { if (need.indexOf(i.value) > -1) i.checked = true; });
+      if (Date.now() > Date.parse('2027-02-06T14:00:00-05:00')) document.getElementById('vol-flyin').hidden = true;
+    })();
+    </script>
+  </section>
 
   <!-- OPEN POSITIONS -->
   <div class="section-eyebrow">OPEN POSITIONS</div>
@@ -267,7 +316,7 @@ body .stat-lbl { color: #3a3923; }
             <div style="font-size:14px;color:#374151;">Partnerships around the world.</div>
           </div>
         </div>
-        <a href="mailto:admissions@missionaviationacademy.org?subject=Ambassador Program — [Your Name]" class="pos-apply" style="background:#4B0082;">Apply — MAA Ambassador →</a>
+        <a href="/join?need=ambassador#volunteer" class="pos-apply" style="background:#4B0082;">Sign up as an Ambassador →</a>
       </div>
     </div>
 
@@ -533,6 +582,7 @@ body .stat-lbl { color: #3a3923; }
 <footer class="site-footer">
   <p class="footer-legal">Facility: 4639 Birdsong Blvd, Lutz FL 33559 · Parking GPS: 4661 Birdsong Blvd · (813) 445-8889 · (833) FLY-STEM · admissions@missionaviationacademy.org · iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate · EIN 85-1110607 · 501(c)(3) · All paid contractor positions subject to written independent contractor agreement</p>
 </footer>
+<script src="/signup.js" defer></script>
 
 </body>
 </html>

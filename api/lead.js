@@ -129,12 +129,28 @@ const FORMS = {
     },
     picks: {
       help: { required: "Please choose at least one way to help.", tag: "fly-in-", values: ["volunteer", "pilot", "sponsor", "partner", "donor", "vendor"] },
+      when: { required: "Please choose Friday, Saturday or both.", tag: "fly-in-", values: ["friday", "saturday", "setup", "cleanup"] },
       jobs: { tag: "fly-in-job-", values: ["parking", "check-in", "welcome", "flight-signup", "ramp-escort", "ramp-safety", "simulator", "stem", "mentor", "breakfast", "vip-host", "auction", "photo", "tech", "timekeeper", "supplies", "setup", "cleanup", "station-lead", "floater"] },
     },
-    task: (body) => `Fly-In sign-up: ${body.help.join(", ")}`,
+    task: (body) => `Fly-In sign-up: ${body.help.join(", ")} (${body.when.join(", ")})`,
     sheetUrl: "FLY_IN_SHEET_URL",
     closesAt: "2027-02-06T14:00:00-05:00",
     closedMessage: "Sign-ups for the 2027 Fly-In have closed. Please call 813-445-8889 if you would like to help next time.",
+  },
+  // Volunteers all year, from /join#volunteer. They share the Fly-In team's
+  // spreadsheet, on their own tab.
+  "volunteer-sign-up": {
+    tags: ["volunteer-year-round"],
+    source: "Website — Volunteer sign-up",
+    redirect: "/thanks-volunteer",
+    note: "Year-round volunteer sign-up",
+    noteFields: { "Jobs": "needs", "When": "when", "Age": "age", "Organization": "organization", "Message": "message" },
+    picks: {
+      needs: { required: "Please choose at least one way to help.", tag: "volunteer-", values: ["ambassador", "saturdays", "events", "drones-stem", "aircraft-build", "mentor-teach", "web-social", "office", "fundraising", "organization"] },
+    },
+    task: (body) => `Volunteer sign-up: ${body.needs.join(", ")}`,
+    sheetUrl: "FLY_IN_SHEET_URL",
+    sheetTab: "Year-round volunteers",
   },
   "rte-preorder": {
     tags: ["rte-preorder-waitlist", "website-signup"],
@@ -225,6 +241,10 @@ const ONE_OF = [
   ["photo-release-full", "photo-release-limited", "photo-release-none"],
 ];
 
+// Shared links end in ?from=<word>. Words on this list become a from-<word> tag,
+// so the team can see which posts, calendars and partners bring people in.
+const FROM = ["facebook", "instagram", "tiktok", "youtube", "linkedin", "nextdoor", "eventbrite", "google", "idealist", "email", "text", "flyer", "news", "aviation-calendar", "local-calendar", "school", "church", "partner"];
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 module.exports = async (req, res) => {
@@ -298,6 +318,8 @@ module.exports = async (req, res) => {
     if (!form.offers.includes(body.offer)) return fail(req, res, 400, "Please choose what you would like.");
     tags.push(`offer-${body.offer}`);
   }
+  const from = FROM.includes(body.from) ? body.from : undefined;
+  if (from)         tags.push(`from-${from}`);
   if (body.role)    tags.push(`role-${slug(body.role)}`);
   if (body.ageBand) tags.push(`age-${slug(body.ageBand)}`);
   if (body.grade)   tags.push(`grade-${slug(body.grade)}`);
@@ -422,7 +444,7 @@ module.exports = async (req, res) => {
         const row = await fetch(sheetUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ "First name": firstName, "Last name": lastName, Email: email, Phone: phone, ...details }),
+          body: JSON.stringify({ "First name": firstName, "Last name": lastName, Email: email, Phone: phone, ...details, "Found us on": from, Tab: form.sheetTab }),
           signal: AbortSignal.timeout(8000),
         });
         if (!row.ok || (await row.text()).trim() !== "ok") console.error("Sheet row not added", { form: body.form, contactId, status: row.status });
