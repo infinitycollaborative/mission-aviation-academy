@@ -263,6 +263,7 @@ async function submitWaitlist(e) {
 
   const payload = {
     form: 'tpa-connect-waitlist',
+    from: window.maaFrom,
     firstName: document.getElementById('firstName').value,
     lastName: document.getElementById('lastName').value,
     email: document.getElementById('email').value,

@@ -12,6 +12,11 @@
       "source": "/career-evaluator",
       "destination": "/career#mentor",
       "permanent": false
+    },
+    {
+      "source": "/:page([a-z0-9-]+):junk([^/.a-zA-Z0-9_-].*)",
+      "destination": "/:page",
+      "permanent": false
     }
   ],
   "headers": [
