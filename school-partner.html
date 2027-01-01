@@ -316,13 +316,25 @@ body .pricing-card:not(.featured) .pricing-amount { color: #a58520; }
 body .pricing-card:not(.featured) .pricing-period { color: #6d6c6b; }
 body .pricing-card:not(.featured) .pricing-tier { color: #816819; }
 body .section-label { color: #816819; }
+
+/* Photo beside the headline */
+.ph-hero{text-align:left}
+.ph-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;position:relative;z-index:1}
+.ph-grid h1,.ph-grid p{margin-left:0;margin-right:0}
+.ph-grid .hero-inner{margin:0}
+.ph-grid .hero-stats{margin-left:0;justify-content:flex-start;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+.ph-photo{margin:0}
+.ph-photo img{display:block;width:100%;height:auto;border-radius:8px;border-bottom:4px solid #C9A227}
+.ph-go{display:inline-block;margin-top:24px;background:#C9A227;color:#0D2240;font-weight:700;font-size:16px;padding:14px 26px;border-radius:6px;text-decoration:none}
+@media(max-width:820px){.ph-grid{grid-template-columns:1fr;gap:1.6rem}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="/maa-nav.js"></script>
 </head>
 <body>
 <!-- HERO -->
-<div class="hero">
+<div class="hero ph-hero">
+<div class="ph-grid">
   <div class="hero-inner">
     <div class="hero-eyebrow">Private School &amp; Homeschool Partner Package · 2026–2027</div>
     <h1>Aviation, STEM, Entrepreneurship &amp; AI — brought to your school community.</h1>
@@ -333,7 +345,10 @@ body .section-label { color: #816819; }
       <div class="stat"><div class="stat-num">38+</div><div class="stat-label">SUFS-Approved Courses</div></div>
       <div class="stat"><div class="stat-num">300K+</div><div class="stat-label">Youth &amp; Families Reached</div></div>
     </div>
+    <a class="ph-go" href="https://calendly.com/admissions-missionaviationacademy/new-meeting">Talk to us</a>
   </div>
+<figure class="ph-photo"><img src="/images/home-engine-class.jpg" alt="Students learning about an airplane engine" width="900" height="748" fetchpriority="high"></figure>
+</div>
 </div>
 
 <!-- FAQ PARENTS -->
@@ -746,8 +761,8 @@ body .section-label { color: #816819; }
         <tr><td colspan="5" class="course-group">FAA Part 107 Commercial Drone Pilot Certification</td></tr>
         <tr><td>Phase 1 — Foundations (20+ hrs FAA ground curriculum) <span class="sufs-badge">SUFS</span></td><td>16+</td><td class="price-cell">$800</td><td>20+ hrs</td><td>Virtual or Sat</td></tr>
         <tr><td>Phase 2 — Test Prep <span class="sufs-badge">SUFS</span></td><td>16+</td><td class="price-cell">$450</td><td>10 hrs</td><td>Virtual or Sat</td></tr>
-        <tr><td>Phase 3 — Flight Check &amp; Certification <span class="sufs-badge">SUFS</span></td><td>16+</td><td class="price-cell">$780</td><td>4 hrs</td><td>Saturday (in-person)</td></tr>
-        <tr><td>Full Bundle — Phases 1–3 <span class="sufs-badge">SUFS</span></td><td>16+</td><td class="price-cell">$2,000–$2,500</td><td>34+ hrs</td><td>Virtual + Saturday</td></tr>
+        <tr><td>Phase 3 — Flight Check &amp; Certification <span class="sufs-badge">SUFS</span></td><td>16+</td><td class="price-cell">$1,650</td><td>4 hrs</td><td>Saturday (in-person)</td></tr>
+        <tr><td>Full Bundle — Phases 1–3 <span class="sufs-badge">SUFS</span></td><td>16+</td><td class="price-cell">$2,500</td><td>34+ hrs</td><td>Virtual + Saturday</td></tr>
 
         <tr><td colspan="5" class="course-group">Flight Simulator Program</td></tr>
         <tr><td>Private Pilot Flight Simulator — 26 sessions with CFI <span class="sufs-badge">SUFS</span></td><td>12+</td><td class="price-cell">$3,395</td><td>26 sessions</td><td>Saturday (in-person)</td></tr>

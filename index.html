@@ -594,7 +594,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var btn = form.querySelector('button');
     btn.disabled = true; status.textContent = 'Subscribing…';
     var email = document.getElementById('dispatchEmail').value.trim();
-    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'dispatch', email: email }) })
+    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'dispatch', email: email, from: window.maaFrom }) })
       .then(function (r) {
         if (!r.ok) throw new Error();
         form.reset(); status.textContent = "You're subscribed. Watch your inbox for The Briefing.";

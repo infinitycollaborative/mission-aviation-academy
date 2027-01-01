@@ -11,6 +11,9 @@
 
 (function () {
   const CSS = `
+    /* One headline font on every page */
+    html body :is(h1,h2,.section-title,.section-h){font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:0;line-height:1.18}
+
 #maa-nav-global {
   position: sticky; top: 0; z-index: 999;
   background: #0D2240; border-bottom: 3px solid #C9A227;
@@ -333,7 +336,7 @@
     // Links we share end in ?from=facebook, ?from=eventbrite and so on. Keep that one
     // word until the tab closes, so a sign-up form on a later page can pass it on.
     const from = new URLSearchParams(location.search).get('from');
-    try { if (from && /^[a-z-]{2,20}$/.test(from)) sessionStorage.setItem('maa-from', from); } catch (e) { /* storage is off */ }
+    try { if (from && /^[a-z-]{2,20}$/.test(from)) sessionStorage.setItem('maa-from', from); window.maaFrom = sessionStorage.getItem('maa-from') || undefined; } catch (e) { /* storage is off */ }
 
     // Mobile hamburger
     const burger = nav.querySelector('#maa-hamburger');
