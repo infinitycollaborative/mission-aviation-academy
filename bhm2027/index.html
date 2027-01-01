@@ -973,6 +973,7 @@ footer {
     <a href="/fly-in-signup?help=sponsor" class="btn btn-gold" style="display:inline-block;width:auto;padding:16px 44px">
       Become an Event Sponsor →
     </a>
+    <p style="margin-top:16px">Sponsor one event or both: <a href="/fly-in-signup?help=sponsor&amp;day=friday" style="color:inherit;text-decoration:underline">Friday Flight Night</a>, <a href="/fly-in-signup?help=sponsor&amp;day=saturday" style="color:inherit;text-decoration:underline">Saturday Fly-In</a> or <a href="/fly-in-signup?help=sponsor&amp;day=friday,saturday" style="color:inherit;text-decoration:underline">both</a>.</p>
     <p style="margin-top:16px">Want a vendor table or a program ad? <a href="/fly-in-signup?help=vendor" style="color:inherit;text-decoration:underline">Ask us</a>. Just want to give? <a href="/support" style="color:inherit;text-decoration:underline">Donate here</a>.</p>
   </div>
 </section>
@@ -981,7 +982,7 @@ footer {
 <section class="section" id="join">
   <div class="section-eyebrow">Be Part of It</div>
   <div class="section-title">We Need You on the Team</div>
-  <div class="section-sub" style="font-size:16px">Pick how you want to help. It takes about two minutes.</div>
+  <div class="section-sub" style="font-size:16px">We need help on Friday, February 5 and Saturday, February 6. Pick how you want to help. It takes about two minutes. Can&rsquo;t come? <a href="/join#volunteer" style="color:inherit;text-decoration:underline">Volunteer another time</a>.</div>
   <div class="join">
     <a href="/fly-in-signup?help=volunteer"><b>Volunteer</b><span>Parking, check-in, flight escort, simulator, breakfast and more.</span></a>
     <a href="/fly-in-signup?help=pilot"><b>Pilots and aircraft</b><span>Fly young people, or bring your airplane to show.</span></a>
@@ -1091,5 +1092,12 @@ footer {
 </footer>
 
 <script src="/countdown.js" defer></script>
+<script>
+/* This page has its own menu, so it keeps the ?from= word itself (see maa-nav.js). */
+(function () {
+  var from = new URLSearchParams(location.search).get('from');
+  try { if (from && /^[a-z-]{2,20}$/.test(from)) sessionStorage.setItem('maa-from', from); } catch (e) { /* storage is off */ }
+})();
+</script>
 </body>
 </html>

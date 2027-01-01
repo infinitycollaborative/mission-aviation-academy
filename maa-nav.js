@@ -172,6 +172,7 @@
         { href: '/books',            label: 'All Books' },
         { sep: true },
         { href: '/join',             label: 'Join Our Team',              badge: 'Hiring', badgeColor: '#8B0000' },
+        { href: '/join#volunteer',   label: 'Volunteer With Us' },
         { href: '/join#ambassador',     label: 'Become an Ambassador' },
         { sep: true },
         { href: '/tuskegee',         label: 'Tuskegee Airmen Legacy' },
@@ -317,6 +318,22 @@
         if (n.nodeType === 3) n.data = n.data.replace(/© 2026 (?=Infinity Aero Club)/, '© ' + year + ' ');
       });
     });
+
+    // The theme line, at the top of the footer on every page that does not show it already.
+    const footers = document.querySelectorAll('footer');
+    const foot = footers[footers.length - 1];
+    if (foot && !/^\/remember/.test(location.pathname) && !/about the kids/i.test(document.body.textContent)) {
+      const line = document.createElement('p');
+      line.textContent = 'It\u2019s ALL About the Kids.';
+      line.style.cssText = 'margin:0 0 14px;text-align:center;font:italic 700 20px/1.3 Georgia,serif;color:' +
+        (/^rgba?\((\d+), (\d+), (\d+)(?!.*, 0\))/.test(getComputedStyle(foot).backgroundColor) && RegExp.$1 * 1 + RegExp.$2 * 1 + RegExp.$3 * 1 < 300 ? '#C9A227' : '#0D2240') + ';grid-column:1/-1;flex-basis:100%';
+      foot.prepend(line);
+    }
+
+    // Links we share end in ?from=facebook, ?from=eventbrite and so on. Keep that one
+    // word until the tab closes, so a sign-up form on a later page can pass it on.
+    const from = new URLSearchParams(location.search).get('from');
+    try { if (from && /^[a-z-]{2,20}$/.test(from)) sessionStorage.setItem('maa-from', from); } catch (e) { /* storage is off */ }
 
     // Mobile hamburger
     const burger = nav.querySelector('#maa-hamburger');
