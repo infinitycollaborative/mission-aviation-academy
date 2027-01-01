@@ -766,6 +766,8 @@ footer {
 @media(max-width:700px){.hx-grid{grid-template-columns:1fr;}}
 .hx-in em{color:#E0B830}
 .fly-count[hidden]{display:none}
+.fly-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}.fly-cta .btn{display:inline-block;width:auto;padding:15px 30px}.fly-alt{border:2px solid #E3BE45;color:#fff}
+.join{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:1000px;margin:28px auto 0;text-align:left}.join a{display:block;background:rgba(255,255,255,.06);border:1px solid rgba(227,190,69,.45);border-top:4px solid #E3BE45;border-radius:8px;padding:18px;color:#fff;text-decoration:none}.join a:hover,.join a:focus-visible{background:rgba(227,190,69,.16)}.join b{display:block;font-size:19px;color:#E3BE45;margin-bottom:5px}.join span{font-size:16px;line-height:1.45}
 .fly-count{width:fit-content;margin:18px auto 0;background:#C5A028;color:#0F1A38;font-weight:800;font-size:20px;padding:8px 20px;border-radius:30px;}
 </style>
 <script src="/count.js" defer></script>
@@ -794,10 +796,11 @@ footer {
   <div class="nav-links">
     <a href="#event">The Event</a>
     <a href="#tickets">Tickets</a>
+    <a href="/fly-in-signup">Volunteer</a>
     <a href="#history">The Story</a>
     <a href="#impact">Impact</a>
     <a href="#location">Location</a>
-    <a href="https://www.missionaviationacademy.org/support" class="nav-cta">Sponsor</a>
+    <a href="/fly-in-signup?help=sponsor" class="nav-cta">Sponsor</a>
   </div>
 </nav>
 
@@ -816,6 +819,7 @@ footer {
     <div class="theme-badge">
       <span>Theme: It's <em>ALL</em> About The Kids</span>
     </div>
+    <div class="fly-cta"><a href="#tickets" class="btn btn-gold">Get tickets</a><a href="/fly-in-signup" class="btn fly-alt">Volunteer or sponsor</a></div>
   </div>
 </section>
 
@@ -966,10 +970,25 @@ footer {
         <div class="tier-desc">Premier recognition + table</div>
       </div>
     </div>
-    <a href="/offers?for=fly-in-sponsor#ask" class="btn btn-gold" style="display:inline-block;width:auto;padding:16px 44px">
+    <a href="/fly-in-signup?help=sponsor" class="btn btn-gold" style="display:inline-block;width:auto;padding:16px 44px">
       Become an Event Sponsor →
     </a>
-    <p style="margin-top:16px">Want a vendor table or a program ad? <a href="/offers?for=vendor-table#ask" style="color:inherit;text-decoration:underline">Ask us</a>. Just want to give? <a href="/support" style="color:inherit;text-decoration:underline">Donate here</a>.</p>
+    <p style="margin-top:16px">Want a vendor table or a program ad? <a href="/fly-in-signup?help=vendor" style="color:inherit;text-decoration:underline">Ask us</a>. Just want to give? <a href="/support" style="color:inherit;text-decoration:underline">Donate here</a>.</p>
+  </div>
+</section>
+
+<!-- JOIN THE TEAM -->
+<section class="section" id="join">
+  <div class="section-eyebrow">Be Part of It</div>
+  <div class="section-title">We Need You on the Team</div>
+  <div class="section-sub" style="font-size:16px">Pick how you want to help. It takes about two minutes.</div>
+  <div class="join">
+    <a href="/fly-in-signup?help=volunteer"><b>Volunteer</b><span>Parking, check-in, flight escort, simulator, breakfast and more.</span></a>
+    <a href="/fly-in-signup?help=pilot"><b>Pilots and aircraft</b><span>Fly young people, or bring your airplane to show.</span></a>
+    <a href="/fly-in-signup?help=sponsor"><b>Sponsor</b><span>$100 puts one young person in the air.</span></a>
+    <a href="/fly-in-signup?help=partner"><b>Partner</b><span>Schools, clubs, churches, businesses and veterans groups.</span></a>
+    <a href="/fly-in-signup?help=donor"><b>Donor</b><span>Give money, food, supplies or an auction item.</span></a>
+    <a href="/fly-in-signup?help=vendor"><b>Vendor</b><span>Ask about a table on Saturday.</span></a>
   </div>
 </section>
 

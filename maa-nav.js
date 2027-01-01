@@ -149,9 +149,10 @@
       label: 'Programs', items: [
         { href: '/saturday',        label: 'Saturday Open House',      badge: 'Free',    badgeColor: '#1A5C2A' },
         { href: '/programs',        label: 'All Programs' },
+        { href: '/sign-up',          label: 'Sign Up for a Class' },
         { href: '/courses-and-fees', label: 'Courses & Fees' },
         { href: '/scholarships',    label: 'Scholarships & SUFS' },
-        { href: '/sufs',             label: 'SUFS Calculator',            badge: '$0', badgeColor: '#16a34a' },
+        { href: '/sufs',             label: 'SUFS Calculator',            badge: 'FREE', badgeColor: '#16a34a' },
         { sep: true },
         { href: '/discovery-flight',label: 'Book a Discovery Flight' },
         { href: '/aviation-scholarships-tampa-bay', label: 'Aviation Scholarships' },
@@ -194,6 +195,7 @@
         { href: '/stories',          label: 'Student Stories' },
         { href: '/tour',             label: 'Tour Schedule' },
         { href: '/bhm2027',          label: 'BHM 2027 Fly-In', badge: 'FEB', badgeColor: '#8B0000' },
+        { href: '/fly-in-signup',    label: 'Fly-In: Volunteer or Sponsor' },
         { href: '/lindbergh-100',    label: 'Lindbergh 100', badge: 'MAY', badgeColor: '#1A7A8A' },
       ]
     },

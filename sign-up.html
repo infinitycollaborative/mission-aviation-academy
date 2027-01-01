@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up for a class | Mission Aviation Academy</title>
+<meta name="description" content="Sign up for drone training, ground school, the flight simulator, app building or a monthly tier near Tampa. Pay online or use a Step Up scholarship.">
+<link rel="canonical" href="https://www.missionaviationacademy.org/sign-up">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sign up for a class">
+<meta property="og:description" content="Sign up for drone training, ground school, the flight simulator, app building or a monthly tier near Tampa. Pay online or use a Step Up scholarship.">
+<meta property="og:url" content="https://www.missionaviationacademy.org/sign-up">
+<meta property="og:image" content="https://www.missionaviationacademy.org/images/open-house-flyer.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0D2240;--gold:#C9A227;--sky:#1A5276;--light:#F7F4EE;--red:#8B0000}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:18px/1.6 Calibri,Carlito,Arial,sans-serif;color:#1d2a3a;background:#fff}
+.top{background:var(--navy);color:#fff;padding:52px 22px 46px;text-align:center;border-bottom:5px solid var(--gold)}
+.top .k{color:#E3C465;font-weight:700;margin-bottom:10px}h1{font:700 clamp(31px,5.4vw,48px)/1.12 Georgia,serif;margin-bottom:14px}.top p{max-width:640px;margin:0 auto;font-size:20px}
+main{max-width:860px;margin:0 auto;padding:36px 20px 50px}main a{color:var(--sky);font-weight:700}
+h2{font:700 25px/1.25 Georgia,serif;color:var(--navy);margin-bottom:6px}.hint{color:#47566a;margin-bottom:14px}
+fieldset,.box{border:0;background:var(--light);border-top:4px solid var(--gold);border-radius:6px;padding:24px 20px;margin-bottom:22px;min-width:0}
+legend{float:left;width:100%;font:700 25px/1.25 Georgia,serif;color:var(--navy);margin-bottom:6px}legend+*{clear:both}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:11px}
+.tile{display:flex;gap:11px;align-items:flex-start;background:#fff;border:2px solid #c9d1dc;border-radius:8px;padding:13px;cursor:pointer;line-height:1.35}
+.tile:has(input:checked){border-color:var(--navy);background:#eef3fa}.tile:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.tile input{width:21px;height:21px;margin-top:1px;flex:none;accent-color:var(--navy)}.tile b{display:block;color:var(--navy)}.tile small{display:block;font-size:16px;color:#47566a}
+h2.g{font:700 18px/1.3 Calibri,Carlito,Arial,sans-serif;color:var(--red);margin:20px 0 9px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 18px}
+.f{display:block;font-weight:700;color:var(--navy);margin-bottom:16px}.f small{font-weight:400;color:#47566a}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:5px;padding:12px;font:17px Arial,sans-serif;color:#1d2a3a;background:#fff;border:1px solid #6b7686;border-radius:5px}
+.go,button[type=submit]{display:block;width:100%;padding:16px;background:var(--gold);color:var(--navy);border:0;border-radius:6px;font:700 20px Arial,sans-serif;cursor:pointer;text-align:center;text-decoration:none}main a.go{color:var(--navy)}
+.go:focus-visible,button[type=submit]:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.small{font-size:16px;margin-top:12px}.small.is-error{color:#9b1c1c;font-weight:700}ol,ul{margin:8px 0 10px 24px}li{margin-bottom:8px}.ok{text-align:center;padding-bottom:24px}.ok h1{color:var(--navy)}
+.price{font:700 30px/1.2 Georgia,serif;color:var(--navy);margin:4px 0}
+</style>
+<script src="/maa-nav.js"></script>
+</head>
+<body>
+<header class="top"><p class="k">2027 classes near Tampa</p><h1>Sign up for your class</h1><p>Pick a class and how you want to pay. We save your request, then take you to the next step.</p></header>
+<main>
+<p class="box">Looking for the Youth Aircraft Factory, ages 9 to 17? <a href="/yaf-register">Register for it here</a>.</p>
+<form data-signup action="/api/lead" method="POST">
+<input type="hidden" name="form" value="class-sign-up"><input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset><legend>1. Your class</legend><div style="height:8px"></div><label class="f">Choose a class<select name="course" id="course" required><option value="">Choose one</option><optgroup label="Drones"><option value="drone-full">Part 107 drone course, all 3 phases, $2,500</option><option value="drone-1">Drone Phase 1, ground school, $800</option><option value="drone-2">Drone Phase 2, test preparation, $450</option><option value="drone-3">Drone Phase 3, flight training, $1,650</option><option value="drone-business">Drone Business, one course from DB101 to DB108, $450</option></optgroup><optgroup label="Flying"><option value="simulator">Flight simulator course, 26 sessions, $3,395 or 4 payments of $848.75</option><option value="ground-school">Private Pilot Ground School, online, $2,400 or 3 payments of $800</option></optgroup><optgroup label="Monthly tiers"><option value="tier-1">Enrichment Tier 1, 2 sessions a month, $99 a month</option><option value="tier-2">Enrichment Tier 2, 4 sessions a month, $149 a month</option><option value="tier-3">Enrichment Tier 3, 6 sessions a month, $199 a month</option><option value="tier-4">Enrichment Tier 4, 8 sessions a month, $249 a month</option></optgroup><optgroup label="Apps and AI"><option value="ai-one">Build Apps With AI, Part 1 or Part 2, $450</option><option value="ai-both">Build Apps With AI, both parts, $825</option></optgroup><optgroup label="Business and money"><option value="business-explorer">Business Explorer, ages 12 to 14, $960 or 2 payments of $480</option><option value="business-builder">Business Builder, ages 15 to 17, $1,440 or 2 payments of $720</option><option value="money-skills">Money Skills, ages 16 to 18, $800 or 2 payments of $400</option><option value="business-launcher">Business Launcher, ages 16 to 18, $1,920 or 4 payments of $480</option></optgroup><optgroup label="Tutoring"><option value="tutoring">Tutoring, $90 to $100 an hour</option></optgroup></select></label><p><a href="/courses-and-fees">See ages, dates and what each class includes</a></p></fieldset>
+<fieldset><legend>2. How do you want to pay?</legend><div style="height:8px"></div><div class="tiles"><label class="tile"><input type="radio" name="pay" value="card" required><span><b>Pay in full</b><small>Card, online</small></span></label><label class="tile"><input type="radio" name="pay" value="payments"><span><b>Pay in parts</b><small>The total is the same</small></span></label><label class="tile"><input type="radio" name="pay" value="step-up"><span><b>Step Up scholarship</b><small>No payment is due today</small></span></label></div><p class="small" id="tell" role="status"></p></fieldset>
+<fieldset><legend>3. Your details</legend><div style="height:8px"></div><div class="two">
+<label class="f">First name<input name="firstName" autocomplete="given-name" required maxlength="60"></label>
+<label class="f">Last name<input name="lastName" autocomplete="family-name" required maxlength="60"></label>
+<label class="f">Email<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+<label class="f">Phone<input type="tel" name="phone" autocomplete="tel" required maxlength="25"></label>
+<label class="f">Who is the class for?<select name="student"><option>My child</option><option>Me</option></select></label>
+<label class="f">Student&rsquo;s age<select name="studentAge" required><option value="">Choose one</option><option>8 to 11</option><option>12 to 15</option><option>16 to 18</option><option>19 or older</option></select></label></div>
+<label class="f">Questions? <small>(optional)</small><textarea name="message" rows="3" maxlength="800"></textarea></label>
+<button type="submit">Save my seat</button>
+<p class="small" data-status role="status" aria-live="polite"></p>
+<p class="small">For adults. If the student is under 18, a parent or guardian signs up. Please leave out children&rsquo;s names. See our <a href="/privacy">privacy policy</a>.</p></fieldset>
+</form>
+<p style="text-align:center">Rather talk? Call or text <a href="tel:8134458889">813-445-8889</a>.</p>
+</main>
+<script src="/course-signup.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), pick = document.getElementById('course'), tell = document.getElementById('tell');
+  if (window.MAA_CLASSES[q.get('for')]) pick.value = q.get('for');
+  var pay = [].slice.call(document.querySelectorAll('[name=pay]'));
+  pay.forEach(function (p) { if (p.value === q.get('pay')) p.checked = true; });
+  function say() {
+    var c = window.MAA_CLASSES[pick.value], p = pay.filter(function (x) { return x.checked; })[0];
+    if (!c || !p) { tell.textContent = ''; return; }
+    tell.textContent = p.value === 'step-up'
+      ? (c[3] === 'yes' ? 'This is on our Step Up list. Next, we show you how to reserve it with your scholarship. Step Up pays us directly.'
+        : 'We are adding this class to our Step Up list. Save your seat, and we will tell you when you can use your scholarship.')
+      : p.value === 'card' && c[2] ? 'Next, you can pay online with a card.' : 'We will send you a payment link.';
+  }
+  document.querySelector('form').addEventListener('change', say);
+  addEventListener('pageshow', say);
+})();
+</script>
+<script src="/signup.js" defer></script>
+<footer style="background:#060f1e;padding:20px;text-align:center;">
+  <p style="font-size:12px;color:#9aa3b2;font-family:Arial,sans-serif;line-height:1.8;">
+    Infinity Aero Club Tampa Bay, Inc. (iACT / MAA) &nbsp;&middot;&nbsp; 501(c)(3) Nonprofit &nbsp;&middot;&nbsp; EIN 85-1110607<br>
+    iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate.
+  </p>
+</footer>
+</body>
+</html>
