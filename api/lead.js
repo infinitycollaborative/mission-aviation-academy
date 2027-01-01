@@ -60,6 +60,16 @@ const FORMS = {
     noteFields: { "Friday": "friday", "Interested in": "interest", "Question": "message" },
     task: (body) => `Friday Zoom sign-up: ${clean(body.friday, 60) || "next Friday"}`,
   },
+  // A free seat at the Saturday open house. The page promises only the seat, so
+  // it must not carry website-signup.
+  "open-house": {
+    tags: ["open-house"],
+    source: "Website — Saturday open house",
+    redirect: "/thanks-open-house",
+    note: "RSVP for the free Saturday open house",
+    noteFields: { "Saturday": "saturday", "People coming": "partySize", "Interested in": "interest" },
+    task: (body) => `Open house RSVP: ${clean(body.saturday, 60) || "next Saturday"}`,
+  },
   "yab-paper-waitlist": {
     tags: ["yab-paper-waitlist"],
     source: "Website — Your Aviation Blueprint paper copies",

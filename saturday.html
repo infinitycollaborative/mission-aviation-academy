@@ -587,6 +587,14 @@ h2 {
   opacity: .7;
 }
 
+.rsvp-form { max-width: 420px; margin: 0 auto 1.5rem; text-align: left; font-family: Arial, sans-serif; }
+.rsvp-form label { display: block; margin-bottom: .9rem; font-weight: bold; font-size: .95rem; color: var(--navy); }
+.rsvp-form input, .rsvp-form select { display: block; width: 100%; margin-top: .3rem; padding: .75rem; font: 1rem Arial, sans-serif; color: #1a1a1a; background: #fff; border: 1px solid var(--navy); }
+.rsvp-form .rsvp-btn { width: 100%; border: 0; cursor: pointer; }
+.rsvp-inner .rsvp-note { font-size: .85rem; margin: .7rem 0 0; opacity: 1; }
+.rsvp-note.is-error { font-weight: bold; }
+.rsvp-note a { color: var(--navy); }
+
 /* ── PRICING NOTE ── */
 .pricing-note {
   background: var(--light);
@@ -709,6 +717,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var full = 'Saturday, ' + day + ', ' + d.getFullYear();
   document.getElementById('oh-day').textContent = 'Saturday, ' + day;
   document.getElementById('oh-rsvp').textContent = day;
+  // The same Saturday and the three after it, in the RSVP form.
+  document.addEventListener('DOMContentLoaded', function () {
+    var pick = document.getElementById('rsvp-day');
+    pick.textContent = '';
+    for (var n = 0; n < 4; n++) {
+      var s = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7 * n);
+      pick.add(new Option(s.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })));
+    }
+  });
   var img = document.getElementById('oh-img');
   img.alt = img.alt.replace('every Saturday', full);
 
@@ -1020,12 +1037,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- RSVP -->
 <section class="rsvp-bg" id="rsvp">
   <div class="rsvp-inner">
-    <h2>Reserve Your Spot</h2>
-    <p>
-      The open house is free, for up to 12 guests. Classes are $99 each. Your Step Up scholarship may pay for classes.
-    </p>
+    <h2>Save your spot at the open house</h2>
+    <p>It's free, every Saturday, 10am to 2pm. Arrive at 10 for the guided orientation.</p>
+    <form class="rsvp-form" data-signup action="/api/lead" method="POST">
+      <input type="hidden" name="form" value="open-house">
+      <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Which Saturday?<select name="saturday" id="rsvp-day" required><option>The next Saturday</option></select></label>
+      <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label>How many people are coming?<select name="partySize" required><option value="">Select one</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></label>
+      <label>What would you like to see?<select name="interest"><option>Not sure yet</option><option>Youth Aircraft Factory</option><option>Drone training</option><option>AI and app building</option><option>Learning to fly</option><option>Volunteering</option></select></label>
+      <button type="submit" class="rsvp-btn">Save my spot</button>
+      <p class="rsvp-note" data-status role="status" aria-live="polite"></p>
+      <p class="rsvp-note">For adults 18 and older. Please leave out children&rsquo;s names. See our <a href="/privacy">privacy policy</a>.</p>
+    </form>
     <div class="rsvp-options">
-      <a href="/enroll" class="rsvp-btn">Start Your Flight Path</a>
+      <a href="/sign-up" class="rsvp-btn secondary">Sign up for a class</a>
       <a href="https://calendly.com/admissions-missionaviationacademy/new-meeting" class="rsvp-btn secondary" target="_blank" rel="noopener">Talk to Admissions</a>
     </div>
     <p class="rsvp-detail">Or call <strong>(833) FLY-STEM</strong> · 813-445-8889 · admissions@missionaviationacademy.org</p>
@@ -1052,5 +1080,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="/about">About</a>
   </p>
 </footer>
+<script src="/signup.js" defer></script>
 </body>
 </html>
