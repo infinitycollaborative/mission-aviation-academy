@@ -15,17 +15,14 @@ var Q=[
 [2,'In 1949, the Air Force held a contest for its best fighter teams. Who won first place in propeller airplanes?','A team of Tuskegee Airmen','A team from the Navy','Nobody. It rained all week','Think of the pilots in this story.','They flew the P-47 Thunderbolt. Many people call that contest the first “Top Gun.” The pilots gave their ground crews credit, too.'],
 [2,'In 2007, what did the Tuskegee Airmen receive as a group?','The Congressional Gold Medal','A new airplane','A trip to the moon','It is a very high honor, and it shines.','It is one of the highest honors our country gives. Their story still helps people fly.']];
 var el=Kit.el,i=0,first=0,missed=false,busy=false,order=[],Y=[40,105,170],pos={x:46,y:105},NS='http://www.w3.org/2000/svg';
-var bg=[['#BFE0F5','#8DB868','#6E9A4E'],['#A9D3F0','#3E7FA8','#B79F6B'],['#F6D9A8','#8DB868','#5F8A4A']];
-function plane(){return '<g id="pl"><path d="M-30 -2 Q-32 -8 -26 -7 L18 -8 Q30 -5 34 0 Q28 7 10 8 L-24 4Z" fill="#D5DCE2" stroke="#25221F" stroke-width="1.6"/><path d="M-31 1 L-36 -17 L-26 -17 L-15 -6 L-17 5Z" fill="#C8202B" stroke="#25221F" stroke-width="1.6"/><path d="M27 -5 Q35 -2 35 0 Q33 5 26 6Z" fill="#C8202B"/><path d="M-4 -8 Q4 -17 14 -8Z" fill="#9FD0EA" stroke="#25221F" stroke-width="1.4"/><path d="M-6 2 L14 2 L2 13 L-8 13Z" fill="#AEB8C1" stroke="#25221F" stroke-width="1.4"/><ellipse cx="36" cy="0" rx="1.8" ry="14" fill="#25221F" opacity=".45"/></g>'}
-function put(){el('pl').setAttribute('transform','translate('+pos.x+' '+pos.y+')')}
-function draw(){var c=Q[i][0],b=bg[c],s='<rect width="380" height="210" fill="'+b[0]+'"/>';
- s+=c===1?'<rect y="186" width="380" height="24" fill="'+b[1]+'"/><path d="M0 210V194Q60 184 120 196T250 210Z" fill="'+b[2]+'"/>':'<path d="M0 190Q90 174 190 188T380 182V210H0Z" fill="'+b[1]+'"/><path d="M0 202Q120 190 380 200V210H0Z" fill="'+b[2]+'"/>';
- s+='<g fill="#fff" opacity=".8"><ellipse cx="120" cy="34" rx="26" ry="8"/><ellipse cx="200" cy="72" rx="20" ry="6"/><ellipse cx="150" cy="150" rx="24" ry="7"/></g>';
- for(var k=0;k<3;k++)s+='<g class="ring" data-k="'+k+'"><rect x="270" y="'+(Y[k]-32)+'" width="110" height="64" fill="transparent"/><ellipse cx="318" cy="'+Y[k]+'" rx="17" ry="28" fill="none" stroke="#3645A2" stroke-width="6"/><circle cx="352" cy="'+Y[k]+'" r="14" fill="#fff" stroke="#3645A2" stroke-width="2"/><text x="352" y="'+(Y[k]+6)+'" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="17" fill="#25221F">'+'ABC'[k]+'</text></g>';
+function plane(){return '<image id="pl" href="/games/red-tail-escort/lib/p51.webp" x="-46" y="-17.9" width="92" height="35.8"/>'}
+function put(tilt){el('pl').setAttribute('transform','translate('+pos.x+' '+pos.y+') rotate('+(tilt||0)+')')}
+function draw(){var c=Q[i][0],s='';el('sky').style.backgroundImage='url(/games/red-tail-escort/lib/sky'+c+'.webp)';
+ for(var k=0;k<3;k++)s+='<g class="ring" data-k="'+k+'"><rect x="270" y="'+(Y[k]-32)+'" width="110" height="64" fill="transparent"/><ellipse cx="318" cy="'+Y[k]+'" rx="17" ry="28" fill="none" stroke="#3645A2" stroke-width="7"/><circle cx="352" cy="'+Y[k]+'" r="14" fill="#fff" stroke="#3645A2" stroke-width="2"/><text x="352" y="'+(Y[k]+6)+'" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="17" fill="#25221F">'+'ABC'[k]+'</text></g>';
  el('sky').innerHTML=s+plane();pos={x:46,y:105};put();
  el('sky').querySelectorAll('.ring').forEach(function(r){r.onclick=function(){pick(+r.dataset.k)}})}
 function fly(x,y,ms,then){if(Kit.calm){pos={x:x,y:y};put();return then()}var a=pos.x,b=pos.y,t0=null;
- requestAnimationFrame(function f(t){t0=t0||t;var u=Math.min(1,(t-t0)/ms),e=u*u*(3-2*u);pos={x:a+(x-a)*u,y:b+(y-b)*Math.min(1,e*1.25)};put();u<1?requestAnimationFrame(f):then()})}
+ requestAnimationFrame(function f(t){t0=t0||t;var u=Math.min(1,(t-t0)/ms),e=u*u*(3-2*u);pos={x:a+(x-a)*u,y:b+(y-b)*Math.min(1,e*1.25)};put(Math.sin(u*Math.PI)*(y-b)*.16);u<1?requestAnimationFrame(f):then()})}
 function shuffle(a){for(var n=a.length;n>1;){var r=Math.floor(Math.random()*n--),t=a[n];a[n]=a[r];a[r]=t}return a}
 function show(focus){missed=false;busy=false;order=shuffle([0,1,2]);var c=Q[i];
  el('chap').textContent=CH[c[0]];el('q').textContent=(i+1)+' of '+Q.length+'. '+c[1];el('prog').firstChild.style.width=i/Q.length*100+'%';
