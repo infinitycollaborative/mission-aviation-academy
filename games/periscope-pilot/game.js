@@ -46,8 +46,8 @@ function words(r){var s='Light goes '+W[L[cur].d];r.hit.forEach(function(h){s+='
 function tell(quiet){var r=trace(L[cur],ms,row);el('look').classList.toggle('glow',r.ok);if(!quiet||r.ok)say(words(r)+(r.ok?' Press Look!':''))}
 function draw(){
   var l=L[cur],fi=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute('data-j');svg.textContent='';
-  for(var i=1;i<8;i++)n('line',{x1:i*S,y1:0,x2:i*S,y2:360,stroke:'#dbe6f0'});for(i=1;i<6;i++)n('line',{x1:0,y1:i*S,x2:480,y2:i*S,stroke:'#dbe6f0'});
-  l.b.forEach(function(b){var g=n('g',{});n('rect',{x:b[0]*S+3,y:b[1]*S+3,width:54,height:54,rx:8,fill:'#30578D'},g);n('path',{d:'M'+(b[0]*S+12)+' '+(b[1]*S+48)+'L'+(b[0]*S+48)+' '+(b[1]*S+12),stroke:'#fff','stroke-width':4},g);n('title',{},g).textContent='Block'});
+  for(var i=1;i<8;i++)n('line',{x1:i*S,y1:0,x2:i*S,y2:360,stroke:'#3f6fb5','stroke-opacity':.45});for(i=1;i<6;i++)n('line',{x1:0,y1:i*S,x2:480,y2:i*S,stroke:'#3f6fb5','stroke-opacity':.45});
+  l.b.forEach(function(b){var g=n('g',{});n('image',{href:'/games/periscope-pilot/lib/crate.webp',x:b[0]*S+1,y:b[1]*S+1,width:58,height:58},g);n('title',{},g).textContent='Block'});
   var r=trace(l,ms,row),p=r.pts.map(function(q){return c(q[0])+','+c(q[1])}).join(' ');
   n('polyline',{points:p,class:'beamglow'});n('polyline',{points:p,class:'beam'});
   /* target */

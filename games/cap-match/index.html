@@ -8,10 +8,10 @@
 <link rel="icon" href="/games/cap-match/lib/cap.png"><link rel="stylesheet" href="/games/cap-match/lib/base.css">
 <style>
 #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}#grid.six{grid-template-columns:repeat(3,1fr)}
-.c{aspect-ratio:1;padding:3px;min-width:0;border-radius:14px;flex-direction:column;background:var(--blue);color:#fff;font-size:26px;position:relative;overflow:hidden}
-.c.up{background:#fff;color:var(--ink)}.c img{width:100%;height:66%;object-fit:contain}.c span{font-size:clamp(10px,3vw,15px);line-height:1.05}
-.c.ringed.up{border:5px double var(--orange)}.c.got{background:var(--yellow);border-color:var(--ink);opacity:1}
-@media(min-width:700px){#grid{grid-template-columns:repeat(6,1fr)}#grid.six{grid-template-columns:repeat(4,1fr)}}</style></head><body><main>
+.c{aspect-ratio:1;padding:3px;min-width:0;border-radius:14px;flex-direction:column;background:radial-gradient(circle at 50% 42%,#5b6fe0,#2b378c 70%);box-shadow:inset 0 0 0 4px #ffd25a,0 5px 0 #1d2663;border:0;color:#ffe08a;font-size:32px;position:relative;overflow:hidden}
+.c:hover:not(:disabled):not(.up){background:radial-gradient(circle at 50% 42%,#7f91ff,#3645A2 70%)}@media(prefers-reduced-motion:no-preference){.c.up{animation:flip .32s ease-out}@keyframes flip{from{transform:perspective(500px) rotateY(95deg)}to{transform:none}}}.c.up,.c.up:hover:not(:disabled){background:#fff;border:2px solid var(--blue);box-shadow:0 5px 0 #9db4cc;color:var(--ink)}.c img{width:100%;height:66%;object-fit:contain}.c span{font-size:clamp(10px,3vw,15px);line-height:1.05}
+.c.ringed.up{border:5px double var(--orange)}.c.got,.c.got:hover:not(:disabled){background:var(--yellow);border-color:var(--ink);opacity:1}
+@media(min-width:700px){#grid{grid-template-columns:repeat(6,1fr)}#grid.six{grid-template-columns:repeat(4,1fr)}}</style></head><body><script src="/games/opening.js" data-game="cap-match" data-title="William’s Cap Match" data-line="Flip the cards. Find every pair. Take all the time you want." data-alt="A blue and red cap with picture cards circling it in the clouds"></script><main>
 <div class="bar noprint"><a href="/games/flight-passport">◀ My Flight Passport</a><span id="ctl" class="row" style="margin:0"></span></div>
 <h1>William’s Cap Match</h1>
 <p id="how">Flip two cards. Find the ones that match. Take all the time you want.</p>

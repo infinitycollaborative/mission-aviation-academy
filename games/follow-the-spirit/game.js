@@ -37,12 +37,12 @@ function trip(){return T[t]}
 function P(n){return MAPS[trip().m].pts[n]}
 function label(p,s,c){var right=p[0]>500,left=p[0]<140,up=p[1]>60;return '<text class="lab '+c+'" x="'+(p[0]+(right?14:left?-14:0))+'" y="'+(p[1]+(up?-26:48))+'" text-anchor="'+(right?'end':left?'start':'middle')+'">'+s+'</text>'}
 function star(p){var s='';for(var n=0;n<10;n++){var a=n*Math.PI/5-Math.PI/2,r=n%2?8:19;s+=(n?'L':'M')+(p[0]+r*Math.cos(a)).toFixed(1)+' '+(p[1]+r*Math.sin(a)).toFixed(1)}return '<path class="star" d="'+s+'Z"/>'}
-function plane(){return '<g id="pl" stroke="#25221F" stroke-width="2" stroke-linejoin="round"><path d="M-11 26Q0 21 11 26V31H-11Z" fill="#C9D1D8"/><path d="M-5 -17Q0 -23 5 -17L2.5 29H-2.5Z" fill="#DDE3E8"/><rect x="-41" y="-11" width="82" height="12" rx="5" fill="#fff"/><circle cy="-21" r="5.5" fill="#8E9AA5"/><path d="M-13 -28H13" stroke-width="3" stroke-linecap="round"/></g>'}
+function plane(){return '<g id="pl"><ellipse cx="8" cy="14" rx="44" ry="9" fill="#0b1a38" opacity=".22"/><image href="/games/follow-the-spirit/lib/spirit3d.webp" x="-56" y="-24.7" width="112" height="68.6"/></g>'}
 function put(){el('pl').setAttribute('transform','translate('+pos.x+' '+pos.y+') rotate('+pos.a+') scale(.8)')}
 function draw(){var M=MAPS[trip().m],done='';for(var n=0;n<=i;n++)done+=(n?'L':'M')+P(n).join(' ');
  var dots='';for(n=0;n<i;n++)dots+='<circle class="dot" cx="'+P(n)[0]+'" cy="'+P(n)[1]+'" r="6"/>';
  var here=i?trip().legs[i-1][0]:trip().from,close=i<trip().legs.length&&Math.hypot(P(i)[0]-P(i+1)[0],P(i)[1]-P(i+1)[1])<175;
- el('map').innerHTML='<rect width="700" height="440" fill="#BFE0F2"/><path class="land" d="'+M.land+'"/><path class="bord" d="'+M.line+'"/><path class="trail" d="'+done+'"/>'+dots+(i<trip().legs.length?star(P(i+1))+label(P(i+1),trip().legs[i][0],'to')+(close?'':label(P(i),here,'')):'')+plane();
+ el('map').innerHTML='<path class="shore" d="'+M.land+'"/><path class="land" d="'+M.land+'"/><path class="bord" d="'+M.line+'"/><path class="trail" d="'+done+'"/>'+dots+(i<trip().legs.length?star(P(i+1))+label(P(i+1),trip().legs[i][0],'to')+(close?'':label(P(i),here,'')):'')+plane();
  pos={x:P(i)[0],y:P(i)[1],a:pos?pos.a:90};put()}
 function fly(x,y,a,ms,then){pos.a=a;if(Kit.calm){pos.x=x;pos.y=y;put();return then()}
  var sx=pos.x,sy=pos.y,t0=null;requestAnimationFrame(function f(n){t0=t0||n;var u=Math.min(1,(n-t0)/ms),e=u*u*(3-2*u);pos.x=sx+(x-sx)*e;pos.y=sy+(y-sy)*e;put();u<1?requestAnimationFrame(f):then()})}
