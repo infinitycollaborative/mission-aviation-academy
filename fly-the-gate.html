@@ -24,14 +24,14 @@ button.go{background:var(--gold);border-color:var(--gold);color:#1b1300;text-ali
 [hidden]{display:none!important}
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(10,20,48,0) 25%,rgba(10,20,48,.93) 70%)}
 .in{max-width:560px;width:100%;margin:0 auto}#menu h1{font-size:clamp(2.5rem,12vw,4.2rem);line-height:.95;margin:0 0 10px}
-p{margin:0 0 14px}.sm{font-size:.85rem;color:var(--soft)}.stack{display:grid;gap:10px}
+p{margin:0 0 14px}.sm{font-size:0.9375rem;color:var(--soft)}.stack{display:grid;gap:10px}
 #hud{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;pointer-events:none}
 .box{background:rgba(10,20,48,.75);border-left:4px solid var(--gold);padding:6px 11px}.num{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:86%;overflow:auto;background:rgba(16,31,69,.97);border-top:4px solid var(--gold);padding:16px 18px calc(20px + env(safe-area-inset-bottom,0px))}
 .sheet h2{margin:0 0 10px;font-size:1.3rem;line-height:1.25}.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
 #opts button.right{border-color:var(--good)}#opts button.wrong{border-color:var(--bad)}
 :where(#maa-nav-global) button{min-height:0;border:0;border-radius:0;box-shadow:none;background:none}
-#menu{display:block;overflow-y:auto;padding-top:84px}#menu .in{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end}#menu .legal{font-size:.72rem;margin:0}
+#menu{display:block;overflow-y:auto;padding-top:84px}#menu .in{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end}#menu .legal{font-size:0.8125rem;margin:0}
 body:has(#hud:not([hidden])) #maa-nav-global{display:none}
 </style></head><body><canvas id="gl"></canvas>
 <div id="hud" hidden><div class="box"><div class="num" id="sc">0</div><div class="sm" id="prog"></div></div><div class="box"><div class="num" id="stk">0</div><div class="sm" id="stl">streak</div></div></div>
