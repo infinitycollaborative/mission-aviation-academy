@@ -176,6 +176,8 @@ const FORMS = {
     tags: ["tpa-connect-waitlist", "website-signup"],
     source: "Website — TPA Career Connection Waitlist",
     redirect: "/thanks-tpa",
+    note: "TPA Career Connection waitlist",
+    noteFields: { "Main interest": "interest", "Heard about us from": "heard", "Notes": "notes" },
   },
   "dispatch": {
     tags: ["dispatch-newsletter", "website-signup"],
