@@ -41,6 +41,7 @@
 ## Key stats / content (update here when changed)
 - FAA credentials issued: **752** (Dec 26, 2026: about 725 TRUST, 23 Part 107, 2 private pilot, 2 LSRM). First solos: **12**, always counted apart. FAA workforce grants ($1.3M) are submitted, not awarded: never call them active
 - Students flown: **1,380+**
+- Google rating: **4.9 out of 5, 67 reviews** (Jan 2, 2027, from the owner). Shown by the main button (`.maa-rating`) on `/`, `/saturday`, `/enroll`, `/drone`, `/youth-aircraft-factory` and `/discovery-flight`: update all six.
 - Tuskegee mentor: Lt. Col. George **Edward** Hardy (Class 44-H-SE; died Sept 2025), never "Spencer"
 - SUFS cycle value: **$8,000/student/cycle**
 - Drone apprenticeship: say "Florida's only DOL-registered" (the state apprenticeship office told the academy so; settled Jan 2, 2027, don't ask again), never "first". Approved Oct 9, 2026 by the Director of Apprenticeship, Florida Department of Education
