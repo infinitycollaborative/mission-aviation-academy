@@ -39,7 +39,7 @@
 - **Do** add `<script src="/maa-nav.js"></script>` in `<head>` on every new page. No `defer` or `async`: the page jumps when the menu appears.
 
 ## Key stats / content (update here when changed)
-- FAA credentials issued: **752** (Dec 26, 2026: about 725 TRUST, 23 Part 107, 2 private pilot, 2 LSRM). First solos: **12**, always counted apart. FAA workforce grants ($1.3M) are submitted, not awarded: never call them active
+- FAA credentials issued: **752** (Dec 26, 2026: about 725 TRUST, 23 Part 107, 2 private pilot, 2 LSRM). First solos: **12**, always counted apart. The breakdown is shown on `/about#credentials` and `/support`: update both. FAA workforce grants ($1.3M) are submitted, not awarded: never call them active
 - Students flown: **1,380+**
 - News quotes (`.maa-news`, `.maa-reels` cards on `/` and `/stories`, and `/press#news`): copied word for word from the stations' pages on Jan 2, 2027. FOX 13's story is Sept 1, 2021. Use first names only for students. Don't copy the stations' video or photos; link to them.
 - Google rating: **4.9 out of 5, 67 reviews** (Jan 2, 2027, from the owner). Shown by the main button (`.maa-rating`) on `/`, `/saturday`, `/enroll`, `/drone`, `/youth-aircraft-factory` and `/discovery-flight`: update all six.
@@ -50,6 +50,9 @@
 - B.O.S.S. Moves — always formatted as "B.O.S.S. Moves" (not "BOSS MOVES")
 - Phone: **813-445-8889** (never 8899). Toll-free (833) FLY-STEM links must dial `tel:+18333597836`. Facility ZIP: **33559** (not 33544).
 - Site contact email: `admissions@missionaviationacademy.org` (flyers also use `info@infinityaeroclubtampa.org`).
+
+- **Facts that must match `/courses-and-fees`:** `/school-partner`, `/catalog`, `/sign-up`, `/contact`. Step Up families search for "Infinity Aero Club". Discovery flights: $100 (30 min), $199 (60 min). Never publish an instructor's certificate number.
+- **Page parts:** wrap page content in `<main id="main">`; `maa-nav.js` adds the skip link. Wide tables get class `maa-stack` (a list on phones). The menu button says "Visit Us Saturday".
 
 ## Books (updated Dec 2026)
 - **Your Aviation Blueprint** — DIGITAL PRELAUNCH: the PDF is sold now and emailed right after payment; **full launch (Kindle, print) Feb 2, 2027**. Black and white PB $24.99 · Color HC $39.99 · Digital $19.99 · Bulk (10+, plus shipping, from Feb 2, 2027) PB $17, HC $28; bundle with Ricky (10+ sets) $27 ($17 + $10 bulk Ricky; never price the set above the two bought separately). Don't call the digital book a pre-order. Sold on `/store` (GoHighLevel payment links, nonprofit's Stripe; order emails come from the GoHighLevel workflow "Book Store - Prelaunch, instant delivery"). All digital sales are final (book, guide, pair); a file that fails gets a new copy from admissions@. Paper copies not open for orders until printing and shipping are settled; the "tell me when" forms on `/store` and `/yab-preorder` post to `api/lead.js` (GHL tag `yab-paper-waitlist`). Cover: `images/yab-cover-2027.jpg`.

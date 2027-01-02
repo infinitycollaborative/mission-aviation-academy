@@ -50,10 +50,19 @@
     html body .maa-news blockquote{margin:0 0 10px;padding:0;border:0;background:none;color:#0D2240;font-size:20px;line-height:1.45;font-weight:600;font-style:normal}
     html body .maa-news figcaption{margin:0;color:#374151;font-size:15px;line-height:1.6}
     html body .maa-news a{display:inline-block;padding:4px 0;color:#0D2240;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-    @media(max-width:800px){html body>.maa-news{margin:28px 20px}}
+    @media(max-width:800px){html body>.maa-news,html body>main>.maa-news{margin:28px 20px}}
     html body .maa-rating{margin:10px 0 0;padding:0;max-width:none}
     html body .maa-rating a{display:inline-block;padding:10px 0;color:#fff;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
     html body .maa-rating span{color:#E5C158;font-size:20px;line-height:1}
+    .maa-skip{position:fixed;left:12px;top:-80px;z-index:10001;background:#C9A227;color:#0D2240;font:700 16px/1 Arial,sans-serif;padding:14px 18px;border-radius:0 0 6px 6px}
+    .maa-skip:focus{top:0}
+    @media(max-width:640px){
+      html table.maa-stack,html .maa-stack tbody,html .maa-stack tr,html .maa-stack td{display:block;width:auto;min-width:0;white-space:normal;text-align:left}
+      html .maa-stack tr.maa-heads{display:none}
+      html .maa-stack tr{padding:10px 4px;border-bottom:1px solid rgba(138,110,27,.45)}
+      html .maa-stack td{border:0;padding:4px 10px}
+      html .maa-stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
+    }
     .maa-more{margin:14px 0;border:1px solid rgba(138,110,27,.45);border-radius:8px}
     .maa-more>summary{cursor:pointer;box-sizing:border-box;min-height:48px;margin:0;padding:12px 16px;font-size:16px;font-weight:700;line-height:1.35}
     .maa-more[open]>summary{border-bottom:1px solid rgba(138,110,27,.3)}
@@ -307,16 +316,34 @@
       <div id="maa-nav-inner">
         <a class="maa-nav-logo" href="/"><img src="/images/maa-emblem.png" alt="" width="77" height="42">Mission Aviation Academy</a>
         <nav class="maa-nav-links" aria-label="Main navigation">${buildDesktopNav()}</nav>
-        <a class="maa-nav-cta" href="/saturday#rsvp">Start Your Flight Path</a>
+        <a class="maa-nav-cta" href="/saturday#rsvp">Visit Us Saturday</a>
         <button id="maa-hamburger" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
       <div id="maa-mobile-menu" aria-hidden="true">
         ${buildMobileNav()}
-        <a class="maa-mobile-cta" href="/saturday#rsvp">Start Your Flight Path</a>
+        <a class="maa-mobile-cta" href="/saturday#rsvp">Visit Us Saturday</a>
       </div>
     `;
+
+    // Skip link, for people who use a keyboard or a screen reader
+    const main = document.querySelector('main');
+    if (main) {
+      main.id = main.id || 'main';
+      main.tabIndex = -1;
+      main.style.outline = 'none';
+      nav.insertAdjacentHTML('afterbegin', `<a class="maa-skip" href="#${main.id}">Skip to main content</a>`);
+    }
+
+    // Wide tables (class maa-stack) become short lists on a phone, each fact with its column name
+    document.querySelectorAll('table.maa-stack').forEach((t) => {
+      const head = t.rows[0];
+      head.classList.add('maa-heads');
+      [...t.rows].slice(1).forEach((row) => {
+        if (row.cells.length === head.cells.length) [...row.cells].forEach((c, i) => { if (i) c.dataset.l = head.cells[i].textContent.trim(); });
+      });
+    });
 
     // Insert at top of body, and give back the space held for it
     document.body.insertBefore(nav, document.body.firstChild);
