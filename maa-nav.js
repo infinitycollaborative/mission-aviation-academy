@@ -161,6 +161,7 @@
         { href: '/aviation-scholarships-tampa-bay', label: 'Aviation Scholarships' },
         { href: '/ground-school',   label: 'Ground School' },
         { href: '/drone',           label: 'Drone Training (Part 107)', badge: DRONE_NEXT, badgeColor: '#8B0000' },
+        { href: '/ai-innovation',   label: 'AI Innovation Class',     badge: 'New',     badgeColor: '#8B6A00' },
         { href: '/jrotc',           label: 'JROTC Partnership' },
         { href: '/youth-aircraft-factory', label: 'Youth Aircraft Factory', badge: 'Enroll', badgeColor: '#8B0000' },
       ]

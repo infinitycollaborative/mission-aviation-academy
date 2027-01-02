@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check the Numbers | Free space history game</title>
+<meta name="description" content="Five quick space missions about the NASA mathematicians and engineers who checked the numbers.">
+<link rel="canonical" href="https://www.missionaviationacademy.org/games/check-the-numbers">
+<meta property="og:title" content="Check the Numbers"><meta property="og:description" content="Five quick space missions about the NASA mathematicians and engineers who checked the numbers."><meta property="og:url" content="https://www.missionaviationacademy.org/games/check-the-numbers"><meta property="og:image" content="https://www.missionaviationacademy.org/images/game-check-the-numbers.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:Jost;src:url(/games/check-the-numbers/lib/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--n:#0b1c3d;--d:#071229;--s:#8fd3ff;--c:#ff6a5c;--w:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:var(--n);color:var(--w);font:18px/1.5 Jost,"Century Gothic",Arial,sans-serif;overflow-x:clip}
+main,footer{max-width:1040px;margin:auto;padding:26px 16px}
+h1{font-size:clamp(36px,6vw,54px);line-height:1;margin:0;font-weight:800}h2{font-size:27px;line-height:1.15;margin:0}p{margin:10px 0;max-width:64ch}
+.lead{font-size:20px;margin:10px 0 18px}a{color:var(--s)}
+#steps{display:flex;gap:8px;list-style:none;margin:0 0 12px;padding:0}#steps li{flex:1;border-top:6px solid #33507f;padding-top:6px;font-size:15px;line-height:1.2;color:#b9cbe6}#steps .on{border-color:var(--c);color:#fff;font-weight:700}#steps .ok{border-color:var(--s)}
+#box{background:#fff;color:#10213f;border-radius:16px;overflow:hidden}canvas{display:block;width:100%;background:var(--d)}
+#in{padding:20px 22px 24px}#who{color:#a62b20;font-weight:700;margin:0 0 4px}
+button,.btn{font:600 17px/1.3 Jost,Arial,sans-serif;min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid #10213f;background:#fff;color:#10213f;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover{background:#e7f5ff}.go{background:var(--n);color:#fff}.go:hover{background:#1d3a6e}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+label{display:block;font-weight:600;margin:12px 0 0}input[type=range]{width:100%;height:44px;accent-color:#c63d30;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.cards{display:grid;gap:9px;margin-top:12px}.cards button{text-align:left;font-family:ui-monospace,Consolas,monospace;font-weight:600;font-size:16px;overflow-wrap:anywhere}
+#say{min-height:28px;font-weight:600;margin:14px 0 0}#fact{background:#e7f5ff;border-radius:10px;padding:14px 16px;margin-top:14px}#fact p{margin:0 0 8px}figure{margin:0 0 12px}figure img{display:block;width:auto;height:auto;max-width:100%;max-height:520px;border-radius:8px;background:#000}figcaption{font-size:15px;line-height:1.4;margin-top:6px}#fact p:last-child{margin:0}
+pre{white-space:pre-wrap;font:inherit;background:#e7f5ff;padding:12px;border-radius:8px}
+details{margin-top:22px}summary{cursor:pointer;font-weight:600;padding:8px 0}footer{font-size:14px;color:#c3d2ea}footer p{max-width:90ch}
+@media(max-width:600px){#steps li{font-size:0;padding:0}#in{padding:16px}.lead{font-size:18px}}
+</style></head><body>
+<main><p style="margin:0 0 14px"><a href="/books#games">More free games</a></p><h1>Check the Numbers</h1><p class="lead">Before machines did the math, “computer” was a person’s job. Take five short missions with the women whose numbers helped America fly.</p>
+<ol id="steps"></ol>
+<div id="box"><canvas id="c" role="img"></canvas><div id="in"><p id="who"></p><h2 id="t" tabindex="-1"></h2><p id="q"></p><div id="ctl"></div><p id="say" role="status" aria-live="polite"></p><div id="fact" hidden></div><div class="acts"><button id="go" class="go"></button><button id="next" class="go" hidden>Next mission</button><button id="snd">Sound: on</button></div><pre id="txt" hidden></pre></div></div>
+<details><summary>For grown-ups: what’s real, and what’s simplified</summary>
+<p>The people, jobs and dates come from NASA, and we checked the main stories against the Smithsonian. NASA’s pages differ on a few dates, such as when Dorothy Vaughan’s promotion became official, so we use the year that NASA’s biography gives.</p>
+<p>The games are simplified. The wind tunnel shows how any wing behaves, not one of Mary Jackson’s own tests. The punch cards use short, FORTRAN-style lines. The wrong number in mission 3 is made up for the game. In the orbit game, real gravity math moves the capsule, but its height is drawn bigger so that you can see it. The boom meter shows the idea and isn’t a real measurement.</p>
+<p>Read more at NASA: <a href="https://www.nasa.gov/people/mary-w-jackson-biography/">Mary W. Jackson</a>, <a href="https://www.nasa.gov/people/dorothy-vaughan/">Dorothy Vaughan</a>, <a href="https://www.nasa.gov/centers-and-facilities/langley/katherine-johnson-biography/">Katherine Johnson</a>, <a href="https://www.nasa.gov/image-article/christine-m-darden/">Christine Darden</a>, <a href="https://www.nasa.gov/mission/mercury-atlas-6-friendship-7/">John Glenn’s flight</a>.</p>
+<p>Read more at the Smithsonian: <a href="https://airandspace.si.edu/stories/editorial/glenn-johnson-hidden-figures">Katherine Johnson and John Glenn’s flight</a>, <a href="https://airandspace.si.edu/stories/editorial/hidden-figures-and-human-computers">Human computers</a>, <a href="https://airandspace.si.edu/stories/editorial/hidden-no-more-black-women-groundbreakers-nasa">Black women groundbreakers at NASA</a>.</p>
+<p>Nothing you do here is sent anywhere. NASA, the Smithsonian and the people named here have not endorsed this game.</p></details></main>
+<footer><p>Infinity Aero Club Tampa Bay, Inc. is a 501(c)(3) nonprofit. EIN 85-1110607. Mission Aviation Academy is its academic division. iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate.</p></footer>
+<script src="/games/check-the-numbers/game.js"></script></body></html>
