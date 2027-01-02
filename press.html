@@ -80,6 +80,14 @@
     .see-all { font-size:15px; font-weight:700; color:#0D2240; text-decoration:none; margin-top:12px; display:inline-block; }
     .see-all:hover { text-decoration:underline; }
     .page-body section { padding:0; }
+    .reel-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr)); gap:16px; }
+    .reel { border:1px solid #d5dbe5; border-top:4px solid #C9A227; border-radius:10px; padding:18px 20px; background:#fff; }
+    .reel-out { font-size:15px; font-weight:700; color:#4b5563; margin:0 0 6px; }
+    .reel h3 { font-size:20px; line-height:1.3; margin:0; }
+    .reel h3 a { color:#0D2240; text-decoration:underline; text-underline-offset:3px; }
+    .reel blockquote { font-size:16px; line-height:1.55; color:#1f2937; margin:12px 0 6px; }
+    .reel-who { font-size:15px; color:#4b5563; margin:0; }
+    .reel-who a { color:#0D2240; font-weight:700; }
   
 /* Readable text colors (contrast 4.5:1 or better) */
 body .badge-award { color: #dec579; }
@@ -103,6 +111,20 @@ body .t-role { color: #656b78; }
 <!-- BODY -->
 <div class="page-body">
 
+  <!-- NEWS REELS -->
+  <section class="press-section" id="news">
+    <h2>On the news</h2>
+    <p class="sub">Each one opens on the station&rsquo;s own site.</p>
+    <div class="reel-grid">
+      <article class="reel"><p class="reel-out">Tampa Bay 28 &middot; February 2026</p><h3><a href="https://www.tampabay28.com/news/region-hillsborough/tuskegee-airmen-legacy-inspires-young-aviators-at-tampa-bay-fly-in-event" target="_blank" rel="noopener noreferrer">Tuskegee Airmen legacy inspires young aviators at Tampa Bay fly-in event</a></h3><blockquote>&ldquo;We want kids to dream so when they took off in that plane they realize they have liftoff in the world.&rdquo;</blockquote><p class="reel-who">Ricardo Foster, founder</p></article>
+      <article class="reel"><p class="reel-out">Tampa Bay 28 &middot; December 2024</p><h3><a href="https://www.tampabay28.com/news/anchors-report/infinity-aero-club-hopes-to-inspire-next-generation-of-aviation-workers" target="_blank" rel="noopener noreferrer">Infinity Aero Club hopes to inspire next generation of aviation workers</a></h3><blockquote>&ldquo;I believe that every kid should have an opportunity to fly, whether they have the money or means or not.&rdquo;</blockquote><p class="reel-who">Ricardo Foster, founder</p></article>
+      <article class="reel"><p class="reel-out">Bay News 9 &middot; November 2024</p><h3><a href="https://baynews9.com/fl/tampa/news/2024/11/23/aviation-club-gives-students-access-to-stem-experiences" target="_blank" rel="noopener noreferrer">Tampa aviation club gives students access to STEM experiences</a></h3><blockquote>&ldquo;Hopefully being a flight attendant and a pilot, I want to be a pilot more.&rdquo;</blockquote><p class="reel-who">Nicole, student</p></article>
+      <article class="reel"><p class="reel-out">Bay News 9 &middot; March 2024</p><h3><a href="https://baynews9.com/fl/tampa/news/2024/03/12/flight-club-teaching-underrepresented-kids-to-fly" target="_blank" rel="noopener noreferrer">Flight club teaching underrepresented kids to fly</a></h3><blockquote>&ldquo;Each weekend we open the facility here at Infinity Aero Club to embrace the community, to teach them about aviation, STEM and entrepreneurship.&rdquo;</blockquote><p class="reel-who">Ricardo Foster, founder</p></article>
+      <article class="reel"><p class="reel-out">FOX 13 &middot; September 2021 &middot; Video</p><h3><a href="https://www.fox13news.com/video/973439" target="_blank" rel="noopener noreferrer">Instructors, students soar with Infinity Aero Club Tampa Bay</a></h3><blockquote>&ldquo;I want to expose them to aviation. Get them flying. Get them interested.&rdquo;</blockquote><p class="reel-who">Ricardo Foster, in <a href="https://www.fox13news.com/news/bay-area-stem-program-helps-disadvantaged-teens-take-dreams-to-new-heights" target="_blank" rel="noopener noreferrer">the FOX 13 story</a></p></article>
+      <article class="reel"><p class="reel-out">WFLA Daytime</p><h3><a href="https://www.wfla.com/daytime/flying-school-takes-stem-learning-to-new-heights/" target="_blank" rel="noopener noreferrer">Flying school takes STEM learning to new heights</a></h3></article>
+    </div>
+  </section>
+
   <!-- FEATURED VIDEO -->
   <section class="video-featured">
     <h2>Featured &mdash; Lt. Col. George Hardy &amp; Michael Joseph II</h2>
@@ -119,7 +141,7 @@ body .t-role { color: #656b78; }
 
   <!-- PRESS COVERAGE -->
   <section class="press-section">
-    <h2>Press Coverage</h2>
+    <h2>Articles, awards and more</h2>
     <p class="sub">Local and national media coverage of MAA and iACT programs</p>
     <div class="press-list">
 
@@ -138,48 +160,6 @@ body .t-role { color: #656b78; }
       <a href="https://www.facebook.com/share/v/bbfR96b1in3vJxcp/" target="_blank" rel="noopener noreferrer" class="press-item">
         <span class="press-badge badge-video">Video</span>
         <div><div class="press-outlet">Facebook &mdash; Award Ceremony &middot; 2023</div><div class="press-title">Hillsborough County Black Chamber of Commerce &mdash; Ambassador of the Year Presentation</div></div>
-        <span class="press-arrow">&#8599;</span>
-      </a>
-
-      <a href="https://www.wfla.com/daytime/flying-school-takes-stem-learning-to-new-heights/" target="_blank" rel="noopener noreferrer" class="press-item">
-        <span class="press-badge badge-tv">TV</span>
-        <div><div class="press-outlet">WFLA Daytime</div><div class="press-title">Flying School Takes STEM Learning to New Heights</div></div>
-        <span class="press-arrow">&#8599;</span>
-      </a>
-
-      <a href="https://www.fox13news.com/video/973439" target="_blank" rel="noopener noreferrer" class="press-item">
-        <span class="press-badge badge-tv">TV</span>
-        <div><div class="press-outlet">FOX 13</div><div class="press-title">Instructors, Students Soar With Infinity Aero Club Tampa Bay (video)</div></div>
-        <span class="press-arrow">&#8599;</span>
-      </a>
-
-      <a href="https://www.fox13news.com/news/bay-area-stem-program-helps-disadvantaged-teens-take-dreams-to-new-heights" target="_blank" rel="noopener noreferrer" class="press-item">
-        <span class="press-badge badge-tv">TV</span>
-        <div><div class="press-outlet">FOX 13</div><div class="press-title">Bay Area STEM Program Helps Disadvantaged Teens Take Dreams to New Heights</div></div>
-        <span class="press-arrow">&#8599;</span>
-      </a>
-
-      <a href="https://baynews9.com/fl/tampa/news/2024/03/12/flight-club-teaching-underrepresented-kids-to-fly" target="_blank" rel="noopener noreferrer" class="press-item">
-        <span class="press-badge badge-tv">TV</span>
-        <div><div class="press-outlet">Bay News 9</div><div class="press-title">Flight Club Teaching Underrepresented Kids to Fly &middot; March 2024</div></div>
-        <span class="press-arrow">&#8599;</span>
-      </a>
-
-      <a href="https://baynews9.com/fl/tampa/news/2024/11/23/aviation-club-gives-students-access-to-stem-experiences" target="_blank" rel="noopener noreferrer" class="press-item">
-        <span class="press-badge badge-tv">TV</span>
-        <div><div class="press-outlet">Bay News 9</div><div class="press-title">Aviation Club Gives Students Access to STEM Experiences &middot; November 2024</div></div>
-        <span class="press-arrow">&#8599;</span>
-      </a>
-
-      <a href="https://www.abcactionnews.com/news/anchors-report/infinity-aero-club-hopes-to-inspire-next-generation-of-aviation-workers" target="_blank" rel="noopener noreferrer" class="press-item">
-        <span class="press-badge badge-tv">TV</span>
-        <div><div class="press-outlet">ABC Action News</div><div class="press-title">Infinity Aero Club Hopes to Inspire Next Generation of Aviation Workers</div></div>
-        <span class="press-arrow">&#8599;</span>
-      </a>
-
-      <a href="https://www.tampabay28.com/news/region-hillsborough/tuskegee-airmen-legacy-inspires-young-aviators-at-tampa-bay-fly-in-event" target="_blank" rel="noopener noreferrer" class="press-item">
-        <span class="press-badge badge-tv">TV</span>
-        <div><div class="press-outlet">Tampa Bay 28</div><div class="press-title">Tuskegee Airmen Legacy Inspires Young Aviators at Tampa Bay Fly-In Event</div></div>
         <span class="press-arrow">&#8599;</span>
       </a>
 
@@ -357,7 +337,7 @@ body .t-role { color: #656b78; }
         <div class="footer-col-head" style="margin-top:20px;">As Seen In</div>
         <a href="https://www.wfla.com/daytime/flying-school-takes-stem-learning-to-new-heights/" target="_blank" rel="noopener noreferrer" class="footer-link">WFLA</a>
         <a href="https://baynews9.com/fl/tampa/news/2024/03/12/flight-club-teaching-underrepresented-kids-to-fly" target="_blank" rel="noopener noreferrer" class="footer-link">Bay News 9</a>
-        <a href="https://www.abcactionnews.com/news/anchors-report/infinity-aero-club-hopes-to-inspire-next-generation-of-aviation-workers" target="_blank" rel="noopener noreferrer" class="footer-link">ABC Action News</a>
+        <a href="https://www.tampabay28.com/news/anchors-report/infinity-aero-club-hopes-to-inspire-next-generation-of-aviation-workers" target="_blank" rel="noopener noreferrer" class="footer-link">ABC Action News</a>
         <a href="https://www.fox13news.com/news/bay-area-stem-program-helps-disadvantaged-teens-take-dreams-to-new-heights" target="_blank" rel="noopener noreferrer" class="footer-link">FOX 13</a>
         <a href="https://generalaviationnews.com/2024/02/14/not-your-average-teenager/" target="_blank" rel="noopener noreferrer" class="footer-link">General Aviation News</a>
       </div>
