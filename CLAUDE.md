@@ -41,6 +41,7 @@
 ## Key stats / content (update here when changed)
 - FAA credentials issued: **752** (Dec 26, 2026: about 725 TRUST, 23 Part 107, 2 private pilot, 2 LSRM). First solos: **12**, always counted apart. FAA workforce grants ($1.3M) are submitted, not awarded: never call them active
 - Students flown: **1,380+**
+- News quotes (`.maa-news`, and the cards on `/press#news`): copied word for word from the stations' pages on Jan 2, 2027. FOX 13's story is Sept 1, 2021. Use first names only for students. Don't copy the stations' video or photos; link to them.
 - Google rating: **4.9 out of 5, 67 reviews** (Jan 2, 2027, from the owner). Shown by the main button (`.maa-rating`) on `/`, `/saturday`, `/enroll`, `/drone`, `/youth-aircraft-factory` and `/discovery-flight`: update all six.
 - Tuskegee mentor: Lt. Col. George **Edward** Hardy (Class 44-H-SE; died Sept 2025), never "Spencer"
 - SUFS cycle value: **$8,000/student/cycle**
