@@ -146,6 +146,7 @@ body .form-legal { color: #85909f; }
     </div>
 
     <button type="submit" class="submit-btn" id="submitBtn">Notify Me When It Launches →</button>
+    <p id="formStatus" role="status" aria-live="polite" style="color:#FFB4A9;font-weight:bold;font-size:14px;margin:12px 0 0;text-align:center;"></p>
     <p class="form-legal">Your information is used only to notify you about the Aerospace Engineering program. EIN 85-1110607 · 501(c)(3)</p>
   </form>
 
@@ -195,6 +196,9 @@ body .form-legal { color: #85909f; }
 async function submitInterest(e) {
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
+  const label = btn.textContent;
+  const status = document.getElementById('formStatus');
+  status.textContent = '';
   btn.textContent = 'Submitting...';
   btn.disabled = true;
 
@@ -218,13 +222,15 @@ async function submitInterest(e) {
       window.location.href = data.redirect;
       return;
     }
+    status.textContent = data.error ? data.error + ' If this keeps happening, call 813-445-8889.' : 'Something went wrong and we did not get your sign-up. Please try again, email admissions@missionaviationacademy.org, or call 813-445-8889.';
   } catch(err) {
     console.error('Submission error:', err);
+    status.textContent = 'Something went wrong and we did not get your sign-up. Please try again, email admissions@missionaviationacademy.org, or call 813-445-8889.';
   }
 
-  document.getElementById('interestForm').style.display = 'none';
-  document.getElementById('successBox').classList.add('visible');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Never thank someone whose sign-up was not saved.
+  btn.textContent = label;
+  btn.disabled = false;
 }
 </script>
 </body>
