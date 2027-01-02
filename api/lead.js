@@ -120,7 +120,7 @@ const FORMS = {
     note: "Class sign-up from the website",
     noteFields: { "Class": "course", "Paying with": "pay", "Who is it for": "student", "Student age": "studentAge", "Message": "message" },
     picks: {
-      course: { required: "Please choose a class.", tag: "class-", values: ["drone-full", "drone-1", "drone-2", "drone-3", "simulator", "tier-1", "tier-2", "tier-3", "tier-4", "ai-one", "ai-both", "tutoring", "ground-school", "business-explorer", "business-builder", "money-skills", "business-launcher", "drone-business"] },
+      course: { required: "Please choose a class.", tag: "class-", values: ["drone-full", "drone-1", "drone-2", "drone-3", "simulator", "tier-1", "tier-2", "tier-3", "tier-4", "ai-basics", "ai-one", "ai-two", "ai-both", "app-launch", "tutoring", "ground-school", "business-explorer", "business-builder", "money-skills", "business-launcher", "drone-business"] },
       pay: { required: "Please choose how you want to pay.", tag: "pay-", values: ["card", "payments", "step-up"] },
     },
     task: (body) => `Class sign-up: ${body.course}, paying with ${body.pay}`,
@@ -176,6 +176,8 @@ const FORMS = {
     tags: ["tpa-connect-waitlist", "website-signup"],
     source: "Website — TPA Career Connection Waitlist",
     redirect: "/thanks-tpa",
+    note: "TPA Career Connection waitlist",
+    noteFields: { "Main interest": "interest", "Heard about us from": "heard", "Notes": "notes" },
   },
   "dispatch": {
     tags: ["dispatch-newsletter", "website-signup"],
