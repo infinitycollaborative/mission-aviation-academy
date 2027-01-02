@@ -19,9 +19,9 @@ body{background:#111;color:var(--text);}
 
 /* HEADER */
 .fb-header{background:var(--navy);padding:.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
-.fb-logo{color:var(--gold);font-weight:bold;font-size:.9rem;}
-.fb-title{color:rgba(255,255,255,.7);font-size:.8rem;}
-.fb-cta{background:var(--gold);color:var(--navy);font-weight:bold;font-size:.78rem;padding:.35rem .9rem;text-decoration:none;}
+.fb-logo{color:var(--gold);font-weight:bold;font-size:1rem;}
+.fb-title{color:rgba(255,255,255,.7);font-size:0.875rem;}
+.fb-cta{background:var(--gold);color:var(--navy);font-weight:bold;font-size:0.875rem;padding:.35rem .9rem;text-decoration:none;}
 
 /* FLIPBOOK CONTAINER */
 .fb-stage{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 120px);padding:1rem;gap:1rem;flex-wrap:wrap;}
@@ -36,28 +36,28 @@ body{background:#111;color:var(--text);}
 
 /* SLIDE LAYOUTS */
 .slide-cover{background:var(--navy);color:var(--white);padding:3rem;display:flex;flex-direction:column;justify-content:space-between;height:100%;}
-.slide-cover .org{font-size:.75rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
+.slide-cover .org{font-size:0.875rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
 .slide-cover h1,.slide-cover h2{font-size:clamp(1.2rem,3vw,2.2rem);color:var(--white);line-height:1.2;margin-bottom:.5rem;}
 .slide-cover h1 em,.slide-cover h2 em{color:var(--gold);font-style:normal;}
-.slide-cover .sub{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.5;}
+.slide-cover .sub{font-size:0.875rem;color:rgba(255,255,255,.55);line-height:1.5;}
 .slide-cover-footer{display:flex;gap:1rem;flex-wrap:wrap;}
-.cover-pill{background:rgba(255,255,255,.08);border:1px solid rgba(201,162,39,.3);color:var(--gold);font-size:.7rem;padding:.25rem .7rem;}
+.cover-pill{background:rgba(255,255,255,.08);border:1px solid rgba(201,162,39,.3);color:var(--gold);font-size:0.8125rem;padding:.25rem .7rem;}
 
 .slide-stats{background:var(--light);padding:2rem;height:100%;}
 .slide-stats h2{color:var(--navy);font-size:1.1rem;margin-bottom:1.2rem;font-family:Georgia,serif;}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;height:calc(100% - 60px);}
 .stat-box{background:var(--white);border-top:3px solid var(--gold);padding:.8rem;display:flex;flex-direction:column;justify-content:space-between;}
 .stat-num{font-size:clamp(1.2rem,3vw,2rem);font-weight:bold;color:var(--navy);}
-.stat-lbl{font-size:.65rem;color:var(--mid);line-height:1.4;margin-top:.3rem;}
+.stat-lbl{font-size:0.8125rem;color:var(--mid);line-height:1.4;margin-top:.3rem;}
 .stat-box.sky-top{border-top-color:var(--sky);}
 .stat-box.green-top{border-top-color:var(--green);}
 
 .slide-content{padding:1.5rem 2rem;height:100%;display:flex;flex-direction:column;}
-.slide-eyebrow{font-size:.65rem;color:var(--sky);font-weight:bold;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;}
+.slide-eyebrow{font-size:0.8125rem;color:var(--sky);font-weight:bold;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;}
 .slide-content h2{font-size:1.1rem;color:var(--navy);margin-bottom:.8rem;font-family:Georgia,serif;}
-.slide-content p{font-size:.78rem;color:var(--mid);line-height:1.5;margin-bottom:.6rem;}
+.slide-content p{font-size:0.875rem;color:var(--mid);line-height:1.5;margin-bottom:.6rem;}
 
-.slide-table{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.72rem;flex:1;}
+.slide-table{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:0.8125rem;flex:1;}
 .slide-table th{background:var(--navy);color:var(--white);padding:.4rem .6rem;text-align:left;}
 .slide-table td{padding:.4rem .6rem;border-bottom:1px solid #eee;vertical-align:top;}
 .slide-table tr:nth-child(even) td{background:var(--light);}
@@ -66,26 +66,26 @@ body{background:#111;color:var(--text);}
 
 .slide-two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;flex:1;}
 .col-navy{background:var(--navy);padding:1rem;}
-.col-navy h3{color:var(--gold);font-size:.8rem;font-weight:bold;margin-bottom:.5rem;}
-.col-navy p, .col-navy li{font-size:.72rem;color:rgba(255,255,255,.65);line-height:1.5;}
+.col-navy h3{color:var(--gold);font-size:0.875rem;font-weight:bold;margin-bottom:.5rem;}
+.col-navy p, .col-navy li{font-size:0.8125rem;color:rgba(255,255,255,.65);line-height:1.5;}
 .col-navy ul{list-style:none;margin-left:0;}
 .col-navy ul li::before{content:"→ ";color:var(--gold);}
 .col-light{background:var(--light);padding:1rem;}
-.col-light h3{color:var(--navy);font-size:.8rem;font-weight:bold;margin-bottom:.5rem;}
-.col-light p, .col-light li{font-size:.72rem;color:var(--mid);line-height:1.5;}
+.col-light h3{color:var(--navy);font-size:0.875rem;font-weight:bold;margin-bottom:.5rem;}
+.col-light p, .col-light li{font-size:0.8125rem;color:var(--mid);line-height:1.5;}
 
 .slide-comparison{flex:1;overflow:auto;}
-.comp-table{width:100%;border-collapse:collapse;font-size:.68rem;}
+.comp-table{width:100%;border-collapse:collapse;font-size:0.8125rem;}
 .comp-table th{background:var(--navy);color:var(--white);padding:.35rem .5rem;text-align:center;}
 .comp-table th:first-child{text-align:left;}
 .comp-table td{padding:.35rem .5rem;border-bottom:1px solid #eee;text-align:center;}
 .comp-table td:first-child{text-align:left;font-weight:bold;color:var(--navy);}
 .comp-table .highlight{background:var(--amberbg,#FFF6DA);font-weight:bold;}
-.check{color:var(--green);font-weight:bold;font-size:.9rem;}
+.check{color:var(--green);font-weight:bold;font-size:1rem;}
 
 .slide-footer-bar{background:var(--navy);padding:.35rem .8rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
-.slide-footer-bar span{color:rgba(255,255,255,.75);font-size:.62rem;}
-.slide-footer-bar .brand{color:var(--gold);font-weight:bold;font-size:.65rem;}
+.slide-footer-bar span{color:rgba(255,255,255,.75);font-size:0.8125rem;}
+.slide-footer-bar .brand{color:var(--gold);font-weight:bold;font-size:0.8125rem;}
 
 /* BOTTOM CONTROLS */
 .fb-controls{background:var(--navy);padding:.7rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
@@ -93,8 +93,8 @@ body{background:#111;color:var(--text);}
 .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:.2s;border:none;}
 .dot.active{background:var(--gold);}
 .dot:hover{background:rgba(255,255,255,.5);}
-.fb-counter{color:rgba(255,255,255,.5);font-size:.78rem;white-space:nowrap;}
-.fb-dl{color:var(--gold);font-size:.78rem;text-decoration:none;}
+.fb-counter{color:rgba(255,255,255,.5);font-size:0.875rem;white-space:nowrap;}
+.fb-dl{color:var(--gold);font-size:0.875rem;text-decoration:none;}
 .fb-dl:hover{text-decoration:underline;}
 /* Phones: let slides grow so tables and lists aren't cut off */
 @media (max-width:700px){
@@ -114,7 +114,7 @@ body{background:#111;color:var(--text);}
 <div class="fb-header">
   <a class="fb-logo" href="/" style="text-decoration:none;">Mission Aviation Academy</a>
   <span class="fb-title">Master Course Catalog + Fee Breakdown Guide · v3.3 / v4.0</span>
-  <a href="mailto:admissions@missionaviationacademy.org?subject=Catalog Download Request" class="fb-cta">Download PDF →</a>
+  <a style="white-space:nowrap;flex:none" href="mailto:admissions@missionaviationacademy.org?subject=Catalog Download Request" class="fb-cta">Download PDF →</a>
 </div>
 
 <div class="fb-stage">
@@ -181,7 +181,7 @@ body{background:#111;color:var(--text);}
             </tbody>
           </table>
         </div>
-        <p style="margin-top:.8rem;font-size:.72rem;color:var(--mid);">One requirement: be committed to your dream.</p>
+        <p style="margin-top:.8rem;font-size:0.8125rem;color:var(--mid);">One requirement: be committed to your dream.</p>
       </div>
       <div class="slide-footer-bar"><span class="brand">MAA Master Catalog v3.3/v4.0</span><span>Competitive Comparison</span></div>
     </div>
@@ -211,7 +211,7 @@ body{background:#111;color:var(--text);}
       <div class="slide-content">
         <div class="slide-eyebrow">Lane 0 · One-Time Fee</div>
         <h2>Registration &amp; Onboarding — $200</h2>
-        <p style="color:var(--sky);font-size:.75rem;font-weight:bold;">Only for traditional courses over 4 hours. NOT required for Saturday À la carte classes.</p>
+        <p style="color:var(--sky);font-size:0.875rem;font-weight:bold;">Only for traditional courses over 4 hours. NOT required for Saturday À la carte classes.</p>
         <table class="slide-table" style="margin-top:.5rem;">
           <thead><tr><th>Fee Component</th><th>What's Included</th></tr></thead>
           <tbody>
@@ -222,7 +222,7 @@ body{background:#111;color:var(--text);}
             <tr><td><strong>Gleim Study Materials &amp; Logbook</strong></td><td>Books, carry bag, online access code, pilot logbook</td></tr>
           </tbody>
         </table>
-        <p style="margin-top:.6rem;font-size:.7rem;color:var(--mid);">The individualized assessment and planning is the majority of what this fee funds — not books and lab fees.</p>
+        <p style="margin-top:.6rem;font-size:0.8125rem;color:var(--mid);">The individualized assessment and planning is the majority of what this fee funds — not books and lab fees.</p>
       </div>
       <div class="slide-footer-bar"><span class="brand">MAA Master Catalog v3.3/v4.0</span><span>Lane 0 — Onboarding</span></div>
     </div>
@@ -335,7 +335,7 @@ body{background:#111;color:var(--text);}
           </tbody>
         </table>
         <div class="callout" style="margin-top:.6rem;padding:.6rem .9rem;background:var(--light);border-left:3px solid var(--gold);">
-          <p style="font-size:.72rem;color:var(--mid);">Children under 6 may participate in Saturday classes with an adult in class (counts as one of 6–8 student slots).</p>
+          <p style="font-size:0.8125rem;color:var(--mid);">Children under 6 may participate in Saturday classes with an adult in class (counts as one of 6–8 student slots).</p>
         </div>
       </div>
       <div class="slide-footer-bar"><span class="brand">MAA Master Catalog v3.3/v4.0</span><span>Pathways by Age</span></div>
@@ -358,7 +358,7 @@ body{background:#111;color:var(--text);}
             <tr><td>7</td><td><strong>Education &amp; Instruction</strong></td><td>CFI, CFII, MEI, curriculum</td><td class="price">Consistent demand</td></tr>
           </tbody>
         </table>
-        <p style="font-size:.65rem;color:var(--mid);margin-top:.4rem;">Source: BLS May 2024 Occupational Employment Statistics. Figures are national medians. Individual earnings vary.</p>
+        <p style="font-size:0.8125rem;color:var(--mid);margin-top:.4rem;">Source: BLS May 2024 Occupational Employment Statistics. Figures are national medians. Individual earnings vary.</p>
       </div>
       <div class="slide-footer-bar"><span class="brand">MAA Master Catalog v3.3/v4.0</span><span>7 Career Families</span></div>
     </div>
@@ -372,11 +372,11 @@ body{background:#111;color:var(--text);}
           <div class="col-light">
             <h3>Saturday Path (Fastest)</h3>
             <ol style="list-style:none;counter-reset:steps;">
-              <li style="counter-increment:steps;padding:.4rem 0;border-bottom:1px solid #ddd;font-size:.75rem;color:var(--mid);">1. <a href="/friday-zoom" style="color:var(--navy);font-weight:700;">Sign up for the Friday 4pm Zoom</a></li>
-              <li style="counter-increment:steps;padding:.4rem 0;border-bottom:1px solid #ddd;font-size:.75rem;color:var(--mid);">2. Attend Zoom — ask questions, see the schedule</li>
-              <li style="counter-increment:steps;padding:.4rem 0;border-bottom:1px solid #ddd;font-size:.75rem;color:var(--mid);">3. Pay online before Saturday ($99/class)</li>
-              <li style="counter-increment:steps;padding:.4rem 0;border-bottom:1px solid #ddd;font-size:.75rem;color:var(--mid);">4. Arrive Saturday 8am (or 12:30 for AI class)</li>
-              <li style="padding:.4rem 0;font-size:.75rem;color:var(--mid);">5. Return next Saturday for Parts 3 &amp; 4 → Graduate</li>
+              <li style="counter-increment:steps;padding:.4rem 0;border-bottom:1px solid #ddd;font-size:0.875rem;color:var(--mid);">1. <a href="/friday-zoom" style="color:var(--navy);font-weight:700;">Sign up for the Friday 4pm Zoom</a></li>
+              <li style="counter-increment:steps;padding:.4rem 0;border-bottom:1px solid #ddd;font-size:0.875rem;color:var(--mid);">2. Attend Zoom — ask questions, see the schedule</li>
+              <li style="counter-increment:steps;padding:.4rem 0;border-bottom:1px solid #ddd;font-size:0.875rem;color:var(--mid);">3. Pay online before Saturday ($99/class)</li>
+              <li style="counter-increment:steps;padding:.4rem 0;border-bottom:1px solid #ddd;font-size:0.875rem;color:var(--mid);">4. Arrive Saturday 8am (or 12:30 for AI class)</li>
+              <li style="padding:.4rem 0;font-size:0.875rem;color:var(--mid);">5. Return next Saturday for Parts 3 &amp; 4 → Graduate</li>
             </ol>
           </div>
           <div class="col-navy">
@@ -389,7 +389,7 @@ body{background:#111;color:var(--text);}
               <li>Families pay any balance the scholarship does not cover</li>
               <li>Cycles: July · Oct · Jan · April</li>
             </ul>
-            <p style="margin-top:.6rem;font-size:.7rem;color:rgba(255,255,255,.45);">FES-UA: up to $22,000/yr · PEP: up to $10,000/yr</p>
+            <p style="margin-top:.6rem;font-size:0.8125rem;color:rgba(255,255,255,.45);">FES-UA: up to $22,000/yr · PEP: up to $10,000/yr</p>
           </div>
         </div>
       </div>
@@ -405,12 +405,12 @@ body{background:#111;color:var(--text);}
           <div class="col-light">
             <h3>Included in Every Class</h3>
             <ul style="list-style:none;">
-              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:.75rem;color:var(--mid);">✓ 8 computers (Claude pre-loaded)</li>
-              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:.75rem;color:var(--mid);">✓ Drones for flight training</li>
-              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:.75rem;color:var(--mid);">✓ FAA-approved flight simulator</li>
-              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:.75rem;color:var(--mid);">✓ Workbooks, logbooks, drill sheets</li>
-              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:.75rem;color:var(--mid);">✓ CFI + drone instructor every Saturday</li>
-              <li style="padding:.3rem 0;font-size:.75rem;color:var(--mid);">✓ Graduation certificate (card stock + email)</li>
+              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:0.875rem;color:var(--mid);">✓ 8 computers (Claude pre-loaded)</li>
+              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:0.875rem;color:var(--mid);">✓ Drones for flight training</li>
+              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:0.875rem;color:var(--mid);">✓ FAA-approved flight simulator</li>
+              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:0.875rem;color:var(--mid);">✓ Workbooks, logbooks, drill sheets</li>
+              <li style="padding:.3rem 0;border-bottom:1px solid #ddd;font-size:0.875rem;color:var(--mid);">✓ CFI + drone instructor every Saturday</li>
+              <li style="padding:.3rem 0;font-size:0.875rem;color:var(--mid);">✓ Graduation certificate (card stock + email)</li>
             </ul>
           </div>
           <div class="col-navy">
@@ -461,10 +461,10 @@ body{background:#111;color:var(--text);}
         <div>
           <div class="org">Mission Aviation Academy · Infinity Aero Club Tampa Bay, Inc.</div>
           <h2>Ready to <em>Take Flight?</em></h2>
-          <p class="sub" style="margin-top:1rem;font-size:.9rem;">Every Saturday · 8am–6pm · Tampa North Aero Park (X39)<br>813-445-8889 · (833) FLY-STEM · admissions@missionaviationacademy.org</p>
+          <p class="sub" style="margin-top:1rem;font-size:1rem;">Every Saturday · 8am–6pm · Tampa North Aero Park (X39)<br>813-445-8889 · (833) FLY-STEM · admissions@missionaviationacademy.org</p>
           <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
-            <a href="/saturday" style="background:var(--gold);color:var(--navy);font-weight:bold;font-size:.82rem;padding:.7rem 1.4rem;text-decoration:none;">RSVP Saturday Open House</a>
-            <a href="/scholarships" style="border:1.5px solid var(--gold);color:var(--gold);font-size:.82rem;padding:.7rem 1.4rem;text-decoration:none;">Check Scholarship Eligibility</a>
+            <a href="/saturday" style="background:var(--gold);color:var(--navy);font-weight:bold;font-size:0.9375rem;padding:.7rem 1.4rem;text-decoration:none;">RSVP Saturday Open House</a>
+            <a href="/scholarships" style="border:1.5px solid var(--gold);color:var(--gold);font-size:0.9375rem;padding:.7rem 1.4rem;text-decoration:none;">Check Scholarship Eligibility</a>
           </div>
         </div>
         <div class="slide-cover-footer">
@@ -482,7 +482,7 @@ body{background:#111;color:var(--text);}
   <button class="fb-nav-btn" id="next" onclick="changeSlide(1)">→</button>
 </div>
 
-<footer style="background:#0D2240;padding:20px;text-align:center;font-family:Arial,sans-serif;font-size:12px;line-height:1.7;color:rgba(255,255,255,.75);">
+<footer style="background:#0D2240;padding:20px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:rgba(255,255,255,.75);">
   Infinity Aero Club Tampa Bay, Inc. (iACT / MAA) · 501(c)(3) Nonprofit · EIN 85-1110607<br>
   iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate.
 </footer>
