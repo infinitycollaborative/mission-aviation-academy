@@ -43,6 +43,7 @@
 - Students flown: **1,380+**
 - Tuskegee mentor: Lt. Col. George **Edward** Hardy (Class 44-H-SE; died Sept 2025), never "Spencer"
 - SUFS cycle value: **$8,000/student/cycle**
+- Drone apprenticeship: say "DOL-registered", never "Florida's only" or "first" (no dated source, Jan 2, 2027)
 - Step Up approved courses: **38+** (confirmed Jan 2, 2027, never 24; on `/school-partner`, `/overview`, `/itsec`, `/catalog`)
 - B.O.S.S. Moves — always formatted as "B.O.S.S. Moves" (not "BOSS MOVES")
 - Phone: **813-445-8889** (never 8899). Toll-free (833) FLY-STEM links must dial `tel:+18333597836`. Facility ZIP: **33559** (not 33544).
