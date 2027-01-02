@@ -63,16 +63,16 @@ el('hint').onclick=function(){if(busy)return;var s=solve(L[cur]),i=0;while(i<rou
 var WHY={edge:'The drone would leave the map.',high:'Too high! Stay at 400 feet or lower.',wall:'A building is in the way. Go around, or go higher than it if you can.',far:'You can’t see the drone there. Keep it in sight.',people:'There are people below. Go around them.',storm:'A storm is there. Pick a clear path.',air:'That is airport sky. You don’t have an OK. Stay out.',closed:'That sky is closed. Go around.',plane:'An airplane is there! Airplanes go first. Try a Wait tile.',low:'The drone is already as low as it can fly.'};
 function fly(){if(busy)return;var l=L[cur];el('win').hidden=true;
   if(!route){say('Add some tiles first.');return}
-  if(l.pk){var ok=true;document.querySelectorAll('#packs input').forEach(function(b,k){if(b.checked!==!!l.pk[k][1])ok=false});if(!ok){Kit.tone([300]);say('Check your list. Read the rule again, then pick what you need and nothing else.');el('pack').scrollIntoView({block:'nearest'});return}}
-  busy=true;var S=find(l,'S')[0],P=find(l,'P'),got={},s={x:S[0],y:S[1],a:1,t:0},i=0;put(s);say('Flying!');
+  if(l.pk){var ok=true;document.querySelectorAll('#packs input').forEach(function(b,k){if(b.checked!==!!l.pk[k][1])ok=false});if(!ok){Kit.sfx('no');say('Check your list. Read the rule again, then pick what you need and nothing else.');el('pack').scrollIntoView({block:'nearest'});return}}
+  busy=true;var S=find(l,'S')[0],P=find(l,'P'),got={},s={x:S[0],y:S[1],a:1,t:0},i=0;put(s);say('Flying!');Kit.sfx('drone',route.length*(Kit.calm?.25:.38)+.3);
   (function go(){if(i>=route.length){busy=false;var n=Object.keys(got).length;
       if(s.x!==S[0]||s.y!==S[1])return stop('The drone is not on the pad. Bring it home to land.');if(n<P.length)return stop('You took '+n+' of '+P.length+' photos. Try again to get them all.');
-      show(-1);Kit.tone([523,659,784]);var all=lv.done(cur);lv.draw(cur);if(all)Kit.stamp('drone');if(Kit.get('stamps',{}).drone)el('stamp').hidden=false;
+      show(-1);Kit.sfx('win');var all=lv.done(cur);lv.draw(cur);if(all)Kit.stamp('drone');if(Kit.get('stamps',{}).drone)el('stamp').hidden=false;
       el('wn').textContent='Remember: '+l.r;el('next').hidden=cur===11;el('win').hidden=false;say('Mission done! All photos taken. Safe landing.');(cur===11?(el('stamp').hidden?el('clear'):el('stamp')):el('next')).focus();return}
     show(i);var z=step(l,s,route[i]);if(z.p){busy=false;return stop(WHY[z.p])}s=z.s;put(s);i++;
-    P.forEach(function(p,k){if(p[0]===s.x&&p[1]===s.y&&!got[k]){got[k]=1;Kit.tone([880]);say('Click! Photo '+Object.keys(got).length+' of '+P.length+'.')}});
+    P.forEach(function(p,k){if(p[0]===s.x&&p[1]===s.y&&!got[k]){got[k]=1;Kit.sfx('camera');say('Click! Photo '+Object.keys(got).length+' of '+P.length+'.')}});
     timer=setTimeout(go,Kit.calm?250:380)})()}
-function stop(t){Kit.tone([300]);say('Try again. '+t)}
+function stop(t){Kit.quiet();Kit.sfx('no');say('Try again. '+t)}
 el('fly').onclick=fly;el('next').onclick=function(){start(cur+1);window.scrollTo(0,0)};
 document.addEventListener('keydown',function(e){if(/^(INPUT|SUMMARY|SELECT)$/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   var k={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D',w:'W',W:'W',u:L[cur].alt?'H':'',d:L[cur].alt?'B':''}[e.key];

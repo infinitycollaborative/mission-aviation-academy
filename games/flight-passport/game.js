@@ -18,5 +18,5 @@ function draw(){var s=Kit.get('stamps',{}),box=el('stamps'),n=0;box.textContent=
 el('print').onclick=function(){window.print()};
 var sure=false;el('fresh').onclick=function(){if(!sure){sure=true;el('fresh').textContent='Tap again to erase my stamps';setTimeout(function(){sure=false;el('fresh').textContent='Start a new passport'},4000);return}
   ['stamps','peri','cap','scout','lab','spirit'].forEach(function(k){Kit.set(k,{})});sure=false;fresh=null;el('fresh').textContent='Start a new passport';draw()};
-name();draw();if(fresh)Kit.tone([523,659,784]);
+name();draw();if(fresh)Kit.sfx('stamp');
 })();

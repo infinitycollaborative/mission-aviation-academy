@@ -56,7 +56,7 @@ footer{background:#081729;color:#d5dfeb;font-size:14px}footer p{max-width:90ch}
 <section class="band safe"><div class="in"><h2>Use AI safely</h2><ul><li>Under 18? Use AI with a parent or teacher.</li><li>Keep names, addresses, schools, passwords and photos out.</li><li>AI can sound sure and still be wrong. Check its facts.</li><li>Say when AI helped with your schoolwork.</li><li>Stop and tell an adult if something feels wrong.</li><li>You are responsible for what you share.</li></ul></div></section>
 
 <footer class="band"><div class="in"><p>Infinity Aero Club Tampa Bay, Inc. is a 501(c)(3) nonprofit. EIN 85-1110607. Mission Aviation Academy is its academic division.</p><p>iACT/MAA is not a certificated flight school and does not hold an FAA Part 61 or Part 141 certificate.</p><p>Some exercises build on ideas taught by Sabrina Ramonov, written in our own words. Sabrina Ramonov has not endorsed this class.</p></div></footer>
-<script src="/games/prompt-pilot/game.js"></script>
+<script src="/games/sound.js"></script><script src="/games/prompt-pilot/game.js"></script>
 <script>{
 const $=i=>document.getElementById(i);
 const copy=(b,t)=>navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy prompt',1600)}).catch(()=>{const q=b.previousElementSibling,r=document.createRange();r.selectNodeContents(q);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected. Now copy it'});

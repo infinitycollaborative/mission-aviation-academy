@@ -30,10 +30,10 @@ function check(){var m=MIS[cur],l=log[log.length-1],ok=false,msg='It flew '+l.d.
   if(m.t){ok=Math.abs(l.d-m.t)<=.7;msg+=ok?'Right on the mark!':l.d<m.t?'That is short of the mark. What one thing could you change?':'That is past the mark. What one thing could you change?'}
   else{var o=['w','n','a'].filter(function(k){return k!==m.f}),best=[];log.forEach(function(b){var set=log.filter(function(z){return o.every(function(k){return z[k]===b[k]})}),u={};set.forEach(function(z){u[z[m.f]]=z});if(Object.keys(u).length>best.length)best=Object.keys(u).map(function(k){return u[k]})});
     ok=best.length>=3;if(ok){best.sort(function(a,b){return b.d-a.d});msg='Great test! You changed only the '+NAME[m.f]+'. Going farthest: '+val(m.f,best[0][m.f])+', at '+best[0].d.toFixed(1)+' meters.'}else msg+='You have tested '+best.length+' of 3. Now change only the '+NAME[m.f]+'.'}
-  if(ok&&!won){won=true;var all=lv.done(cur);lv.draw(cur);if(all)Kit.stamp('glider');if(Kit.get('stamps',{}).glider)el('stamp').hidden=false;Kit.tone([523,659,784]);el('wn').textContent=msg;el('next').hidden=cur===4;el('win').hidden=false;el('win').scrollIntoView({block:'nearest'})}else Kit.tone([400]);say(msg)}
+  if(ok&&!won){won=true;var all=lv.done(cur);lv.draw(cur);if(all)Kit.stamp('glider');if(Kit.get('stamps',{}).glider)el('stamp').hidden=false;Kit.sfx('win');el('wn').textContent=msg;el('next').hidden=cur===4;el('win').hidden=false;el('win').scrollIntoView({block:'nearest'})}else Kit.sfx('land');say(msg)}
 el('go').onclick=function(){if(busy)return;busy=true;var f=flight(st.w,st.n,st.a),i=1;
   function end(){busy=false;log.push({w:st.w,n:st.n,a:st.a,d:f.d});if(log.length>8)log.shift();table();draw(f.p);check();var l=el('fair');l.textContent='Now change just one thing and try again.'}
-  if(Kit.calm)return end();(function a(){i+=2;if(i>=f.p.length)return end();draw(f.p.slice(0,i));raf=requestAnimationFrame(a)})()};
+  if(Kit.calm)return end();Kit.sfx('glide',f.p.length/120+.2);(function a(){i+=2;if(i>=f.p.length)return end();draw(f.p.slice(0,i));raf=requestAnimationFrame(a)})()};
 el('next').onclick=function(){start(cur+1);window.scrollTo(0,0)};el('reset').onclick=function(){start(cur)};
 if(Kit.get('stamps',{}).glider)el('stamp').hidden=false;start(0);
 })();

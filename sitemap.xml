@@ -131,7 +131,13 @@
   </url>
   <url>
     <loc>https://www.missionaviationacademy.org/games/red-tail-escort</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.missionaviationacademy.org/games/red-tail-mission</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

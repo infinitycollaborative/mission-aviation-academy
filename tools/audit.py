@@ -20,7 +20,7 @@ SKIP_NAV = {"404.html", "admissions-thank-you.html", "co-op-thank-you.html",
             "quiz/index.html", "quiz/day3.html",
             # children's games: no site menu or outside requests, on purpose
             "games/periscope-pilot/index.html", "games/cap-match/index.html", "games/glider-lab/index.html",
-            "games/drone-scout/index.html", "games/flight-passport/index.html", "games/career-compass/index.html", "games/red-tail-escort/index.html", "games/follow-the-spirit/index.html",
+            "games/drone-scout/index.html", "games/flight-passport/index.html", "games/career-compass/index.html", "games/red-tail-escort/index.html", "games/red-tail-mission/index.html", "games/follow-the-spirit/index.html",
             "games/prompt-pilot/index.html", "games/check-the-numbers/index.html",
             "guide/your-first-60-days/index.html"}
 REDIRECT_ONLY = {"donate.html", "takeflightwithus/index.html"}  # pure meta-refresh redirects, skip all content checks

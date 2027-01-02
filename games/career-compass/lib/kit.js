@@ -16,13 +16,16 @@ var Kit=(function(){
         o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);
         o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.22)})}catch(e){}
   }
+  /* Real sounds come from /games/sound.js. */
+  function sfx(name,secs){if(!get('mute',false)&&window.Snd)Snd.play(name,secs)}
+  function quiet(){if(window.Snd)Snd.hush()}
   /* Read aloud: only voices that live on the device, so no text leaves it. */
   function voice(){try{return speechSynthesis.getVoices().filter(function(v){return v.localService&&/^en/i.test(v.lang)})[0]}catch(e){return null}}
   function read(text){var v=voice();if(!v)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.voice=v;u.rate=.9;speechSynthesis.speak(u)}
   function controls(box,getText){
     var m=document.createElement('button');
     function lab(){m.textContent=get('mute',false)?'Sound: off':'Sound: on'}
-    lab();m.onclick=function(){set('mute',!get('mute',false));lab()};box.appendChild(m);
+    lab();m.onclick=function(){set('mute',!get('mute',false));lab();if(get('mute',false))quiet();else sfx('pick')};box.appendChild(m);
     var r=document.createElement('button');r.textContent='Read it to me';r.hidden=true;r.onclick=function(){read(getText())};box.appendChild(r);
     function chk(){r.hidden=!voice()}
     chk();try{speechSynthesis.addEventListener('voiceschanged',chk)}catch(e){}
@@ -45,5 +48,5 @@ var Kit=(function(){
     return {draw:draw,done:function(i){var d=get(key,{});d[i]=true;set(key,d);return Object.keys(d).length>=n}};
   }
   document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-pay]').forEach(pay)});
-  return {get:get,set:set,el:el,calm:calm,tone:tone,controls:controls,stamp:stamp,pay:pay,levels:levels};
+  return {get:get,set:set,el:el,calm:calm,tone:tone,sfx:sfx,quiet:quiet,controls:controls,stamp:stamp,pay:pay,levels:levels};
 })();

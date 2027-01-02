@@ -14,9 +14,9 @@ function start(i){cur=i;open=[];busy=false;el('win').hidden=true;lv.draw(i);
   say(i===2?'Look closely. Some cards have a ring around them.':'Pick a card.')}
 function down(b){b.classList.remove('up');b.textContent='?';b.setAttribute('aria-label','Card '+(b._k+1)+', face down')}
 function flip(b){if(busy||b.classList.contains('up'))return;b.classList.add('up');b.textContent='';var i=document.createElement('img');i.src='/games/cap-match/lib/'+b._c.p+'.png';i.alt='';var s=document.createElement('span');s.textContent=b._c.n;b.append(i,s);b.setAttribute('aria-label',b._c.n);
-  open.push(b);Kit.tone([440]);say(b._c.n);
+  open.push(b);Kit.sfx('flip');say(b._c.n);
   if(open.length<2)return;var a=open[0],z=open[1];open=[];
-  if(a._c===z._c){a.classList.add('got');z.classList.add('got');[a,z].forEach(function(q){q.setAttribute('aria-label',q._c.n+', matched')});left--;Kit.tone([523,784]);say('A match! '+a._c.n+'.');
+  if(a._c===z._c){a.classList.add('got');z.classList.add('got');[a,z].forEach(function(q){q.setAttribute('aria-label',q._c.n+', matched')});left--;Kit.sfx(left?'match':'win');say('A match! '+a._c.n+'.');
     if(!left){Kit.stamp('cap');lv.done(cur);el('stamp').hidden=false;el('next').hidden=cur===2;el('win').hidden=false;say('You found every pair!');(cur===2?el('stamp'):el('next')).focus()}}
   else{busy=true;say(a._c.n+' and '+z._c.n+'. They turn back over. Try again.');setTimeout(function(){down(a);down(z);busy=false},1300)}}
 el('next').onclick=function(){start(cur+1);window.scrollTo(0,0)};el('again').onclick=function(){start(cur);window.scrollTo(0,0)};
