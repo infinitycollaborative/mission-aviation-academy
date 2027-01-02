@@ -36,6 +36,11 @@
     html:not([data-own-look]) body :is(a,button):is(.path-cta,.p-btn,.s-btn,.btn-red,.btn-red-sm,.btn-green,.btn-green-sm):not(#x){background:#0D2240!important;color:#fff!important;border-color:#0D2240!important}
     html body :is(a[href^="mailto"],.cta,.go,[class*="btn"]){overflow-wrap:anywhere}
     html body a.maa-quiet{display:inline-block;padding:12px 0;margin-right:22px;color:#fff;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    html body .maa-news{box-sizing:border-box;max-width:760px;margin:32px auto;padding:20px 24px;background:#fff;border-left:4px solid #C9A227;border-radius:0 10px 10px 0;box-shadow:0 1px 8px rgba(13,34,64,.14);text-align:left}
+    html body .maa-news blockquote{margin:0 0 10px;padding:0;border:0;background:none;color:#0D2240;font-size:20px;line-height:1.45;font-weight:600;font-style:normal}
+    html body .maa-news figcaption{margin:0;color:#374151;font-size:15px;line-height:1.6}
+    html body .maa-news a{display:inline-block;padding:4px 0;color:#0D2240;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:800px){html body>.maa-news{margin:28px 20px}}
     html body .maa-rating{margin:10px 0 0;padding:0;max-width:none}
     html body .maa-rating a{display:inline-block;padding:10px 0;color:#fff;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
     html body .maa-rating span{color:#E5C158;font-size:20px;line-height:1}
