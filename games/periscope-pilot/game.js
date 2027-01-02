@@ -64,18 +64,18 @@ function draw(){
     if(!m[3]){g.setAttribute('tabindex',0);g.setAttribute('role','button');if(fi===''+j)g.focus()}else g.setAttribute('role','img')});
   svg.setAttribute('aria-label','Game board. '+words(r));
 }
-function turn(j){if(won||ms[j][3])return;ms[j][2]=ms[j][2]==='/'?'\\':'/';Kit.tone([500]);draw();tell()}
+function turn(j){if(won||ms[j][3])return;ms[j][2]=ms[j][2]==='/'?'\\':'/';Kit.sfx('turn');draw();tell()}
 function move(j,x,y){if(won||!free(L[cur],ms,j,x,y))return false;ms[j][0]=x;ms[j][1]=y;draw();tell();return true}
 el('turnA').onclick=function(){turn(0)};el('turnB').onclick=function(){turn(1)};el('reset').onclick=function(){start(cur)};
 el('look').onclick=function(){if(won)return;var l=L[cur],r=trace(l,ms,row);
-  if(r.ok){won=true;clearInterval(timer);hint=null;draw();el('look').classList.remove('glow');Kit.tone([523,659,784]);var all=lv.done(cur);lv.draw(cur);
+  if(r.ok){won=true;clearInterval(timer);hint=null;draw();el('look').classList.remove('glow');Kit.sfx('win');var all=lv.done(cur);lv.draw(cur);
     el('wi').src='/games/periscope-pilot/lib/'+l.p+'.png';el('wi').alt=l.w;el('wn').textContent='The pilot sees '+l.w+'!';el('next').hidden=cur===9;
     if(all){Kit.stamp('periscope');el('stamp').hidden=false}
     el('win').hidden=false;say('You found the way to see. The pilot sees '+l.w+'!');(el('next').hidden?el('stamp'):el('next')).focus();el('win').scrollIntoView({block:'nearest'})}
   else{miss++;var h='';if(miss>=2){var s=solve(l,l.mv?l.mv[1]:null);
       s.sort(function(a,b){function k(z){return z.reduce(function(t,m,j){return t+(m[0]!==ms[j][0]||m[1]!==ms[j][1]?2:0)+(m[2]!==ms[j][2]?1:0)},0)}return k(a)-k(b)});hint=s[0];
       h=' Hint: put the mirrors in the orange rings. Lean mirror 1 to the '+(hint[0][2]==='/'?'right':'left')+' and mirror 2 to the '+(hint[1][2]==='/'?'right':'left')+'.'}
-    Kit.tone([300]);draw();say('Try again. '+words(r)+h)}};
+    Kit.sfx('no');draw();say('Try again. '+words(r)+h)}};
 el('next').onclick=function(){start(cur+1);window.scrollTo(0,0)};
 /* drag to move, tap to turn */
 var dg=null;

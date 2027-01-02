@@ -16,7 +16,7 @@ const write=r=>{let s='Build '+(r.body?(/^[aeiou]/.test(r.col||r.body)?'an ':'a 
 let S={m:today,text:'Build something that flies.',log:[],won:false,last:null,mute:false};
 const cv=$('sky'),x=cv.getContext('2d');let W=1000,H=430,z=1,fly=null,raf=0,bits=[],cur=null;
 const PX=1.5,OX=150,SEA=350;
-let ac;const tone=l=>{if(S.mute)return;try{ac=ac||new AudioContext();l.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}};
+const sfx=(n,d)=>{if(!S.mute&&window.Snd)Snd.play(n,d)};
 const P=(d,f,s=1)=>{const p=new Path2D(d);if(f){x.fillStyle=f;x.fill(p)}if(s){x.strokeStyle='#12213a';x.lineWidth=3;x.lineJoin=x.lineCap='round';x.stroke(p)}};
 const C=(a,b,r,f,s=1)=>{x.beginPath();x.arc(a,b,r,0,7);if(f){x.fillStyle=f;x.fill()}if(s){x.strokeStyle='#12213a';x.lineWidth=3;x.stroke()}};
 const eyes=(a,b,g=7)=>{C(a,b,2.6,'#12213a',0);C(a+g,b,2.6,'#12213a',0)};
@@ -66,8 +66,8 @@ function scene(px,py,rot,b,t,go,alpha){const m=M[S.m%7],cam=Math.max(0,px-W*.36)
 const size=()=>{const c=cv.clientWidth||900,d=Math.min(2,devicePixelRatio||1);W=c<560?520:1000;cv.width=c*d;cv.height=Math.round(c*H/W*d);cv.style.aspectRatio=W+'/'+H;z=cv.width/W;if(!fly)still()};
 function still(){const r=S.last;if(r){const s=r.ok?SEA-36:SEA+12;scene(OX+r.d*PX,s,r.ok?0:.5,r.b,1,false)}else scene(70,198,0,fill(parse(S.text),S.m),0,false)}
 function burst(px,ok){for(let i=0;i<46;i++){const a=-Math.PI*Math.random(),v=3+Math.random()*7;bits.push({x:px,y:SEA-4,vx:Math.cos(a)*v*(ok?1:.6),vy:Math.sin(a)*v*1.3,l:1.5,s:3+Math.random()*6,r:ok,c:ok?Object.values(COL)[i%7]:['#fff','#bfe9ef','#6cc3d1'][i%3]})}}
-function launch(b,d,ok,done){if(calm||document.hidden)return done();cancelAnimationFrame(raf);const D=1300+Math.min(d,1400)*2.3,T=performance.now(),peak=Math.min(150,40+d*.16),bad=b.wings=='no wings'||b.wings=='tiny wings';let hit=0;bits=[];fly=1;tone([260,330,440,587]);
- (function f(now){const e=now-T,t=e/1000;let u=Math.max(0,Math.min(1,(e-500)/D)),px=e<500?70+(OX-70)*(e/500)**2:OX+d*PX*u,end=ok?SEA-36:SEA+4,y=198+(end-198)*u**2.2-peak*4*u*(1-u)*(.8+.2*Math.sin(t*5)),rot=e<500?0:(-.25+u*.6)*(ok?.8:1);if(bad&&u>0)rot+=b.wings=='no wings'?u*d/60:Math.sin(t*9)*.25;if(u==1){rot=ok?0:.5;if(!hit){hit=e;burst(px,ok);tone(ok?[523,659,784,1047]:[220,165,110])}y+=ok?0:Math.min(60,(e-hit)*.05)}
+function launch(b,d,ok,done){if(calm||document.hidden)return done();cancelAnimationFrame(raf);const D=1300+Math.min(d,1400)*2.3,T=performance.now(),peak=Math.min(150,40+d*.16),bad=b.wings=='no wings'||b.wings=='tiny wings';let hit=0;bits=[];fly=1;sfx('rocket',D/1000+.6);
+ (function f(now){const e=now-T,t=e/1000;let u=Math.max(0,Math.min(1,(e-500)/D)),px=e<500?70+(OX-70)*(e/500)**2:OX+d*PX*u,end=ok?SEA-36:SEA+4,y=198+(end-198)*u**2.2-peak*4*u*(1-u)*(.8+.2*Math.sin(t*5)),rot=e<500?0:(-.25+u*.6)*(ok?.8:1);if(bad&&u>0)rot+=b.wings=='no wings'?u*d/60:Math.sin(t*9)*.25;if(u==1){rot=ok?0:.5;if(!hit){hit=e;burst(px,ok);window.Snd&&Snd.hush();sfx(ok?'land':'splash');sfx(ok?'win':'no')}y+=ok?0:Math.min(60,(e-hit)*.05)}
   if(b.power=='a rocket'&&u>0&&u<1)bits.push({x:px-120,y:y+8,vx:-1,vy:.2,l:.8,s:7+Math.random()*6,c:'#ffffff'});
   bits.forEach(q=>{q.x+=q.vx;q.y+=q.vy;if(q.l>.9||hit)q.vy+=.28;q.l-=.02});bits=bits.filter(q=>q.l>0);
   scene(px,y,rot,b,t,!hit,hit&&!ok?Math.max(.25,1-(e-hit)/1600):1);if(hit&&e-hit>1500){fly=null;bits=[];done();still();return}raf=requestAnimationFrame(f)})(T)}
@@ -84,7 +84,7 @@ $('chips').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||fly)return;co
 function go(){if(fly)return;const r=parse(S.text),b=fill(r,S.m),d=dist(b),ok=Math.abs(d-M[S.m%7][1])<=ZONE;if(S.won){S.log=[];S.won=false}S.last=null;ui();$('go').disabled=true;cv.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
  launch(b,d,ok,()=>{$('go').disabled=false;S.last={b,d,ok,miss:K.filter(k=>!r[k])};S.log.push({d,ok,b,g:S.last.miss.length});S.won=ok;ui();still()})}
 $('go').onclick=go;$('mad').onclick=()=>{if(fly)return;const r={};K.forEach(k=>{const o=Object.keys(G[k].o);r[k]=o[Math.random()*o.length|0]});r.col=Object.keys(COL)[Math.random()*9|0];S.text=write(r);S.last=null;ui();still()};
-$('snd').onclick=()=>{S.mute=!S.mute;ui()};$('more').onclick=()=>{if(fly)return;S={...S,m:S.m+1,text:'Build something that flies.',log:[],won:false,last:null};ui();still()};
+$('snd').onclick=()=>{S.mute=!S.mute;if(S.mute)window.Snd&&Snd.hush();else sfx('pick');ui()};$('more').onclick=()=>{if(fly)return;S={...S,m:S.m+1,text:'Build something that flies.',log:[],won:false,last:null};ui();still()};
 const copy=(b,t)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1600)}).catch(()=>{$('txt').hidden=false;$('txt').textContent=t});
 $('brag').onclick=e=>copy(e.target,brag());
 const start=d=>{if(d&&Array.isArray(d.log)&&d.text!=null)S=d;ui();const ro=new ResizeObserver(size);ro.observe(cv);size()};

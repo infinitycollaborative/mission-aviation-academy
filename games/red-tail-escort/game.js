@@ -30,11 +30,11 @@ function show(focus){missed=false;busy=false;order=shuffle([0,1,2]);var c=Q[i];
  order.forEach(function(o,k){var b=document.createElement('button'),l=document.createElement('b');l.textContent='ABC'[k];b.appendChild(l);b.appendChild(document.createTextNode(c[2+o]));b.onclick=function(){pick(k)};el('ans').appendChild(b)});
  draw();if(focus)el('q').focus()}
 function pick(k){var b=el('ans').children[k],r=el('sky').querySelectorAll('.ring')[k];if(busy||b.disabled)return;busy=true;var ok=order[k]===0,c=Q[i];
- fly(ok?318:262,Y[k],850,function(){
+ if(!Kit.calm)Kit.sfx('prop',1.1);fly(ok?318:262,Y[k],850,function(){
   if(ok){if(!missed)first++;b.className='yes';r.children[1].setAttribute('stroke','#F79317');Array.from(el('ans').children).forEach(function(x){x.disabled=x!==b});
-   el('say').textContent='Yes! '+c[6];Kit.tone([523,659,784]);el('prog').firstChild.style.width=(i+1)/Q.length*100+'%';el('next').textContent=i<Q.length-1?'Fly on':'Land';el('next').hidden=false;el('next').focus({preventScroll:true});fly(350,Y[k],250,function(){})}
-  else{missed=true;b.className='no';b.disabled=true;r.style.opacity=.25;el('say').textContent='Try again. '+c[5];Kit.tone([330,294]);fly(46,105,600,function(){busy=false})}})}
-el('next').onclick=function(){if(++i<Q.length)return show(true);el('play').hidden=true;el('next').hidden=true;el('say').hidden=true;el('win').hidden=false;el('chap').textContent='Home';el('score').textContent='You got '+first+' of '+Q.length+' on the first try.';el('wh').focus()};
+   el('say').textContent='Yes! '+c[6];Kit.sfx('yes');el('prog').firstChild.style.width=(i+1)/Q.length*100+'%';el('next').textContent=i<Q.length-1?'Fly on':'Land';el('next').hidden=false;el('next').focus({preventScroll:true});fly(350,Y[k],250,function(){})}
+  else{missed=true;b.className='no';b.disabled=true;r.style.opacity=.25;el('say').textContent='Try again. '+c[5];Kit.sfx('no');fly(46,105,600,function(){busy=false})}})}
+el('next').onclick=function(){if(++i<Q.length)return show(true);el('play').hidden=true;el('next').hidden=true;el('say').hidden=true;el('win').hidden=false;Kit.sfx('win');el('chap').textContent='Home';el('score').textContent='You got '+first+' of '+Q.length+' on the first try.';el('wh').focus()};
 el('again').onclick=function(){i=first=0;el('play').hidden=false;el('say').hidden=false;el('win').hidden=true;show(true)};
 Kit.controls(el('ctl'),function(){return el('win').hidden?el('q').textContent+' '+Array.from(el('ans').children).map(function(b){return b.firstChild.textContent+'. '+b.lastChild.textContent}).join('. ')+' '+el('say').textContent:el('win').innerText});
 show();
