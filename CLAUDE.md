@@ -43,6 +43,7 @@
 - Students flown: **1,380+**
 - Tuskegee mentor: Lt. Col. George **Edward** Hardy (Class 44-H-SE; died Sept 2025), never "Spencer"
 - SUFS cycle value: **$8,000/student/cycle**
+- Step Up approved courses: **38+** (confirmed Jan 2, 2027, never 24; on `/school-partner`, `/overview`, `/itsec`, `/catalog`)
 - B.O.S.S. Moves — always formatted as "B.O.S.S. Moves" (not "BOSS MOVES")
 - Phone: **813-445-8889** (never 8899). Toll-free (833) FLY-STEM links must dial `tel:+18333597836`. Facility ZIP: **33559** (not 33544).
 - Site contact email: `admissions@missionaviationacademy.org` (flyers also use `info@infinityaeroclubtampa.org`).
@@ -70,7 +71,7 @@
 - **Shared links:** end every link posted elsewhere with `?from=<word>` (or `&from=`), for example `/fly-in-signup?help=volunteer&from=facebook`. `maa-nav.js` keeps the word for that tab (`window.maaFrom`), `signup.js` and the pages with their own form script (`/`, `/aerospace`, `/tpa-connect`, `/yaf-register`) send it, and `api/lead.js` tags the contact `from-<word>`. Allowed words: `FROM` in `api/lead.js`.
 - **Page look:** headlines are Georgia everywhere (set in `maa-nav.js`). Hero sections are navy with one real photo and one gold button (the `.ph-hero` pattern on `/support`, `/jrotc`, `/school-partner`). One idea to a screen. Text is Inter (`fonts/inter.woff2`) and every button has one shape: both come from `maa-nav.js`, so don't style fonts or button corners in a page. Gold is the main button, navy the second; no red, green or orange buttons. One gold button at the top of a page, other choices as `.maa-quiet` links. Fold long detail with `<details class="maa-more"><summary>…</summary><div>…</div></details>`; links to a folded part open it. A page with its own design uses `<html data-own-look>` (`bvlos`, `card`, `overview`, `callsign-crew`).
 - **Text size:** body text is 16px and small labels are 13px or more, 15px where there is room. Pages that also print (`apprenticeship`, `itsec`, `overview`, `bvlos`, `yaf-register`) keep small print sizes and have a screen-only block for bigger text. On `/join`, `#tracks` is the folded list of ten roles.
-- **Student photos:** use one only when a signed release is on file. No names in the picture, file name or alt text. Re-save photos so no location data stays in the file.
+- **Student photos:** use one only when a signed release is on file. The academy gets a signed release for every photo of a child (confirmed Jan 2, 2027), so don't ask again for photos the team supplies. Skip any file marked "HOLD" for releases. No names in the picture, file name or alt text. Re-save photos so no location data stays in the file.
 - **Messy shared links:** `vercel.json` sends a page address with stray characters stuck on the end (common from Facebook and texts) to the real page.
 - **Theme line:** `maa-nav.js` adds "It’s ALL About the Kids." to the footer of pages that don't already show it (not `/remember`).
 - **Step Up wording:** "On our list" (use the scholarship now), "Use Tier 4" (YAF), "Coming soon" (being added). Say a scholarship "may pay". Never "$0", "free" or "fully covered": Step Up decides, and pays after classes are taught.
