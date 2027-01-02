@@ -270,10 +270,11 @@ body .section-label { color: #856b1a; }
 .film-skip{position:absolute;left:16px;top:14px;background:#070d16d0;color:#fff;border-radius:8px;padding:10px 14px;font-size:16px;font-weight:700;}
 #film.calm{height:auto;}#film.calm .film-go{display:none;}#film.calm .film-pin{position:static;height:auto;}#film.calm canvas{position:static;height:auto;aspect-ratio:16/9;display:block;}
 #film.calm .film-cap{position:static;opacity:1;width:auto;max-width:900px;margin:0 auto;padding:12px 20px;}#film.calm .film-note{position:static;padding:12px 20px 24px;max-width:900px;margin:0 auto;}
-@media(max-width:700px){#film canvas{height:50%;top:9%;}#film:not(.calm) .film-cap{left:0;right:0;top:60%;bottom:auto;width:auto;background:none;padding:14px 18px;}}
+@media(max-width:700px){#film:not(.calm){height:210vh}#film canvas{height:50%;top:9%;}#film:not(.calm) .film-cap{left:0;right:0;top:60%;bottom:auto;width:auto;background:none;padding:14px 18px;}}
 </style>
 </head>
 <body>
+<main id="main">
 
 <!-- HERO -->
 <div class="hero ph-hero">
@@ -413,6 +414,8 @@ body .section-label { color: #856b1a; }
       <div class="sc-day">Orientation 9–10am<br>Class 10am–2pm</div>
       <div class="sc-what">Orientation is for everyone: tour, accounts, logbooks and teams. Fees are due.</div>
     </div>
+  </div>
+  <details class="maa-more" id="late-start" data-until="2027-01-30T14:00:00-05:00" style="max-width:800px;margin:0 auto 28px;text-align:left;color:#fff;border-color:rgba(201,162,39,.6)"><summary>Can&rsquo;t start January 16? Join January 23 or 30</summary><div><div class="session-cards" style="margin:0">
     <div class="session-card orient" data-until="2027-01-23T14:00:00-05:00">
       <div class="sc-label">Class Continues</div>
       <div class="sc-date">Jan 23</div>
@@ -425,7 +428,8 @@ body .section-label { color: #856b1a; }
       <div class="sc-day">Make-up orientation 9–10am<br>Class 10am–2pm</div>
       <div class="sc-what">Last start date, if seats are left. Only new students come at 9am.</div>
     </div>
-  </div>
+  </div></div></details>
+  <script>if(Date.now()>=Date.parse("2027-01-16T14:00:00-05:00"))document.getElementById("late-start").open=true</script>
   <div class="seat-box" id="save-a-seat" data-until="2027-01-09T12:00:00-05:00">
     <h3>Save a seat for an info session</h3>
     <p>Saturday, 10am–12pm at Tampa North Aero Park. A parent or guardian fills this in.</p>
@@ -665,6 +669,7 @@ body .section-label { color: #856b1a; }
     <div class="section-label">2027 Cohorts</div>
     <h2 style="margin:.3rem 0 .6rem;">What Comes After Phase 1</h2>
     <p style="max-width:60ch;margin-bottom:1.5rem;">When the winter class ends on April 10, the factory keeps going with three more cohorts in 2027. Each new cohort takes over the full-size airplane where the last one stopped.</p>
+    <details class="maa-more"><summary>See all four 2027 phases</summary><div>
     <ul class="yaf-next" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;">
       <li style="background:#fff;border:2px solid var(--gold);border-radius:10px;padding:20px;">
         <div style="font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#856b1a;">Winter 2027</div>
@@ -676,35 +681,36 @@ body .section-label { color: #856b1a; }
         <div style="font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#856b1a;">Spring 2027</div>
         <div style="font-size:21px;font-weight:900;margin:4px 0;">Phase 2</div>
         <div style="font-size:16px;font-weight:700;">Applied Aeronautics</div>
-        <div style="font-size:16px;color:#4b5563;margin-top:6px;">Dates and price coming soon</div>
+        <div style="font-size:16px;color:#4b5563;margin-top:6px;">Planned: Apr 17 &ndash; Jul 3<br>Price coming soon</div>
       </li>
       <li style="background:#fff;border:1px solid #d5dbe5;border-radius:10px;padding:20px;">
         <div style="font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#856b1a;">Summer 2027</div>
         <div style="font-size:21px;font-weight:900;margin:4px 0;">Phase 3</div>
         <div style="font-size:16px;font-weight:700;">Design Innovation</div>
-        <div style="font-size:16px;color:#4b5563;margin-top:6px;">Dates and price coming soon</div>
+        <div style="font-size:16px;color:#4b5563;margin-top:6px;">Planned: Jul 10 &ndash; Sep 25<br>Price coming soon</div>
       </li>
       <li style="background:#fff;border:1px solid #d5dbe5;border-radius:10px;padding:20px;">
         <div style="font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#856b1a;">Fall 2027</div>
         <div style="font-size:21px;font-weight:900;margin:4px 0;">Phase 4</div>
         
-        <div style="font-size:16px;color:#4b5563;margin-top:6px;">Dates, price and details coming soon</div>
+        <div style="font-size:16px;color:#4b5563;margin-top:6px;">Planned: Oct 2 &ndash; Dec 18<br>Price and details coming soon</div>
       </li>
     </ul>
-    <p style="margin-top:1.25rem;">Want to hear when dates are set? Email <a href="mailto:admissions@missionaviationacademy.org?subject=Youth%20Aircraft%20Factory%20Phases%202%20to%204" style="color:var(--navy);font-weight:700;overflow-wrap:anywhere;">admissions@missionaviationacademy.org</a> or call <a href="tel:8134458889" style="color:var(--navy);font-weight:700;white-space:nowrap;">(813) 445-8889</a>.</p>
+    </div></details>
+    <p style="margin-top:1.25rem;">Each phase is 12 Saturdays, 10am&ndash;2pm. Planned dates can change. Want to hear when they are final? Email <a href="mailto:admissions@missionaviationacademy.org?subject=Youth%20Aircraft%20Factory%20Phases%202%20to%204" style="color:var(--navy);font-weight:700;overflow-wrap:anywhere;">admissions@missionaviationacademy.org</a> or call <a href="tel:8134458889" style="color:var(--navy);font-weight:700;white-space:nowrap;">(813) 445-8889</a>.</p>
   </div>
 </section>
 
 <!-- GIFT -->
-<section id="gift" style="padding:3rem 1.5rem;background:#fff;">
+<section style="padding:1rem 1.5rem 2rem;background:#f4f6fa;">
   <div style="max-width:1080px;margin:0 auto;">
-    <div class="section-label">Gift Certificates</div>
-    <h2 style="margin:.3rem 0 .6rem;">Give the Gift of Flight</h2>
+    <details class="maa-more" id="gift" style="scroll-margin-top:90px"><summary>Give the gift of flight</summary><div>
     <p style="max-width:60ch;margin-bottom:1.5rem;">Put any amount toward a young builder&rsquo;s registration, tuition or kit. Call <a href="tel:8134458889" style="white-space:nowrap;">(813) 445-8889</a> and we&rsquo;ll set it up with you.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start;">
       <img src="/images/yaf-gift-of-flight-2027.jpg" alt="Youth Aircraft Factory. Build it. Fly it! Ages 9 to 17. Class starts January 16. Give the gift of flight." width="1206" height="701" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;">
       <img class="wide-only" src="/images/yaf-gift-certificate-2027.jpg" alt="Sample Youth Aircraft Factory gift certificate with spaces for names and a gift amount. Ages 9 to 17, $1,100 registration and tuition, student kit separate up to $500, Saturdays January 16 to April 10, 2027, 16 seats." width="1206" height="791" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;">
     </div>
+    </div></details>
   </div>
 </section>
 
@@ -742,6 +748,7 @@ new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersec
   <div style="margin-top:14px;font-size:16px;color:var(--navy);">Want to help a young builder? <a href="/support" style="color:var(--navy);font-weight:700;">Sponsor a kit or a plane</a></div>
 </div>
 
+</main>
 <footer>
   <p><strong>Mission Aviation Academy</strong> · Infinity Aero Club Tampa Bay, Inc. (iACT) · 501(c)(3) Nonprofit<br/>
   4639 Birdsong Blvd · Wesley Chapel, FL 33559 · Parking: 4661 Birdsong Blvd<br/>
