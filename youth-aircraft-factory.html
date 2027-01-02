@@ -252,8 +252,12 @@ body .bottom-cta > p { color: #333a33; }
 body .bottom-cta span { color: #333a33; }
 body .fact-label { color: #856b1a; }
 body .section-label { color: #856b1a; }
+#savannah{scroll-margin-top:84px}.phone-only{display:none}@media(max-width:700px){.calendly-inline-widget{display:none}.phone-only{display:block}.yaf-next>*{padding:14px!important}.yaf-next{grid-template-columns:1fr 1fr!important;gap:12px!important}.wide-only{display:none!important}.section{padding-top:48px;padding-bottom:48px}.sessions-inner,.facts-inner{padding-top:48px;padding-bottom:48px}.col-card{padding:20px 18px}.col-icon{font-size:30px;margin-bottom:6px}.three-col{gap:14px;margin-top:24px}
+.session-cards{gap:10px}.session-card{padding:14px 16px;text-align:left}.sc-label{margin-bottom:4px}.sc-what{font-size:14px;margin-top:6px}.sessions-inner .section-sub{margin-bottom:20px}
+.facts-grid{grid-template-columns:1fr 1fr;gap:20px 14px}.fact-icon{display:none}}
+.eng .maa-more{border-color:rgba(240,207,94,.5)}.eng .maa-more>summary{color:#f0cf5e}.eng .maa-more .eng-grid{margin:0}
 /* AIRPLANE FILM */
-#film{height:420vh;position:relative;background:#070d16;}
+#film{height:280vh;position:relative;background:#070d16;}
 #film .film-pin{position:sticky;top:67px;height:calc(100vh - 67px);height:calc(100svh - 67px);overflow:hidden;background:#070d16;color:#fff;}
 #film canvas{position:absolute;inset:0;width:100%;height:100%;}
 .film-cap{position:absolute;right:max(5vw,18px);bottom:max(9vh,64px);width:min(440px,90vw);opacity:0;transition:opacity .35s;background:#070d16e0;border-radius:12px;padding:16px 20px;pointer-events:none;}
@@ -339,7 +343,7 @@ body .section-label { color: #856b1a; }
   <div class="section-label">What Students Learn</div>
   <h2 class="section-title">This isn&rsquo;t child&rsquo;s play. It&rsquo;s aerospace engineering.</h2>
   <p class="section-sub">Students ages 9 to 17 learn how aircraft are designed, build them with real tools, and learn to fly what they build. We expect focus, safe habits and finished work.</p>
-  <div class="eng-grid">
+  <details class="maa-more"><summary>Six things they learn</summary><div>  <div class="eng-grid">
     <div><h3>Blueprint reading</h3><p>Students read aircraft drawings, name the parts and measure from the plans. They draw their own wiring diagram, and a mentor checks it before anything is connected.</p></div>
     <div><h3>Aerodynamics and math</h3><p>They learn how wings and propellers make lift. They work out wing area, wing loading, weight and balance for their own airplane.</p></div>
     <div><h3>Computer design (CAD)</h3><p>They turn a paper drawing into a 3D computer model: wing, body, tail and controls.</p></div>
@@ -347,22 +351,21 @@ body .section-label { color: #856b1a; }
     <div><h3>Ten great designers</h3><p>From the Wright brothers and Donald Hall to Igor Sikorsky, Kelly Johnson and Burt Rutan. Each student picks one and follows that designer&rsquo;s way of working.</p></div>
     <div><h3>Building and flying</h3><p>They assemble, wire, drill and rivet. They train on simulators, learn the FAA drone rules, and do a preflight check before every flight.</p></div>
   </div>
-  <div class="eng-two">
-    <div><h3>The 12 weeks</h3><ul class="eng-weeks">
+</div></details>
+  <details class="maa-more"><summary>The 12 weeks</summary><div><ul class="eng-weeks">
       <li><strong>Weeks 1 and 2:</strong> simulators, blueprints and how drones fly</li>
       <li><strong>Weeks 3 and 4:</strong> build a drone, check it and fly it</li>
       <li><strong>Weeks 5 and 6:</strong> designers, history and CAD</li>
       <li><strong>Weeks 7 to 11:</strong> build a radio-control airplane, inspect it and fly it</li>
       <li><strong>Week 12:</strong> capstone showcase. Students present the radio-control airplane or drone they built and flew to families and judges, then take it home</li>
-    </ul></div>
-    <div><h3>What we expect</h3><ul>
+    </ul></div></details>
+  <details class="maa-more"><summary>What we expect</summary><div><ul>
       <li>Homework each week</li>
       <li>A build log with photos, and a flight logbook</li>
       <li>Tool safety training before the first build</li>
       <li>A mentor&rsquo;s approval before an aircraft flies</li>
       <li>A written design report and a four-minute talk</li>
-    </ul></div>
-  </div>
+    </ul></div></details>
   <p class="eng-note">In this class, students fly simulators, drones and radio-control airplanes. Lessons in a full-size airplane are separate.</p>
 </div>
 </div>
@@ -495,7 +498,7 @@ body .section-label { color: #856b1a; }
       <div>
         <h3>1927: Built in 60 days</h3>
         <p>Engineer Donald Hall designed the Spirit of St. Louis, working closely with pilot Charles Lindbergh. It made its first test flight 60 days after it was ordered.</p>
-        <p>On May 20 and 21, Lindbergh flew it from New York to Paris in 33&frac12; hours. It was the first solo nonstop flight across the Atlantic.</p>
+        <details class="maa-more"><summary>Read more</summary><div><p>On May 20 and 21, Lindbergh flew it from New York to Paris in 33&frac12; hours. It was the first solo nonstop flight across the Atlantic.</p></div></details>
         <small>Photo: Library of Congress, June 1927</small>
       </div>
     </article>
@@ -515,9 +518,9 @@ body .section-label { color: #856b1a; }
       <div>
         <h3>2027: The Spirit of Tampa Bay</h3>
         <p>That is the name of our main kit airplane, an ICP Savannah SR. It's on order and due in January. We plan to unpack it with students in late January or February, then start building.</p>
-        <p>The engineering starts on day one. Students read blueprints, study aircraft and drone history and the great designers, and build drones. They also build the rudder and tail of our second kit, a Zenith CH 750.</p>
+        <details class="maa-more"><summary>Read more</summary><div><p>The engineering starts on day one. Students read blueprints, study aircraft and drone history and the great designers, and build drones. They also build the rudder and tail of our second kit, a Zenith CH 750.</p>
         <p>This is real aircraft work: measure, drill, rivet and inspect. If the Savannah comes late, they keep building.</p>
-        <p>One class won't finish a full-size airplane. Each cohort builds, then hands it to the next. It may take 6 to 12 months to complete.</p>
+        <p>One class won't finish a full-size airplane. Each cohort builds, then hands it to the next. It may take 6 to 12 months to complete.</p></div></details>
         <small>Our workshop at Tampa North Aero Park</small>
       </div>
     </article>
@@ -537,8 +540,8 @@ body .section-label { color: #856b1a; }
     <div>
       <h3>Why an airplane from Italy matters to us</h3>
       <p>In 1941, the first Black military pilots began training at Tuskegee, Alabama. From May 1944 until the war in Europe ended, the Tuskegee Airmen of the 332nd Fighter Group flew from Ramitelli, Italy.</p>
-      <p>Our Savannah SR kit comes from Italy too. ICP makes it there. We honor the airmen on our Cessna, the <a href="/about#red-tail-roost" style="color:#f0cf5e;font-weight:700;">Red Tail Roost</a>, and we tell their story while students build.</p>
-      <p><a href="/games/red-tail-escort" style="color:#f0cf5e;font-weight:700;display:inline-block;padding:10px 0;">Play Red Tail Escort, a free game about the Tuskegee Airmen</a></p>
+      <details class="maa-more"><summary>Read more</summary><div><p>Our Savannah SR kit comes from Italy too. ICP makes it there. We honor the airmen on our Cessna, the <a href="/about#red-tail-roost" style="color:#f0cf5e;font-weight:700;">Red Tail Roost</a>, and we tell their story while students build.</p>
+      <p><a href="/games/red-tail-escort" style="color:#f0cf5e;font-weight:700;display:inline-block;padding:10px 0;">Play Red Tail Escort, a free game about the Tuskegee Airmen</a></p></div></details>
       <small>Photo: Air Force Historical Research Agency. This is a history tribute. It doesn&rsquo;t mean any group shown endorses this program.</small>
     </div>
   </div>
@@ -652,7 +655,7 @@ body .section-label { color: #856b1a; }
     <div class="section-label">2027 Cohorts</div>
     <h2 style="margin:.3rem 0 .6rem;">What Comes After Phase 1</h2>
     <p style="max-width:60ch;margin-bottom:1.5rem;">When the winter class ends on April 10, the factory keeps going with three more cohorts in 2027. Each new cohort takes over the full-size airplane where the last one stopped.</p>
-    <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;">
+    <ul class="yaf-next" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;">
       <li style="background:#fff;border:2px solid var(--gold);border-radius:10px;padding:20px;">
         <div style="font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#856b1a;">Winter 2027</div>
         <div style="font-size:21px;font-weight:900;margin:4px 0;">Phase 1</div>
@@ -690,7 +693,7 @@ body .section-label { color: #856b1a; }
     <p style="max-width:60ch;margin-bottom:1.5rem;">Put any amount toward a young builder&rsquo;s registration, tuition or kit. Call <a href="tel:8134458889" style="white-space:nowrap;">(813) 445-8889</a> and we&rsquo;ll set it up with you.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start;">
       <img src="/images/yaf-gift-of-flight-2027.jpg" alt="Youth Aircraft Factory. Build it. Fly it! Ages 9 to 17. Class starts January 16. Give the gift of flight." width="1206" height="701" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;">
-      <img src="/images/yaf-gift-certificate-2027.jpg" alt="Sample Youth Aircraft Factory gift certificate with spaces for names and a gift amount. Ages 9 to 17, $1,100 registration and tuition, student kit separate up to $500, Saturdays January 16 to April 10, 2027, 16 seats." width="1206" height="791" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;">
+      <img class="wide-only" src="/images/yaf-gift-certificate-2027.jpg" alt="Sample Youth Aircraft Factory gift certificate with spaces for names and a gift amount. Ages 9 to 17, $1,100 registration and tuition, student kit separate up to $500, Saturdays January 16 to April 10, 2027, 16 seats." width="1206" height="791" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;">
     </div>
   </div>
 </section>
@@ -707,6 +710,7 @@ body .section-label { color: #856b1a; }
       <li>✉️ <a href="mailto:admissions@missionaviationacademy.org">admissions@missionaviationacademy.org</a></li>
     </ul>
   </div>
+  <p class="phone-only"><a class="btn-primary" style="display:block" href="https://calendly.com/admissions-missionaviationacademy/new-meeting" target="_blank" rel="noopener">Pick a time</a></p>
   <div class="calendly-inline-widget" data-url="https://calendly.com/admissions-missionaviationacademy/new-meeting?hide_gdpr_banner=1&background_color=ffffff&text_color=0a2240&primary_color=c9a227"></div>
 </div>
 </div>

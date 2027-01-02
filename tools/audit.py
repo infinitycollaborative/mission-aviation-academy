@@ -55,7 +55,7 @@ sitemap_paths = set(loc.rstrip("/") for loc in sitemap_locs)
 PUBLIC_SKIP_SITEMAP = {
     "404", "admissions-thank-you", "co-op-thank-you",
     "family-enrollment-thank-you", "sponsor-thank-you",
-    "thanks-aerospace", "thanks-arc", "thanks-guide", "thanks-preorder", "thanks-tpa", "thanks-info-session", "thanks-yaf-waitlist", "thanks-mentoring", "thanks-drone-downloads", "thanks-paper-book", "thanks-lindbergh-100", "thanks-offers", "thanks-friday-zoom", "thanks-sign-up", "thanks-fly-in", "thanks-volunteer",
+    "thanks-aerospace", "thanks-arc", "thanks-guide", "thanks-preorder", "thanks-tpa", "thanks-info-session", "thanks-yaf-waitlist", "thanks-mentoring", "thanks-drone-downloads", "thanks-paper-book", "thanks-lindbergh-100", "thanks-offers", "thanks-friday-zoom", "thanks-sign-up", "thanks-fly-in", "thanks-volunteer", "thanks-open-house",
     "catalog", "remember",  # kept out of search with noindex
     "partner-intake", "sponsor-intake",
     "index",          # homepage is in sitemap as bare /
@@ -136,6 +136,14 @@ for rel, content in html_files:
         continue
     if 'rel="canonical"' not in content and "rel='canonical'" not in content:
         add("MEDIUM", rel, "missing canonical tag")
+
+# --- 9. Pictures, video and share images that are missing ---
+for rel, content in html_files:
+    refs = re.findall(r'(?:src|poster|data-src)="(/[^"?#]+\.(?:jpe?g|png|webp|svg|mp4|gif))', content)
+    refs += re.findall(r'missionaviationacademy\.org(/images/[^"?#]+\.(?:jpe?g|png|webp))', content)
+    for r in sorted(set(refs)):
+        if not (ROOT / r.lstrip("/")).exists():
+            add("HIGH", rel, f"missing file {r}")
 
 # --- print report ---
 print("\n" + "="*60)

@@ -2,6 +2,20 @@
 // Usage: <script src="/maa-nav.js"></script> in every page <head>
 // Injects full nav with dropdowns + mobile hamburger automatically
 
+// A link to a folded part of a page opens it
+(function () {
+  function openFold() {
+    let t = null;
+    try { t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (!t) return;
+    let d = t.closest('details'), moved = false;
+    while (d) { if (!d.open) { d.open = true; moved = true; } d = d.parentElement.closest('details'); }
+    if (moved) t.scrollIntoView();
+  }
+  document.addEventListener('DOMContentLoaded', openFold);
+  addEventListener('hashchange', openFold);
+})();
+
 // Visit counts (see count.js)
 (function () {
   const s = document.createElement('script');
@@ -11,8 +25,21 @@
 
 (function () {
   const CSS = `
-    /* One headline font on every page */
-    html body :is(h1,h2,.section-title,.section-h){font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:0;line-height:1.18}
+    /* One look on every page: Georgia headlines, Inter text, one button shape.
+       A page with its own design opts out with <html data-own-look>. */
+    @font-face{font-family:Inter;src:url(/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+    html:not([data-own-look]) body,
+    html:not([data-own-look]) body :is(p,li,a,span,div,td,th,dt,dd,label,input,select,textarea,button,summary,small,strong,figcaption,h3,h4,h5,h6):not([style*="Georgia"]){font-family:Inter,'Helvetica Neue',Arial,sans-serif!important}
+    html body :is(h1,h2,.section-title,.section-h,.film-cap h3):not(#x),html body :is(h1,h2,.section-title,.section-h) :is(span,a,em,strong):not(#x){font-family:Georgia,'Times New Roman',serif!important;font-weight:700;letter-spacing:0;line-height:1.18}
+    html:not([data-own-look]) body :is(a,button):is([class*="btn"],[class*="-cta"],.cta,.go,.cf-go,.ph-go,.big):not([class*="maa-"],.fb-nav-btn,.fb-cta,.copy-btn){border-radius:8px!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-size:16px!important;line-height:1.3!important;padding:13px 22px!important}
+    html:not([data-own-look]) body :is(a,button):is(.btn-red-hero,.btn-sky,.btn-hero-primary,.btn-tool-primary,.cta-gold):not(#x){background:#C9A227!important;color:#0D2240!important;border-color:#C9A227!important}
+    html:not([data-own-look]) body :is(a,button):is(.path-cta,.p-btn,.s-btn,.btn-red,.btn-red-sm,.btn-green,.btn-green-sm):not(#x){background:#0D2240!important;color:#fff!important;border-color:#0D2240!important}
+    html body :is(a[href^="mailto"],.cta,.go,[class*="btn"]){overflow-wrap:anywhere}
+    html body a.maa-quiet{display:inline-block;padding:12px 0;margin-right:22px;color:#fff;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    .maa-more{margin:14px 0;border:1px solid rgba(138,110,27,.45);border-radius:8px}
+    .maa-more>summary{cursor:pointer;min-height:48px;padding:13px 16px;font-size:16px;font-weight:700;line-height:1.35}
+    .maa-more[open]>summary{border-bottom:1px solid rgba(138,110,27,.3)}
+    .maa-more>div{padding:16px}
 
 #maa-nav-global {
   position: sticky; top: 0; z-index: 999;

@@ -36,7 +36,7 @@ var Snd=(function(){
     return end}
   function play(name,secs){try{
     if(!C){var A=window.AudioContext||window.webkitAudioContext;C=new A();var k=C.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=6;out=C.createGain();out.gain.value=.5;out.connect(k);k.connect(C.destination)}
-    if(C.state==='suspended')C.resume();
+    if(C.state!=='running')C.resume();
     var g=C.createGain(),now=C.currentTime;g.connect(out);var end=build(C,g,now+.01,name,secs);live.push(g);
     setTimeout(function(){live=live.filter(function(x){return x!==g});g.disconnect()},(end-now)*1000+400)}catch(e){}}
   function hush(){live.forEach(function(g){try{g.gain.setTargetAtTime(0,C.currentTime,.05)}catch(e){}})}

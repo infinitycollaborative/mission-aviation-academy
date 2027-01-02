@@ -17,6 +17,6 @@ function draw(){var s=Kit.get('stamps',{}),box=el('stamps'),n=0;box.textContent=
   el('print').disabled=n<4;el('say').textContent=(fresh?'New stamp! ':'')+(n>4?'You have all 5 stamps! Print your Junior Explorer certificate.':n===4?'You have 4 stamps! You can print your Junior Explorer certificate now.':'You have '+n+(n===1?' stamp':' stamps')+'. Earn 4 to print your certificate.')}
 el('print').onclick=function(){window.print()};
 var sure=false;el('fresh').onclick=function(){if(!sure){sure=true;el('fresh').textContent='Tap again to erase my stamps';setTimeout(function(){sure=false;el('fresh').textContent='Start a new passport'},4000);return}
-  ['stamps','peri','cap','scout','lab','spirit'].forEach(function(k){Kit.set(k,{})});sure=false;fresh=null;el('fresh').textContent='Start a new passport';draw()};
+  ['stamps','peri','cap','scout','lab','spirit','cards'].forEach(function(k){Kit.set(k,{})});sure=false;fresh=null;el('fresh').textContent='Start a new passport';draw()};
 name();draw();if(fresh)Kit.sfx('stamp');
 })();

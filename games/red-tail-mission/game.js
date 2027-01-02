@@ -11,11 +11,11 @@ const FACTS={
 /* Each part of the trip: sky top, sky low, land kind (sea, hills, snow), sun height. */
 const LOOK={dawn:['#3b5fa8','#ffb98a',1,0,0,.12],alps:['#2767c4','#cfe6f7',0,7.5,1,.6],berlin:['#3a74bd','#d7e2ea',0,2.2,.0,.55],home:['#3a3f86','#ff9a5c',1,0,0,.08],train:['#2f7fd0','#dff1fb',.0,2.8,0,.7]};
 const MISSION=[
- {k:'rings',look:'dawn',t:17,name:'Ramitelli, Italy. Dawn.',say:'Take off! Steer through the gold rings.'},
- {k:'escort',look:'alps',t:24,name:'Over the Alps',say:'There are the bombers. Stay inside the blue circle to guard them.'},
- {k:'jets',look:'berlin',t:44,name:'Near Berlin',say:'German jets! Fly into a red circle to turn a jet away.'},
- {k:'rings',look:'home',t:17,name:'Heading home',say:'You turned the jets away. Follow the rings back to Italy.'}];
-const TRAIN=[{k:'rings',look:'train',t:22,name:'Training day',say:'You’re flying a B-25. It is big, so turn early!'},{k:'rings',look:'dawn',t:22,name:'Evening practice',say:'Now keep it steady over the water.'}];
+ {k:'rings',look:'dawn',t:28,name:'Ramitelli, Italy. Takeoff.',say:'Take off! Steer through the gold rings.'},
+ {k:'escort',look:'alps',t:36,name:'Over the Alps',say:'There are the bombers. Stay inside the blue circle to guard them.'},
+ {k:'jets',look:'berlin',t:78,name:'Near Berlin',say:'German jets! Fly into a red circle to turn a jet away.'},
+ {k:'rings',look:'home',t:28,name:'Heading home',say:()=>(S.safe>2?'The bombers are on their way home.':'That was a hard fight.')+' Follow the rings back to Italy.'}];
+const TRAIN=[{k:'rings',look:'train',t:36,name:'Training day',say:'You’re flying a B-25. It is big, so turn early!'},{k:'rings',look:'dawn',t:36,name:'Evening practice',say:'Now keep it steady over the water.'}];
 const cv=$('cv');let gl;
 try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){$('menu').hidden=true;$('sorry').hidden=false;throw e}
 gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.05;
@@ -45,25 +45,30 @@ function setCloud(g,z){const s=R()<.5?-1:1,low=R()<.55;g.position.set(s*(low?R()
 for(let k=0;k<30;k++){const g=new T.Group();for(let j=0;j<6;j++){const s=new T.Sprite(cm),z=7+R()*8;s.scale.set(z*1.5,z,1);s.position.set((j-2.5)*4.2,R()*3-Math.abs(j-2.5),R()*4);g.add(s)}setCloud(g,-R()*330);scene.add(g);clouds.push(g)}
 /* Airplanes */
 const prop=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.translate(64,64);x.strokeStyle='rgba(20,22,26,.16)';x.lineWidth=46;x.beginPath();x.arc(0,0,38,0,7);x.stroke();x.fillStyle='rgba(20,22,26,.5)';for(let k=0;k<3;k++){x.rotate(2.0944);x.beginPath();x.moveTo(0,0);x.arc(0,0,61,-.16,.16);x.fill()}x.strokeStyle='rgba(245,197,66,.8)';x.lineWidth=3;x.beginPath();x.arc(0,0,60,0,7);x.stroke();return new T.CanvasTexture(c)})();
+const SHAPE={},shape=(k,f)=>SHAPE[k]||(SHAPE[k]=f());
 const pm=new T.MeshBasicMaterial({map:prop,transparent:true,side:T.DoubleSide,depthWrite:false}),SRC={},spin=[];
-function plane(n,s){const g=new T.Group(),b=SRC[n].clone(true);b.rotation.y=Math.PI/2;g.add(b);HUBS[n].forEach(h=>{const d=new T.Mesh(new T.CircleGeometry(h[3]*(n==='p51'?1.5:1.12),28),pm);d.position.set(h[1]*-1,h[2],-h[0]-.06);d.position.x=h[1];g.add(d);spin.push(d)});g.scale.setScalar(s);g.userData.n=n;return g}
+function plane(n,s){const g=new T.Group(),b=SRC[n].clone(true);b.rotation.y=Math.PI/2;g.add(b);HUBS[n].forEach(h=>{const d=new T.Mesh(shape('c'+n+h[3],()=>new T.CircleGeometry(h[3]*(n==='p51'?1.5:1.12),28)),pm);d.position.set(h[1]*-1,h[2],-h[0]-.06);d.position.x=h[1];g.add(d);spin.push(d)});g.scale.setScalar(s);g.userData.n=n;return g}
 /* Glowing circles */
 const ringM=(c,o)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,fog:false,depthWrite:false,side:T.DoubleSide,toneMapped:false});
-function target(c,r){const g=new T.Group();g.add(new T.Mesh(new T.TorusGeometry(r,.16,10,60),ringM(c,.95)),new T.Mesh(new T.TorusGeometry(r,.5,8,60),ringM(c,.22)),new T.Mesh(new T.CircleGeometry(r,48),ringM(c,.10)));const a=new T.Mesh(new T.RingGeometry(r+.5,r+1.05,48,1,0,.01),ringM('#ffffff',.95));g.add(a);g.userData={r,arc:a,p:-1};return g}
+function target(c,r){const g=new T.Group();g.add(new T.Mesh(shape('a'+r,()=>new T.TorusGeometry(r,.16,10,60)),ringM(c,.95)),new T.Mesh(shape('b'+r,()=>new T.TorusGeometry(r,.5,8,60)),ringM(c,.22)),new T.Mesh(shape('d'+r,()=>new T.CircleGeometry(r,48)),ringM(c,.10)));const a=new T.Mesh(new T.RingGeometry(r+.5,r+1.05,48,1,0,.01),ringM('#ffffff',.95));g.add(a);g.userData={r,arc:a,p:-1};return g}
 function fill(g,p){const u=g.userData,q=Math.round(clamp(p,0,1)*24);if(q===u.p)return;u.p=q;u.arc.geometry.dispose();u.arc.geometry=new T.RingGeometry(u.r+.5,u.r+1.05,48,1,Math.PI/2,Math.max(.01,q/24*Math.PI*2))}
 /* Game state */
 let S=null,me=null,bombers=[],jets=[],rings=[],zone=null,smoke=[],P={x:0,y:0,vx:0,vy:0},want={x:0,y:0},keys={},drag=null,last=0,eng=0,show=null,cur={},paused=false;
 function look(n,u){const L=LOOK[n],c=a=>new T.Color(a),k=u===undefined?1:u;const A=cur;A.top=(A.top||c(L[0])).lerp(c(L[0]),k);A.low=(A.low||c(L[1])).lerp(c(L[1]),k);['sea','amp','snow','h'].forEach((q,j)=>{A[q]=A[q]===undefined?L[2+j]:mix(A[q],L[2+j],k)});
  SKY.top.value.copy(A.top);SKY.low.value.copy(A.low);LAND.low.value.copy(A.low);scene.fog.color.copy(A.low);LAND.sea.value=A.sea;LAND.amp.value=A.amp*1.6;LAND.snow.value=A.snow;SKY.sun.value.set(.25,A.h,-1);SKY.glow.value=1.25-A.h;sun.color.copy(A.low).lerp(c('#ffffff'),.55);hemi.color.copy(A.top).lerp(c('#ffffff'),.6);cm.color.copy(A.low).lerp(c('#ffffff'),.62)}
-function say(t){$('msg').textContent=t}
-function clear(){[me,zone,...bombers,...jets.flatMap(j=>[j.g,j.c]),...rings,...smoke].forEach(o=>o&&scene.remove(o));bombers=[];jets=[];rings=[];smoke=[];zone=me=null;spin.length=0}
+const SV=p=>'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>',SP='<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>',ICON={pause:SV('<path d="M8 5v14M16 5v14" stroke-width="4"/>'),on:SV(SP+'<path d="M17 8.500q3 3.500 0 7"/>'),off:SV(SP+'<path d="M17 9l5 6M22 9l-5 6"/>'),quit:SV('<path d="M6 6l12 12M18 6L6 18"/>')};$('snd').innerHTML=ICON.on;$('pause').innerHTML=ICON.pause;$('q').innerHTML=ICON.quit;
+const line=L=>typeof L.say==='function'?L.say():L.say;
+let hide=0;function say(t){const m=$('msg');m.textContent=t;m.classList.remove('gone');clearTimeout(hide);hide=setTimeout(()=>{if(!paused)m.classList.add('gone')},3600)}
+/* Take something out of the scene and free what only it used. Shared shapes and airplanes stay. */
+function drop(o){scene.remove(o);const u=o.userData;if(u.arc){u.arc.geometry.dispose();o.children.forEach(m=>m.material.dispose())}else if(o.isSprite)o.material.dispose();else o.traverse(m=>{const k=spin.indexOf(m);if(k>=0)spin.splice(k,1)})}
+function clear(){[me,zone,...bombers,...jets.flatMap(j=>[j.g,j.c]),...rings,...smoke].forEach(o=>o&&drop(o));bombers=[];jets=[];rings=[];smoke=[];zone=me=null;spin.length=0}
 function start(kind){clear();if(show){scene.remove(show);show=null}const tr=kind==='train';S={kind,legs:tr?TRAIN:MISSION,i:-1,t:0,ok:0,all:0,turned:0,jets:0,guard:0,gt:0,safe:5};P={x:0,y:-3,vx:0,vy:0};want={x:0,y:0};me=plane(tr?'b25':'p51',tr?1.25:1.35);scene.add(me);
- document.body.className='fly';['menu','done','hangar'].forEach(x=>$(x).hidden=true);$('hud').hidden=false;$('home').hidden=tr;paused=false;$('pause').textContent='Pause';cur={};look(S.legs[0].look);leg();eng=0;cv.focus({preventScroll:true})}
-function leg(){S.i++;S.t=0;const L=S.legs[S.i];if(!L)return finish();$('where').textContent=L.name;say(L.say);S.next=0;sfx('yes');
- if(L.k==='rings'){const n=S.kind==='train'?8:6;for(let k=0;k<n;k++){const g=target('#ffc93c',S.kind==='train'?4.4:3.8);g.position.set(Math.sin(k*1.9+S.i*2)*9,Math.sin(k*1.3+S.i)*4.2+1,-70-k*(S.kind==='train'?62:56));g.userData.ring=true;scene.add(g);rings.push(g);S.all++}}
+ document.body.className='fly';['menu','done','hangar'].forEach(x=>$(x).hidden=true);$('hud').hidden=false;$('home').hidden=tr;paused=false;pl();cur={};look(S.legs[0].look);leg();eng=0;cv.focus({preventScroll:true})}
+function leg(){S.i++;S.t=0;const L=S.legs[S.i];if(!L)return finish();$('where').textContent=L.name;say(line(L));S.next=0;sfx('yes');
+ if(L.k==='rings'){const n=S.kind==='train'?13:11;for(let k=0;k<n;k++){const g=target('#ffc93c',S.kind==='train'?4.4:3.8);g.position.set(Math.sin(k*1.9+S.i*2)*9,Math.sin(k*1.3+S.i)*4.2+1,-70-k*(S.kind==='train'?62:56));g.userData.ring=true;scene.add(g);rings.push(g);S.all++}}
  if(L.k==='escort'){[[0,6.5,-25],[-13,8,-33],[13,8,-33],[-25,10,-43],[25,10,-43]].forEach((q,k)=>{const b=plane('b17',1.75);b.userData.home=V(...q);b.position.set(q[0],q[1]+4,q[2]-190);scene.add(b);bombers.push(b)});zone=target('#5cc8ff',4.6);scene.add(zone)}
- else if(zone){scene.remove(zone);zone=null}
- if(L.look==='home'){jets.forEach(j=>{scene.remove(j.g,j.c)});jets=[]}}
+ else if(zone){drop(zone);zone=null}
+ if(L.look==='home'){jets.forEach(j=>{drop(j.g);drop(j.c)});jets=[]}}
 function jet(){const up=bombers.filter(b=>!b.userData.out&&!jets.some(j=>j.b===b));if(!up.length)return;const b=up[Math.floor(R()*up.length)],g=plane('jet',2.3),c=target('#ff4b3e',3.7),sx=(R()<.5?-1:1)*(3+R()*8),sy=-3+R()*8;g.rotation.y=Math.PI;c.visible=false;scene.add(g,c);jets.push({g,c,b,t:0,hold:0,T:S.jets<2?9.5:8,a:V(sx*3,20+R()*12,-170),m:V(sx,sy,0),off:null});S.jets++;sfx('whoosh',2);say(S.jets<3?'A jet! Fly into the red circle and hold it there.':'Another one! Protect the bombers.')}
 function puff(p,s,c){const q=new T.Sprite(new T.SpriteMaterial({map:soft,color:c||'#8d9096',transparent:true,opacity:.6,depthWrite:false}));q.position.copy(p);q.scale.setScalar(s);q.userData.l=1.6;scene.add(q);smoke.push(q)}
 function finish(){const tr=S.kind==='train',s=S;S=null;document.body.className='';$('hud').hidden=true;$('done').hidden=false;sfx('win');
@@ -71,9 +76,9 @@ function finish(){const tr=S.kind==='train',s=S;S=null;document.body.className='
  $('ds').textContent=`You flew through ${s.ok} of ${s.all} rings`+(tr?'.':`, turned away ${s.turned} of ${s.jets} jets, and ${s.safe} of 5 bombers stayed with the group.`);
  $('df').textContent=tr?'The 477th Bombardment Group trained hard in the B-25, but the war ended before its crews were sent overseas. At Freeman Field, Indiana, in 1945, its officers also stood up against an unfair rule that kept Black officers out of the officers’ club.':'On March 24, 1945, the Red Tails escorted B-17s about 1,600 miles, from Italy to Berlin and back. Roscoe Brown, Earl Lane and Charles Brantley each shot down a German jet. Not every crew came home. The group earned one of the Army’s highest unit awards.';
  $('dt').focus({preventScroll:true})}
-function hangar(n){clear();if(show)scene.remove(show);cur={};look('train');const s={p51:2.5,b17:1.35,b24:1.2,b25:1.75}[n];show=plane(n,s);show.position.set(0,.6,-9);scene.add(show);$('hn').textContent=FACTS[n][0];$('hf').textContent=FACTS[n][1];$('hc').textContent=FACTS[n][2];document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));$('menu').hidden=$('done').hidden=true;$('hangar').hidden=false}
-function menu(){if(window.Snd)Snd.hush();S=null;clear();if(show)scene.remove(show);show=null;cur={};look('home');document.body.className='';['hud','done','hangar'].forEach(x=>$(x).hidden=true);$('menu').hidden=false;
- show=new T.Group();[[0,0,0],[-5,1.1,-5],[5,1.3,-6]].forEach(q=>{const p=plane('p51',1.5);p.position.set(...q);show.add(p)});show.position.set(0,1.4,-9);show.rotation.y=-.5;show.userData.fly=1;scene.add(show)}
+function hangar(n){clear();if(show)scene.remove(show);cur={};look('train');const s={p51:2.5,b17:1.35,b24:1.2,b25:1.75}[n];show=plane(n,s);show.position.set(0,.6,-9);scene.add(show);$('hn').textContent=FACTS[n][0];$('hf').textContent=FACTS[n][1];$('hc').textContent=FACTS[n][2];document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));$('menu').hidden=$('done').hidden=true;if($('hangar').hidden){$('hangar').hidden=false;$('hn').focus({preventScroll:true})}}
+function menu(){const from=document.activeElement;if(window.Snd)Snd.hush();S=null;paused=false;clear();if(show)scene.remove(show);show=null;cur={};look('home');document.body.className='';['hud','done','hangar'].forEach(x=>$(x).hidden=true);$('menu').hidden=false;
+ show=new T.Group();[[0,0,0],[-5,1.1,-5],[5,1.3,-6]].forEach(q=>{const p=plane('p51',1.5);p.position.set(...q);show.add(p)});show.position.set(0,1.4,-9);show.rotation.y=-.5;show.userData.fly=1;scene.add(show);if(from&&from.classList.contains('quit'))$('go').focus({preventScroll:true})}
 function step(dt,now){
  const L=S.legs[S.i],heavy=S.kind==='train';S.t+=dt;look(L.look,1-Math.pow(.35,dt));
  const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),ky=(keys.ArrowUp||keys.w?1:0)-(keys.ArrowDown||keys.s?1:0);
@@ -81,25 +86,25 @@ function step(dt,now){
  const a=heavy?2.1:3.3;P.vx+=((want.x-P.x)*a-P.vx)*Math.min(1,dt*(heavy?3.2:5));P.vy+=((want.y-P.y)*a-P.vy)*Math.min(1,dt*(heavy?3.2:5));const mx=heavy?13:19;P.vx=clamp(P.vx,-mx,mx);P.vy=clamp(P.vy,-mx,mx);P.x=clamp(P.x+P.vx*dt,-14,14);P.y=clamp(P.y+P.vy*dt,-7.5,9.5);
  me.position.set(P.x,P.y+Math.sin(now*.0021)*.12,0);me.rotation.set(P.vy*.028,-P.vx*.018,-P.vx*(heavy?.045:.052));
  const near=(o,r)=>Math.hypot(o.x-P.x,o.y-P.y)<r;
- for(let k=rings.length;k--;){const g=rings[k];g.position.z+=dt*25;g.scale.setScalar(1+Math.sin(now*.005+k)*.03);if(g.position.z>0){const hit=near(g.position,g.userData.r+.7);scene.remove(g);rings.splice(k,1);if(hit){S.ok++;sfx('match');say(['Great flying!','Right through the middle!','Nice and steady!','You’ve got it!'][S.ok%4]);flash('#ffe27a')}else say('Close! Line up early for the next ring.')}}
+ for(let k=rings.length;k--;){const g=rings[k];g.position.z+=dt*25;g.scale.setScalar(1+Math.sin(now*.005+k)*.03);if(g.position.z>0){const hit=near(g.position,g.userData.r+.7);drop(g);rings.splice(k,1);if(hit){S.ok++;sfx('match');say(['Great flying!','Right through the middle!','Nice and steady!','You’ve got it!'][S.ok%4]);flash('#ffe27a')}else say('Close! Line up early for the next ring.')}}
  bombers.forEach((b,k)=>{const h=b.userData.home,o=b.userData.out;if(o){b.userData.out+=dt;b.position.y-=dt*(1.2+o*.8);b.position.x+=dt*(h.x<0?-3:3);b.rotation.z+=dt*(h.x<0?.05:-.05);if(R()<dt*14)puff(b.position.clone().add(V(2,0,3)),2.5);if(o>6)b.visible=false}
   else if(L.look==='home'){b.position.lerp(V(h.x,h.y+5,h.z-60),Math.min(1,dt*.35))}
   else b.position.lerp(V(h.x+Math.sin(now*.0004+k)*.7,h.y+Math.sin(now*.0007+k*2)*.5,h.z),Math.min(1,dt*.7))});
- if(zone){const u=S.t;zone.position.set(Math.sin(u*.42)*9.5,Math.sin(u*.63+1)*4,-3);if(u>2.5){S.gt+=dt;const inn=near(zone.position,5);if(inn)S.guard+=dt;fill(zone,S.guard/16);if(inn!==S.in){S.in=inn;say(inn?'Good! You’re guarding the bombers.':'Get back into the blue circle.')}zone.children[2].material.opacity=inn?.24:.09}}
- if(L.k==='jets'){S.next-=dt;if(S.t<L.t-9&&S.next<=0&&jets.filter(j=>!j.off).length<(S.t>18?2:1)){jet();S.next=S.t>18?4.2:5.4}
+ if(zone){const u=S.t;zone.position.set(Math.sin(u*.42)*9.5,Math.sin(u*.63+1)*4,-3);if(u>2.5){S.gt+=dt;const inn=near(zone.position,5);if(inn)S.guard+=dt;fill(zone,S.guard/26);if(inn!==S.in){S.in=inn;say(inn?'Good! You’re guarding the bombers.':'Get back into the blue circle.')}zone.children[2].material.opacity=inn?.24:.09}}
+ if(L.k==='jets'){S.next-=dt;if(S.t<L.t-9&&S.next<=0&&jets.filter(j=>!j.off).length<(S.t>30?2:1)){jet();S.next=S.t>30?5.4:6.6}
   for(let k=jets.length;k--;){const j=jets[k];j.t+=dt;
-   if(j.off){j.v+=dt*26;j.g.position.add(V(j.off.x*dt*j.v*.8,j.off.y*dt*j.v*.7,j.off.z*dt*j.v));j.g.rotation.z+=dt*j.off.x*2.4;if(j.smk&&R()<dt*24)puff(j.g.position,2.2,'#77797d');if(j.t>j.end){scene.remove(j.g);jets.splice(k,1)}continue}
+   if(j.off){j.v+=dt*26;j.g.position.add(V(j.off.x*dt*j.v*.8,j.off.y*dt*j.v*.7,j.off.z*dt*j.v));j.g.rotation.z+=dt*j.off.x*2.4;if(j.smk&&R()<dt*24)puff(j.g.position,2.2,'#77797d');if(j.t>j.end){drop(j.g);jets.splice(k,1)}continue}
    const u=j.t/j.T,near1=clamp(u/.3,0,1),q=near1*near1*(3-2*near1),w=clamp((u-.3)/.7,0,1);j.c.visible=u>.26;const tx=j.m.x+Math.sin(j.t*.9)*1.6,ty=j.m.y+Math.cos(j.t*.8)*1.1;j.c.position.set(tx,ty,-3);
    j.g.position.set(mix(j.a.x,mix(tx,j.b.position.x,w*w),q),mix(j.a.y,mix(ty+3,j.b.position.y+1,w*w),q),mix(-170,mix(-27,j.b.position.z-6,w*w),q));j.g.rotation.z=Math.sin(j.t*2)*.3+(1-q)*(j.a.x>0?.9:-.9);
    const inn=j.c.visible&&near(j.c.position,4.4);j.hold+=inn?dt:-dt*.25;j.hold=Math.max(0,j.hold);fill(j.c,j.hold/1.05);j.c.scale.setScalar(1+Math.sin(now*.012)*.05);j.c.children[2].material.opacity=inn?.3:.1;
-   if(j.hold>=1.05){S.turned++;j.off=V(j.g.position.x<P.x?-1:1,.75,.35);j.v=14;j.end=j.t+2.6;j.smk=S.turned%3===0;scene.remove(j.c);sfx('win');flash('#9fe3ff');say(S.turned===1?'You turned it away! The bombers are safe.':'It turned away! '+S.turned+' so far.')}
-   else if(u>=1){scene.remove(j.c);j.off=V(j.g.position.x<0?-.5:.5,.8,1);j.v=30;j.end=j.t+2.2;j.b.userData.out=.01;S.safe--;sfx('no');say('A bomber was hit and has to leave the group. Stay close to the others!')}}
+   if(j.hold>=1.05){S.turned++;j.off=V(j.g.position.x<P.x?-1:1,.75,.35);j.v=14;j.end=j.t+2.6;j.smk=S.turned%3===0;drop(j.c);sfx('win');flash('#9fe3ff');say(S.turned===1?'You turned it away! The bombers are safe.':'It turned away! '+S.turned+' so far.')}
+   else if(u>=1){drop(j.c);j.off=V(j.g.position.x<0?-.5:.5,.8,1);j.v=30;j.end=j.t+2.2;j.b.userData.out=.01;S.safe--;sfx('no');say('A bomber was hit and has to leave the group. Stay close to the others!')}}
   if(S.safe<1)S.t=Math.max(S.t,L.t)}
- $('home').textContent='Bombers together: '+S.safe+' of 5';const tot=S.legs.reduce((s,l)=>s+l.t,0),dn=S.legs.slice(0,S.i).reduce((s,l)=>s+l.t,0)+Math.min(S.t,L.t);$('bar').firstChild.style.width=dn/tot*100+'%';
+ $('home').textContent=S.i||S.kind==='train'?'Bombers together: '+S.safe+' of 5':'Going to meet the bombers';const tot=S.legs.reduce((s,l)=>s+l.t,0),dn=S.legs.slice(0,S.i).reduce((s,l)=>s+l.t,0)+Math.min(S.t,L.t);$('bar').firstChild.style.width=dn/tot*100+'%';
  eng-=dt;if(eng<=0){sfx('prop',9);eng=8.3}
  if(S.t>=L.t&&!rings.length&&!jets.some(j=>!j.off))leg()}
 function flash(c){$('flash').style.background=c;$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go')}
-function size(){const w=cv.clientWidth,h=cv.clientHeight;gl.setPixelRatio(Math.min(devicePixelRatio||1,w<700?1.6:1.5)*low);gl.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?74:56;cam.updateProjectionMatrix()}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;gl.setPixelRatio(Math.min(devicePixelRatio||1,w<700?1.6:1.5)*low);gl.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?74:56;cam.updateProjectionMatrix();if(paused)gl.render(scene,cam)}
 let low=1,slow=0;
 function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000||0,dt=Math.min(.05,raw);last=now;if(document.hidden||paused)return;
  if(raw>.034&&raw<.5)slow++;else if(slow)slow-=.5;if(slow>50&&low>.55){low-=.22;slow=0;size()}
@@ -116,13 +121,14 @@ cv.onpointerup=cv.onpointercancel=()=>{drag=null};
 const K=e=>e.key.length===1?e.key.toLowerCase():e.key;
 addEventListener('keydown',e=>{const k=K(e);if(!S)return;if(/^Arrow|^[wasd]$/.test(k)){keys[k]=1;keys.used=1;e.preventDefault()}if(k==='p'||k==='Escape')pause()});
 addEventListener('keyup',e=>{keys[K(e)]=0});addEventListener('blur',()=>{keys={used:keys.used}});
-function pause(v){if(!S)return;paused=v===undefined?!paused:v;$('pause').textContent=paused?'Keep flying':'Pause';if(paused){window.Snd&&Snd.hush();say('Paused.')}else{eng=0;say(S.legs[S.i].say);cv.focus({preventScroll:true})}}
+function pl(){$('pause').innerHTML=paused?'Keep flying':ICON.pause;$('pause').setAttribute('aria-label',paused?'Keep flying':'Pause');document.body.classList.toggle('held',paused)}
+function pause(v){if(!S)return;paused=v===undefined?!paused:v;pl();if(paused){window.Snd&&Snd.hush();say('Paused.')}else{eng=0;say(line(S.legs[S.i]));cv.focus({preventScroll:true})}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 $('pause').onclick=()=>pause();document.querySelectorAll('.quit').forEach(b=>b.onclick=menu);
-$('snd').onclick=()=>{mute=!mute;$('snd').textContent='Sound: '+(mute?'off':'on');if(mute)window.Snd&&Snd.hush();else{sfx('pick');eng=0}};
+$('snd').onclick=()=>{mute=!mute;$('snd').innerHTML=mute?ICON.off:ICON.on;$('snd').setAttribute('aria-label','Sound: '+(mute?'off':'on'));if(mute)window.Snd&&Snd.hush();else{sfx('pick');eng=0}};
 $('go').onclick=()=>start('red');$('tr').onclick=()=>start('train');$('see').onclick=()=>hangar('p51');$('again').onclick=()=>start(lastKind);let lastKind='red';$('go').addEventListener('click',()=>lastKind='red');$('tr').addEventListener('click',()=>lastKind='train');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>hangar(b.dataset.p));
 new ResizeObserver(size).observe(cv);size();
 const ld=new T.GLTFLoader();
 Promise.all(Object.keys(HUBS).map(n=>ld.loadAsync('/games/red-tail-mission/lib/'+n+'.glb').then(g=>{g.scene.traverse(o=>{if(o.material){o.material.metalness=Math.min(o.material.metalness,.35);o.material.roughness=Math.max(.3,o.material.roughness)}});SRC[n]=g.scene}))).then(()=>{$('load').hidden=true;$('pick').hidden=false;menu();requestAnimationFrame(frame)}).catch(()=>{$('menu').hidden=true;$('sorry').hidden=false});
-if(location.hostname==='localhost')window.RTM={get s(){return S},get jets(){return jets},get rings(){return rings},get zone(){return zone},want,P:()=>P,aim:(x,y)=>{keys.used=0;want.x=x;want.y=y},errs:0};
+if(location.hostname==='localhost')window.RTM={get s(){return S},get jets(){return jets},get rings(){return rings},get zone(){return zone},want,P:()=>P,gl,aim:(x,y)=>{keys.used=0;want.x=x;want.y=y},errs:0};
