@@ -36,6 +36,9 @@
     html:not([data-own-look]) body :is(a,button):is(.path-cta,.p-btn,.s-btn,.btn-red,.btn-red-sm,.btn-green,.btn-green-sm):not(#x){background:#0D2240!important;color:#fff!important;border-color:#0D2240!important}
     html body :is(a[href^="mailto"],.cta,.go,[class*="btn"]){overflow-wrap:anywhere}
     html body a.maa-quiet{display:inline-block;padding:12px 0;margin-right:22px;color:#fff;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    html body .maa-rating{margin:10px 0 0;padding:0;max-width:none}
+    html body .maa-rating a{display:inline-block;padding:10px 0;color:#fff;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    html body .maa-rating span{color:#E5C158;font-size:20px;line-height:1}
     .maa-more{margin:14px 0;border:1px solid rgba(138,110,27,.45);border-radius:8px}
     .maa-more>summary{cursor:pointer;box-sizing:border-box;min-height:48px;margin:0;padding:12px 16px;font-size:16px;font-weight:700;line-height:1.35}
     .maa-more[open]>summary{border-bottom:1px solid rgba(138,110,27,.3)}
